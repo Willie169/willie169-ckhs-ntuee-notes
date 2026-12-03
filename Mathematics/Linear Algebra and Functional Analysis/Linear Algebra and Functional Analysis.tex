@@ -827,7 +827,8 @@ For a square matrix $A$ and an elementary row operation that transforms $A$ to $
 \eit
 \subsection{Special matrices}
 \subsubsection{Diagonal matrix (對角矩陣)}
-A diagonal matrix is a square matrix whose all off-diagonal entries are the additive identity of $0_{F}$.
+A diagonal matrix is a square matrix whose all off-diagonal entries are the additive identity of $0_{F}$. A diagonal matrix $D$ is denoted as
+\[D=\diag(d_{11},d_{22},\ldots)\]
 \subsubsection{Diagonal matrix inverse}
 Let
 \[\mathbf{D} = \begin{bmatrix}
@@ -1376,7 +1377,7 @@ TODO
 Let $T\colon V\to V$ be a linear operator over an $n$-dimensional vector space $V$ over a field $F$. A nonzero vector $v\in V$ such that
 \[\exists\lambda\in F\colon T(v)=\lambda v\]
 is called an eigenvector or characteristic vector of $T$, and $\lambda$ is called the corresponding eigenvalue, characteristic value, or characteristic root of $v$.
-
+\sssc{Eigenspace}
 For an eigenvalue $\lambda$, the set of solution $v\in V$ of
 \[T(v)-\lambda v=0\]
 is called the eigenspace of $T$ corresponding to the eigenvalue $\lambda$.
@@ -1384,7 +1385,7 @@ is called the eigenspace of $T$ corresponding to the eigenvalue $\lambda$.
 Let $A\in F^{n\times n}$ be the standard matrix of $T$. The equation is
 \[(A-\lambda I_n)v=0\]
 The eigenspace is the null space of $A-\lambda_n$.
-
+\sssc{Geometric multiplicity (GM)}
 The geometric multiplicity (GM) of an eigenvalue is the dimension of the eigenspace corresponding to it, which is at least 1 by the definition of eigenvalue.
 \sssc{Basic properties}
 \bit
@@ -1401,14 +1402,31 @@ The geometric multiplicity (GM) of an eigenvalue is the dimension of the eigensp
 \[T(v_1)=\lambda_1v_1,T(v_2)=\lambda_2v_2\]
 If they are linearly dependent, $v_2$ must also correspond to $\lambda_1$, contradicting an eigenvector can't correspond to more than one distinct eigenvalues.
 \epr
+\item The maximum number of linearly independent eigenvectors is greater than or equal to the number of distinct eigenvalues.
+\bpr
+By eigenvectors corresponding to distinct eigenvalue are linearly independent.
+\epr
 \eit
 \subsubsection{Characteristic polynomial}
 For an $n\times n$ matrix $A$ over field $F$, the characteristic polynomial of it is defined as
 \[p_A(t)=\det(tI_n-A),\quad t\in F\]
-A scalar $\lambda\in F$ is an eigenvalue of $A$ if and only if
+\subsubsection{Characteristic equation}
+A scalar $\lambda\in F$ is an eigenvalue of $A$ iff
 \[p_A(\lambda)=0,\]
 called characteristic equation.
+\bpr
+Only if:
+\[Av=\lambda v\]
+\[(\lambda I-A)v=0\]
+Since $v\ne 0$, the system is dependent. Therefore $\det(\lambda I-A)=0$.
 
+If:
+\[\det(\lambda I-A)=0\]
+Thus the system
+\[(\lambda I-A)v=0\]
+is dependent. Thus there exists nonzero solution of it.
+\epr
+\sssc{Algebraic multiplicity (AM)}
 The multiplicity or algebraic multiplicity (AM) of an eigenvalue is its multiplicity as a root of the characteristic equation.
 \sssc{Triangular matrix}
 The eigenvalues of an upper or lower triangular matrix are its diagonal entries. Moreover, the multiplicity of an eigenvalue is the number of occurrences of it in the diagonal entries.
@@ -1468,23 +1486,53 @@ If:
 \subsubsection{Cayley–Hamilton theorem}
 For a square matrix $A$ and its characteristic polynomial $p_A$, the Cayley–Hamilton theorem states that:
 \[p_A(A)=0\]
-\subsubsection{Diagonalization (對角化)}
-An $n\times n$ matrix is called diagonalizable iff there exists an $n\times n$ diagonal matrix $D$ such that:
-\[A=P^{-1}DP\]
+\subsection{Diagonalization (對角化)}
+\sssc{Diagonalization}
+An $n\times n$ matrix $A$ is called diagonalizable iff there exists an $n\times n$ diagonal matrix $D$ and $n\times n$ invertible matrix $P$ such that:
+\[A=PDP^{-1}\]
 The diagonalization of $A$ is the process of finding $D$.
+\sssc{Diagonalization theorem}
+An $n\times n$ matrix $A$ is diagonalizable iff there exists $n$ linearly independent eigenvectors $(v_1,\ldots,v_n)$, which is implied by but does not imply that $A$ has $n$ distinct eigenvalue.
+\bpr
+If:
+\[A=PDP^{-1}\]
+\[AP=PD\]
+Thus, for each column $v_i$ of $P$,
+\[Av_i=\lambda_iv_i\]
+Thus the columns of $P$ are $n$ linearly independent eigenvectors.
 
-diagonalized if it has $n$ distinct eigenvalues.
-
-The steps of the diagonalization of an $n\times n$ matrix $A$ is as follows:
+Only if: Suppose $A$ has $n$ linearly independent eigenvectors $v_1,\ldots,v_n$ corresponding to eigenvalues $\lambda_1,\ldots,\lambda_n$. Construct
+\[P=[v_1,\ldots,v_n]\]
+\[D=\diag(\lambda_1,\ldots,\lambda_n)\]
+Since
+\[Av_i=\lambda_i\]
+\[AP=PD\]
+\[A=PDP^{-1}\]
+\epr
+Moreover, if $D$ is a $n\times n$ diagonal matrix, $P$ is an $n\times n$ invertible matrix, and
+\[A=PDP^{-1}\]
+then the $i$th column of $P$ is an eigenvector of $A$ corresponding to $d_{ii}$, which is an eigenvalue of $A$ since $A$ and $D$ are similar.
+\bpr
+\[AP=PD\]
+The $i$th column of $P$ is $Pe_i$.
+\[AP{-1}e_i=PDe_i=d_{ii}Pe_i\]
+\epr
+\sssc{Algorithm for matrix diagonalization}
+For a diagonalizable $n\times n$ matrix $A$,
 \begin{enumerate}
-\item For each eigenvalue $\lambda$ of the matrix $A$, solve
-\[(A-\lambda I_n)v=0\]
-for an eigenvector $v$.
-\item Compose matrix \(P\) with each eigenvector of $A$ as a column (or row).
+\item For each eigenvalue $\lambda_i$ of the matrix $A$, solve
+\[(A-\lambda_iI_n)v=0\]
+and obtain a basis $\calB_i$ of the eigenspace corresponding to $\lambda_i$.
+\item Compose matrix \(P\) with each eigenvector of $A$ as a column.
 \end{enumerate}
 
-Common application:
-\[A^n=(P^{-1}\mathbf{D}P)^n=P^{-1}\mathbf{D}^nP\]
+\sssc{Exponentiation of diagonalizable matrix}
+If $D$ is a $n\times n$ diagonal matrix, $P$ is an $n\times n$ invertible matrix, and
+\[A=PDP^{-1}\]
+then
+\[A^n=PD^nP^{-1},\quad n\in\bbN_0\]
+Moreover, if $A$ is invertible, then
+\[A^n=PD^nP^{-1},\quad n\in\bbZ\]
 \subsubsection{Definiteness (正定性)}
 Let $A\in\bbR^{n\times n}$. $A$ is called
 \bit
