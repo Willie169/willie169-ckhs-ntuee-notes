@@ -263,6 +263,10 @@ For a normed finite-dimensional vector space, a basis consisting of unit vectors
 Take a basis and divide every element with its norm.
 \epr
 When such a basis is chosen as the standard basis, its elements are called standard (unit/basis) vectors, and are often denoted with $\mb{e}_1,\mb{e}_2,\ldots$ if the basis is ordered.
+
+For a basis $\calB=(v_1,\ldots)$ and standard ordered basis $E$, the matrix
+\[B=\begin{bmatrix}[v_1]_E & \cdots \end{bmatrix}\]
+is called the change-of-basis matrix of $\calB$.
 \subsubsection{Orientation}
 The orientation of a vector space is the arbitrary choice of which ordered bases are "positively" oriented and which are "negatively" oriented.
 \subsubsection{Sublinear function (亞線性函數) or quasi-seminorm (準半範數)}
@@ -1367,53 +1371,120 @@ Each floating point operation (flop) is an arithmetic operation of floating numb
 TODO
 \epr
 \section{Matrix Analysis (矩陣分析)}
-\subsection{Eigenvector or characteristic vector (特徵向量) and characteristic polynomial (特徵多項式)}
-\subsubsection{Eigenvector or characteristic vector (特徵向量) and eigenvalue (本徵值、固有值、特徵值或特徵根)}
-Given a linear transformation $L\colon V\to V$, an eigenvector of it is defined as any nonzero vector $v\in V$ such that:
-\[\mathbf{A}v = \lambda v,\]
-where $\lambda$ is a scalar, which is called the eigenvalue of $\mb{A}$ or the eigenvalue of $v$.
+\subsection{Eigenvector or characteristic vector, eigenvalue, characteristic value, or characteristic root, and characteristic polynomial}
+\subsubsection{Eigenvector or characteristic vector, and eigenvalue, characteristic value, or characteristic root}
+Let $T\colon V\to V$ be a linear operator over an $n$-dimensional vector space $V$ over a field $F$. A nonzero vector $v\in V$ such that
+\[\exists\lambda\in F\colon T(v)=\lambda v\]
+is called an eigenvector or characteristic vector of $T$, and $\lambda$ is called the corresponding eigenvalue, characteristic value, or characteristic root of $v$.
 
-Obviously, $v$ is an eigenvector implies $av$ is an eigenvector of the same eigenvalue for any nonzero scalar $a$.
-\subsubsection{Characteristic polynomial}
-For an $n\times n$ matrix $\mathbf{A}$, the characteristic polynomial of it is defined as
-\[p_{\mathbf{A}}(\lambda):=\det(\lambda \mathbf{I}_{n}-\mathbf{A}),\]
-where $\lambda$ is a scalar variable.
+For an eigenvalue $\lambda$, the set of solution $v\in V$ of
+\[T(v)-\lambda v=0\]
+is called the eigenspace of $T$ corresponding to the eigenvalue $\lambda$.
 
-A scalar $\lambda$ is an eigenvalue of $\mb{A}$ if and only if
-\[p_\mathbf{A}(\lambda)=0.\]
-\subsubsection{Multiplicity of eigenvalues}
-The algebraic multiplicity of a root $\lambda$ of the characteristic polynomial of a square matrix is greater than or equal to the number of linearly independent eigenvectors of it whose eigenvalue is $\lambda$.
+Let $A\in F^{n\times n}$ be the standard matrix of $T$. The equation is
+\[(A-\lambda I_n)v=0\]
+The eigenspace is the null space of $A-\lambda_n$.
+
+The geometric multiplicity (GM) of an eigenvalue is the dimension of the eigenspace corresponding to it, which is at least 1 by the definition of eigenvalue.
+\sssc{Basic properties}
+\bit
+\item $v$ is an eigenvector implies $av$ is an eigenvector corresponding to the same eigenvalue for any nonzero scalar $a\in F$. Thus, the dimenstion of an eigenspace is at least 1.
 \bpr
-TODO
+\[T(v)=\lambda v\implies T(av)=aT(v)=\lambda av\]
+\epr
+\item An eigenvector can't correspond to more than one distinct eigenvalues.
+\bpr
+\[(T(v)=\lambda_1v=\lambda_2v\land v\ne0)\implies \lambda_1=\lambda_2\]
+\epr
+\item Eigenvectors corresponding to distinct eigenvalue are linearly independent.
+\bpr
+\[T(v_1)=\lambda_1v_1,T(v_2)=\lambda_2v_2\]
+If they are linearly dependent, $v_2$ must also correspond to $\lambda_1$, contradicting an eigenvector can't correspond to more than one distinct eigenvalues.
+\epr
+\eit
+\subsubsection{Characteristic polynomial}
+For an $n\times n$ matrix $A$ over field $F$, the characteristic polynomial of it is defined as
+\[p_A(t)=\det(tI_n-A),\quad t\in F\]
+A scalar $\lambda\in F$ is an eigenvalue of $A$ if and only if
+\[p_A(\lambda)=0,\]
+called characteristic equation.
+
+The multiplicity or algebraic multiplicity (AM) of an eigenvalue is its multiplicity as a root of the characteristic equation.
+\sssc{Triangular matrix}
+The eigenvalues of an upper or lower triangular matrix are its diagonal entries. Moreover, the multiplicity of an eigenvalue is the number of occurrences of it in the diagonal entries.
+\bpr
+For an triangular matrix $A$,
+\[\det(\lambda I_n-A)=\prod_{j=1}^n(\lambda-a_{jj})\]
+\epr
+\sssc{Similar matrix}
+Two square matrices $A$ and $B$ are called similar iff there exists invertible matrix $P$ such that
+\[B=P^{-1}AP\]
+\sssc{Eigenvalue of similar matrix}
+Let $A$ and $B=P^{-1}AP$ be similar. Then they have the same characteristic polynomial.
+\bpr
+\[\ba
+  p_B(t)&=\det(tI_n-B)\\
+        &=\det(P^{-1}(tI_n-A)P)\\
+        &=\det(tI_n-A)\\
+        &=p_A(t)
+\ea\]
+\epr
+\subsubsection{Geometric multiplicity is less than or equal to algebraic multiplicity}
+The dimension of the eigenspace of a square matrix $A$ corresponding to an eigenvalue $\lambda$ of it is lees than or equal to the multiplicity of $\lambda$ as a root of the characteristic polynomial of $A$. Equivalently, the geometric multiplicity of an eigenvalue is smaller than or equal to its algebraic multiplicity.
+\bpr
+Let the geometrical multiplicity of $\lambda$ be $k$. Choose a basis of the eigenspace $E_{\lambda}$ corresponding to $\lambda$
+\[\calB_1=(v_1,\ldots,v_k)\]
+Extend $\cal_1$ to a basis of $V$.
+\[\calB=(v_1,\ldots,v_k,v_{k+1},\ldots,v_n)\]
+Let $P$ be the change-of-basis matrix of $\calB$ and
+\[B=P^{-1}AP\]
+Since
+\[Av_i=\lambda v_i,\quad i\in\bbN_{\le k}\]
+the first $k$ columns of $AP$ is the first $k$ columns of $\lambda P$.
+
+Thus, $B$ has the form
+\[B=\begin{bmatrix}\lambda I_k & C\\ 0_{(n-k)\times k} & D\end{bmatrix}\]
+for some $k\times (n-k)$ matrix $C$ and $(n-k)\times (n-k)$ matrix $D$.
+\[\ba
+  p_B(t)&=\det(tI_n-B)\\
+        &=\det(\begin{bmatrix}\lambda I_k & C\\ 0_{(n-k)\times k} & D\end{bmatrix})\\
+        &=(t-\lambda)^k\det(tI_{n-k}-D)
+\ea\]
+Therefore, $\lambda$ is a solution of $p_A(t)=p_B(t)$ of multiplicity at least $k$. Recall that $k$ is the geometric multiplicity of $\lambda$, the statement holds.
 \epr
 \subsubsection{Number of eigenvalues}
-The number of distinct eigenvalues of a square matrix is less than or equal to the number of linearly independent eigenvectors, which less than or equal to $n$.
+The number of distinct eigenvalues of a square matrix is less than or equal to the number of linearly independent eigenvectors.
 \bpr
-TODO
+By geometric multiplicity is less than or equal to algebraic multiplicity.
 \epr
 \subsubsection{Invertible iff has nonzero eigenvalue}
-A square matrix is invertible iff it has nonzero eigenvalue.
+A square matrix $A$ is invertible iff 0 is not an eigenvalue of $A$.
 \bpr
-TODO
+Only if:
+\[\det(A-0I)=\det(A)=0\]
+If:
+\[\det(A-0I)=\det(A)\ne 0\]
 \epr
-\subsubsection{Cayley–Hamilton theorem (凱萊–哈密頓定理)}
-For a square matrix $\mathbf{A}$ and its characteristic polynomial $p_\mathbf{A}$, the Cayley–Hamilton theorem states that:
-\[p_\mathbf{A}(\mathbf{A})=0\]
+\subsubsection{Cayley–Hamilton theorem}
+For a square matrix $A$ and its characteristic polynomial $p_A$, the Cayley–Hamilton theorem states that:
+\[p_A(A)=0\]
 \subsubsection{Diagonalization (對角化)}
-The diagonalization of an $n\times n$ matrix $\mb{A}$ is the construction of an $n\times n$ matrix $\mb{P}$ and an $n\times n$ diagonal matrix $\mb{D}$ such that:
-\[\mathbf{A}=\mathbf{P}^{-1}\mathbf{D}\mathbf{P}\]
+An $n\times n$ matrix is called diagonalizable iff there exists an $n\times n$ diagonal matrix $D$ such that:
+\[A=P^{-1}DP\]
+The diagonalization of $A$ is the process of finding $D$.
 
-An $n\times n$ matrix can be diagonalized if it has $n$ distinct eigenvalues.
+diagonalized if it has $n$ distinct eigenvalues.
 
-The steps of the diagonalization of an $n\times n$ matrix $\mathbf{A}$ is as follows:
+The steps of the diagonalization of an $n\times n$ matrix $A$ is as follows:
 \begin{enumerate}
-\item For each eigenvalue $\lambda$ of the matrix $\mathbf{A}$, solve an eigenvector $v$:
-\[(\mathbf{A} - \lambda \mathbf{I})\mathbf{v} = 0.\]
-\item Compose matrix \( \mathbf{P} \) with each eigenvector of $\mb{A}$ as a column (or row).
+\item For each eigenvalue $\lambda$ of the matrix $A$, solve
+\[(A-\lambda I_n)v=0\]
+for an eigenvector $v$.
+\item Compose matrix \(P\) with each eigenvector of $A$ as a column (or row).
 \end{enumerate}
 
 Common application:
-\[\mathbf{A}^n=(\mathbf{P}^{-1}\mathbf{D}\mathbf{P})^n=\mathbf{P}^{-1}\mathbf{D}^n\mathbf{P}\]
+\[A^n=(P^{-1}\mathbf{D}P)^n=P^{-1}\mathbf{D}^nP\]
 \subsubsection{Definiteness (正定性)}
 Let $A\in\bbR^{n\times n}$. $A$ is called
 \bit
