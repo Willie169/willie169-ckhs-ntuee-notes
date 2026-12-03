@@ -55,6 +55,8 @@ A map $T\colon V\to W$ between vector spaces $V$ and $W$ over field $F$ is linea
   \[T(cu)=cT(u)\]
 \eit
 The space of linear operators from $V$ to $W$ is a vector space, denoted as $L(V,W)$.
+
+Composition of linear maps is also denoted as concatenation.
 \sssc{Properties of linear maps}
 For any linear map $T\colon V\to W$,
 \[T(0)=0\]
@@ -215,12 +217,15 @@ We denote coordinate vector of $v$ relative to $\calB$ or $\calB$-coordinate vec
 $x_i$ is called the $i$th component of $[v]_{\calB}$.
 \sssc{Change of coordinate}
 For an $n$-dimensional vector space $V$ over field $F$, let $\calA=(u_1,\ldots,u_n),\calB=(v_1,\ldots,v_n)$ be two ordered basis, and
-\[A=\begin{bmatrix}[u_1]_{\calB} & \cdots & [u_n]_{\calB}\end{bmatrix}\]
-\[B=\begin{bmatrix}[v_1]_{\calA} & \cdots & [v_n]_{\calA}\end{bmatrix}\]
-Then, they are invertible and
-\[A^{-1}=B\]
+\[A=\begin{bmatrix}[u_1]_{\calB} & \cdots & [u_n]_{\calB}\end{bmatrix},\]
+called the change-of-basis matrix of $\calA\to\calB$,
+\[B=\begin{bmatrix}[v_1]_{\calA} & \cdots & [v_n]_{\calA}\end{bmatrix},\]
+called the change-of-basis matrix of $\calB\to\calA$.
+
+Then,
+\[A^{-1}=B,B^{-1}=A\]
 and for any vector $v\in V$,
-\[[v]_{\calB}=A[v]_{\calA}\]
+\[[v]_{\calB}=A[v]_{\calA},[v]_{\calA}=B[v]_{\calB}\]
 \subsubsection{Bilinear form (雙線性形式)}
 Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\colon V\times V\rightarrow \mathbb{K}$ is a bilinear form on the space if:
 \begin{enumerate}
@@ -262,7 +267,7 @@ For a normed finite-dimensional vector space, a basis consisting of unit vectors
 \bpr
 Take a basis and divide every element with its norm.
 \epr
-When such a basis is chosen as the standard basis, its elements are called standard (unit/basis) vectors, and are often denoted with $\mb{e}_1,\mb{e}_2,\ldots$ if the basis is ordered.
+When such a basis $S$ is chosen as the standard basis, its elements are called standard (unit/basis) vectors and often denoted with $\mb{e}_1,\mb{e}_2,\ldots$ if the basis is ordered, and $[v]_S$ is often denoted as $v$.
 
 For a basis $\calB=(v_1,\ldots)$ and standard ordered basis $E$, the matrix
 \[B=\begin{bmatrix}[v_1]_E & \cdots \end{bmatrix}\]
@@ -896,34 +901,39 @@ Moreover, given arbitrary chosen ordered bases $B=(v_1,\ldots,v_m)$ for $V$ and 
 for some unique scalars $a_{ij}\in F$, and an isomorphism $f\colon L(V,W)\to F^{n\times m}$, which is a linear map, can be constructed as
 \[f(T)=\begin{bmatrix}a_{11}&\cdots&a_{1m}\\\vdots&\ddots&\vdots\\a_{n1}&\cdots&a_{mn}\end{bmatrix}\]
 and is such that
-\[T(v)=f(T)v\]
-for all $v\in V$, with vectors in $V$ in coordinate notation in terms of $B$ and vectors in $W$ in coordinate notation in terms of $C$.
+\[[T(v)]_C=f(T)[v]_B\]
+for all $v\in V$.
 
-And $f^{-1}$, which is a linear map, can be constructed as, for any $A=\begin{bmatrix}a_{11}&\cdots&a_{1m}\\\vdots&\ddots&\vdots\\a_{n1}&\cdots&a_{mn}\end{bmatrix}\in F^{n\times m}$,
-\[(f^{-1}(A))(\sum_{j=1}^mx_jv_j)=\sum_{j=1}^mx_j\sum_{i=1}^na_{ij}w_i\]
+Moreover, $f^{-1}$, which is a linear map, can be constructed, for any
+\[A=\begin{bmatrix}a_{11}&\cdots&a_{1m}\\\vdots&\ddots&\vdots\\a_{n1}&\cdots&a_{mn}\end{bmatrix}\in F^{n\times m},\]
+as
+\[(f^{-1}(A))(\sum_{j=1}^mx_j[v_j]_B)=\sum_{j=1}^mx_j\sum_{i=1}^na_{ij}[w_i]_C\]
 and is such that
-\[Av=(f^{-1}(A))(v)\]
-for all $v\in V$, with vectors in $V$ in coordinate notation in terms of $B$ and vectors in $W$ in coordinate notation in terms of $C$.
+\[A[v]_B=[(f^{-1}(A))(v)]_C\]
+for all $v\in V$.
 
 Consequently, $L(V,W)$ is a vector space of dimension $mn$.
 \bpr
 Since $C$ is a basis, $a_{ij}$ are unique.
 
 Write $v$ as a linear combination of $v_1,\ldots,v_m$. By linearity of $T$, we have
-\[T(v)=f(T)v\]
+\[[T(v)]_C=f(T)[v]_B\]
 By linearity of matrix multiplication, we have
-\[Av=(f^{-1}(A))(v)\]
+\[A[v]_B=[(f^{-1}(A))(v)]_C\]
 $f$ is injective: If $f(S)=f(T)$, since $a_{ij}$ are unique, $S(v_j)=T(v_j)$ for all $j$. Since $B$ spans $V$ and $S,T$ are linear, $S(v)=T(v)$ for all $v\in V$.
 
-$f^{-1}$ as constructed is the inverse of $f$: Every $v\in V$ has a unique coordinate notation in terms of $B$, so $f^{-1}(A)$ is well-defined for all $A\in F^{n\times m}$. By construction, $f(f(^{-1})(A))=A$. Thus $f$ is surjective and $f^{-1}$ is the inverse of $f$.
+$f^{-1}$ as constructed is the inverse of $f$: Every $v\in V$ has a unique $[v]_B$, so $f^{-1}(A)$ is well-defined for all $A\in F^{n\times m}$. By construction, $f(f(^{-1})(A))=A$. Thus $f$ is surjective and $f^{-1}$ is the inverse of $f$.
 \epr
-$f(T)$ is called the standard matrix of $T$, and chosen ordered bases are often assumed.
+$f(T)$ is called the $B\to C$-matrix of $T$ and denoted $[T]_{B\to C}$. If $B$ is the standard basis, $f(T)$ is called the $C$-matrix of $T$ and denoted $[T]_C$. If $B,C$ are standard bases, $f(T)$ is called the standard matrix of $T$.
 \sssc{Composition of linear map}
-For two linear maps $S\colon U\to V,T\colon V\to W$ with standard matrix $A,B$, its composition $T\circ S$, often denoted $TS$, has standard matrix $BA$.
+For two linear maps $S\colon U\to V,T\colon V\to W$, let
+\[A=[S]_{\calA\to\calB},B=[T]_{\calB\to\calC}\]
+for any bases $\calA,\calB,\calC$, then
+\[BA=[T\circ S]_{\calA\to\calC}\]
 \sssc{Inverse as linear map is inverse as matrix}
-A linear map $T$ between two finite-dimensional vector spaces is bijective iff its standard matrix $A$ is injective, in which case the standard matrix of $T^{-1}$ is $A^{-1}$.
+A linear map $T$ between two finite-dimensional vector spaces is bijective iff its $\calB\to\calC$-matrix $A$ is injective for any bases $\calB,\calC$, in which case the $\calC,\calB$-matrix of $T^{-1}$ is $A^{-1}$.
 \sssc{Transpose as linear map is transpose as matrix}
-For a linear map $T$ between two finite-dimensional vector spaces with standard matrix $A$, the standard matrix of the transpose (aka dual map or adjoint) $^tT$ is $A^{\top}$.
+For a linear map $T$ between two finite-dimensional vector spaces with $\calB\to\calC$-matrix $A$ for any bases $\calB,\calC$, let $\calB^*,\calC^*$ be $\calB,\calC$ with all elements taken dual, then the $\calC^*,\calB^*$-matrix of the transpose (aka dual map or adjoint) $^tT$ is $A^{\top}$.
 \subsection{System of Linear Equations (線性方程組)}
 \subsubsection{System of equations (方程組)}
 A solution to a system of equations is a choice of variables such that all equations are satisfied. Two systems of equations are called equivalent if they have exactly the same set of solutions.
@@ -1042,7 +1052,7 @@ The four fundamental subspaces of a matrix are the row space, column space, null
 \subsubsection{Column space (zh-hant: 行/zh-hans: 列空間)}
 The column space of $\mathbf{A}$, denoted as \(\operatorname{Col}(\mathbf{A})\) or $\mathrm{\mathbf{C}}(\mathbf{A})$, is defined as the span of the set of column vectors of $\mathbf{A}$.
 
-If $\mb{A}$ is the standard matrix of a linear map $T$, then the range of $T$ is $\Col(\mb{A})$.
+If $\mathbf{A}$ is the $\calB\to\calC$-matrix of a linear map $T\colon V\to W$ for any bases $\calB,\calC$, then $[T(V)]_{\calC}$ is $\Col(\mathbf{A})$.
 \subsubsection{Row space (zh-hant: 列/zh-hans: 行空間)}
 The row space of $\mathbf{A}$, denoted as \(\operatorname{Row}(\mathbf{A})\), is defined as the span of the set of the row vectors of $\mathbf{A}$, that is, $\operatorname{Col}(\mathbf{A}^{\top})$.
 \subsubsection{Null space (零空間), kernel (核), or kernel space (核空間)}
@@ -1050,9 +1060,9 @@ The kernel of a linear map $L\colon V\to W$, denoted as $\ker(L)$ or $\Null(L)$,
 \[\ker(L)=\{v\in V\colon L(v)=0\}.\]
 The dimension of it is called nullity (零化度).
 
-If $\mb{A}$ is the standard matrix of $L$, then the solution set of
-\[\mb{A}\mb{x}=\mb{0}\]
-is $\ker(L)$, and $\ker(L)$ is also denoted as $\ker(\mb{A})$ or $\Null(\mb{A})$.
+If $\mb{A}$ is the $\calB\to\calC$-matrix of $L$, then the solution set of
+\[[\mb{A}\mb{x}]_{\calC}=\mb{0}\]
+is $[\ker(L)]_{\calB}$, and $[\ker(L)]_{\calB}$ is also denoted as $\ker(\mb{A})$ or $\Null(\mb{A})$.
 \subsubsection{Left null space (左零空間), left kernel (左核), or left kernel space (左核空間)}
 The left null space of a linear map $L\colon V\to W$ is defined as $\ker(L^{-1})$. The dimension of it is called left nullity.
 \subsubsection{Image space (像空間) or range (值域)}
@@ -1128,7 +1138,7 @@ Hence, the column space of \(\mathbf{X}\) is the null space of \(\mathbf{A}\). T
 For a linear map $T\colon U\to V$,
 \[\dim(\im(T))+\dim(\ker(T))=\dim(U)\]
 \bpr
-By isomorphism of linear map and standard matrix, this is equivalent to rank-nullity theorem.
+By isomorphism of linear map and matrix, this is equivalent to rank-nullity theorem.
 \epr
 \subsubsection{Rank-left nullity theorem}
 For any $m\times n$ matrix $\mathbf{A}$:
@@ -1262,7 +1272,7 @@ If consistent, since the associated vector space $\ker(A)$ of solution space is 
 \epr
 \item The only solution to the homogeneous linear system whose coefficient matrix is $A$ is $\mb{0}$.
 \item The columns of the reduced row echelon form of $A$ are the $n$ distinct standard basis vectors of $F^n$.
-\item The linear map whose standard matrix is $A$ is injective.
+\item The linear map whose $\calB\to\calC$-matrix is $A$ is injective for any bases $\calB,\calC$.
 \eit
 \subsubsection{Zero left nullity}
 For a matrix $A\in\bbR^{m\times n}$, the followings are equivalent:
@@ -1272,7 +1282,7 @@ For a matrix $A\in\bbR^{m\times n}$, the followings are equivalent:
 \bpr
 Since $\dim(\Col(A))=m$, the column space is $\bbR^m$, thus the constant term vector is in the column space. By column space test for consistency of linear system, the system is consistent.
 \epr
-\item The linear map whose standard matrix is $A$ is surjective.
+\item The linear map whose $\calB\to\calC$-matrix is $A$ is surjective for any bases $\calB,\calC$.
 \eit
 \subsubsection{Pivot column set is column space basis}
 The set of pivot columns of a matrix is a basis of its column space.
@@ -1382,7 +1392,7 @@ For an eigenvalue $\lambda$, the set of solution $v\in V$ of
 \[T(v)-\lambda v=0\]
 is called the eigenspace of $T$ corresponding to the eigenvalue $\lambda$.
 
-Let $A\in F^{n\times n}$ be the standard matrix of $T$. The equation is
+Let $A\in F^{n\times n}$ be the $\calB\to\calC$-matrix of $T$ for any bases $\calB,\calC$. The equation is
 \[(A-\lambda I_n)v=0\]
 The eigenspace is the null space of $A-\lambda_n$.
 \sssc{Geometric multiplicity (GM)}
@@ -1409,7 +1419,8 @@ By eigenvectors corresponding to distinct eigenvalue are linearly independent.
 \eit
 \subsubsection{Characteristic polynomial}
 For an $n\times n$ matrix $A$ over field $F$, the characteristic polynomial of it is defined as
-\[p_A(t)=\det(tI_n-A),\quad t\in F\]
+\[p_A(t)=\det(tI_n-A),\]
+which has degree $n$.
 \subsubsection{Characteristic equation}
 A scalar $\lambda\in F$ is an eigenvalue of $A$ iff
 \[p_A(\lambda)=0,\]
@@ -1428,6 +1439,8 @@ is dependent. Thus there exists nonzero solution of it.
 \epr
 \sssc{Algebraic multiplicity (AM)}
 The multiplicity or algebraic multiplicity (AM) of an eigenvalue is its multiplicity as a root of the characteristic equation.
+
+Since the characteristic polynomial has degree $n$, the sum of the algebraic multiplicities of eigenvalues is less than or equal to $n$.
 \sssc{Triangular matrix}
 The eigenvalues of an upper or lower triangular matrix are its diagonal entries. Moreover, the multiplicity of an eigenvalue is the number of occurrences of it in the diagonal entries.
 \bpr
@@ -1490,7 +1503,7 @@ For a square matrix $A$ and its characteristic polynomial $p_A$, the Cayley–Ha
 \sssc{Diagonalization}
 An $n\times n$ matrix $A$ is called diagonalizable iff there exists an $n\times n$ diagonal matrix $D$ and $n\times n$ invertible matrix $P$ such that:
 \[A=PDP^{-1}\]
-The diagonalization of $A$ is the process of finding $D$.
+The diagonalization of $A$ is that equation or the process of finding $D$.
 \sssc{Diagonalization theorem}
 An $n\times n$ matrix $A$ is diagonalizable iff there exists $n$ linearly independent eigenvectors $(v_1,\ldots,v_n)$, which is implied by but does not imply that $A$ has $n$ distinct eigenvalue.
 \bpr
@@ -1518,14 +1531,10 @@ The $i$th column of $P$ is $Pe_i$.
 \[AP{-1}e_i=PDe_i=d_{ii}Pe_i\]
 \epr
 \sssc{Algorithm for matrix diagonalization}
-For a diagonalizable $n\times n$ matrix $A$,
-\begin{enumerate}
-\item For each eigenvalue $\lambda_i$ of the matrix $A$, solve
+To construct the diagonalization of a diagonalizable $n\times n$ matrix $A$, solve its characteristic equation to obtain its eigenvalues, for each eigenvalue $\lambda_i$ of $A$, solve
 \[(A-\lambda_iI_n)v=0\]
-and obtain a basis $\calB_i$ of the eigenspace corresponding to $\lambda_i$.
-\item Compose matrix \(P\) with each eigenvector of $A$ as a column.
-\end{enumerate}
-
+to obtain a basis $\calB_i$ of the eigenspace corresponding to $\lambda_i$, for each vector $v$ in $\calB_i$, take an undecided column $j$ of $P$ and assign $v$ to it, and assign $\lambda_i$ to $d_{jj}$. After the iteration, every column of $P$ is decided, and we obtain $P$ and $D$ such that
+\[A=PDP^{-1}\]
 \sssc{Exponentiation of diagonalizable matrix}
 If $D$ is a $n\times n$ diagonal matrix, $P$ is an $n\times n$ invertible matrix, and
 \[A=PDP^{-1}\]
