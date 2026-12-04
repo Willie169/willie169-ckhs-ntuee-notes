@@ -21,7 +21,9 @@ If not empty, a tree is recursively defined as a distinguished node $r$ called r
 \item Leaf: A node with no children is called a leaf, external node, or exterior node.
 \item Internal node: A node that is not a leaf is called an internal node or interior node.
 \item Depth: The number of edges from the root to a node is called the depth of the node, while the root has depth $0$.
-\item Height: The height of a leaf is defined as 0. The height of an internal node is defined as the maximum height of its children plus 1. The maximum depth of the nodes, i.e., the height of its root, is called the height or depth of the tree and denoted $h$. The height or depth of an empty tree is defined as -1. Some define heights of nodes and trees as the definition here plus 1, which is not used here.
+\item Height: The height of a leaf is defined as 1. The height of an internal node is defined as the maximum height of its children plus 1. The maximum depth of the nodes, i.e., the height of its root, is called the height or depth of the tree and denoted $h$. The height or depth of an empty tree is defined as 0.
+
+Some define heights of nodes and trees as the definition here minus 1, which is not used here.
 \item Ancestors: The ancestors of a node is recursively defined as itself for root and itself and the ancestors of its parent for non-root nodes.
 \item Descendants: The descendants of a node is recursively defined as itself for leaves and itself and the descendants of its children for internal nodes.
 \item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right order or indices of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
@@ -48,7 +50,7 @@ A complete $n$-ary tree is indexed from top to bottom and then from left to righ
 \sssc{Perfect}
 A complete $n$-ary tree where all leaves are of the same depth is called perfect.
 
-A perfect $n$-ary tree with height $k$ has $\sum_{j=0}^kn^j$ nodes.
+A perfect $n$-ary tree with height $k$ has $\sum_{j=0}^{k-1}n^j$ nodes.
 \ssc{Binary tree}
 \sssc{Binary tree}
 In a binary tree, the two possible children of a node $x$ are called left child, denoted $x.\operatorname{left}$, and right child, denoted $x.\operatorname{right}$. A child is either left or right but not both even if it has no sibling. The subtrees rooted at left child and right child of a node $x$ are called left subtree and right subtree of $x$ and denoted $\operatorname{left}(x)$ and $\operatorname{right}(x)$ respectively.
@@ -60,7 +62,7 @@ For a complete binary tree with $n$ nodes:
 \item The right child of node $i$ is $2i$ for all integers $i\le\frac{n}{2}$.
 \eit
 \sssc{Perfect binary tree}
-A perfect binary tree with height $k$ has $2^{k+1}-1$ nodes.
+A perfect binary tree with height $k$ has $2^k-1$ nodes.
 \sssc{Balanced tree}
 A type of binary tree with height $O(\log n)$ where $n$ is the number of nodes is called balanced.
 \sssc{Balance factor (bf)}
@@ -220,48 +222,44 @@ Using generating function:
 \ssc{AVL tree (Adelson-Velsky and Landis tree)}
 \sssc{AVL tree (Adelson-Velsky and Landis tree)}
 An AVL tree is a self-balancing binary search tree (BST) that keeps info of height, invented by Georgy Adelson-Velsky and Evgenii Landis. An AVL tree needs to comply with the property that for every node with two children in the tree, the height of its left and right subtrees differ by at most 1.
-
-Some define heights of nodes and AVL trees as the definition used here plus 1, which is not used here.
 \sssc{Relation of height and numbers of nodes}
 Let the minimum number of nodes in an AVL tree of height $h$ be $N_h$. Since the minimum numbers of subtrees height of the root of an AVL tree of height $h$ are $h-1$ and $h-2$, we have:
-\[N_{-1}=0\]
-\[N_0=1\]
-\[N_h=N_{h-1}+N_{h-2}+1,\quad h\in\bbN\]
-\[N_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+3}-\qty(\frac{1-\sqrt{5}}{2})^{h+3})-1,\quad h+1\in\bbN_0\]
+\[N_0=0\]
+\[N_1=1\]
+\[N_h=N_{h-1}+N_{h-2}+1,\quad h-1\in\bbN\]
+\[N_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1,\quad h\in\bbN_0\]
 \bpr
 Use characteristic equation:
-\[x^2-x-1=0 \]
+\[x^2-x-1=0\]
 Let
 \[\varphi=\frac{1+\sqrt{5}}{2}\]
 Note that
 \[\frac{3+\sqrt{5}}{2}=\varphi^2=\varphi+1\]
 \[2+\sqrt{5}=\varphi^3=2\varphi+1\]
-\[\frac{7+3\sqrt{5}}{2}=\varphi^4=3\varphi+2\]
 \[\frac{1-\sqrt{5}}{2}=-\frac{1}{\varphi}=1-\varphi\]
-\[\frac{3-\sqrt{5}}{2}=\frac{1}{\varphi^2}=1-\frac{1}{\varphi}=2-\varphi\]
 \[x=\frac{1\pm\sqrt{5}}{2}=\varphi,-\frac{1}{\varphi}\]
 \[N_h=a\varphi^h+b\qty(-\frac{1}{\varphi})^h+c\]
-\[N_0=a+b+c=1\]
-\[N_1=a\varphi-\frac{b}{\varphi}+c=0+1+1=2\]
-\[N_2=a\varphi^2+\frac{b}{\varphi^2}+c=1+2+1=4\]
-\[N_2=a\qty(\varphi+1)-b\qty(\frac{1}{\varphi}-1)+c=4\]
-\[N_2-N_1=a+b=4-2=2\]
-\[c=N_0-(a+b)=1-2=-1\]
-\[N_1-c=a\varphi-\frac{2-a}{\varphi}=2+1=3\]
-\[a\qty(\varphi^2+1)=3\varphi+2\]
-\[a=\frac{3\varphi+2}{\varphi+2}=\frac{\varphi^4}{\varphi+2}\]
-\[b=2-a=\frac{2-\varphi}{\varphi+2}=\frac{1}{\varphi^2\qty(\varphi+2)}\]
-\[N_h=\frac{1}{\varphi+2}\qty(\varphi^{h+4}+\qty(-\frac{1}{\varphi})^{h+2})-1\]
+\[N_0=a+b+c=0\]
+\[N_1=a\varphi-\frac{b}{\varphi}+c=1\]
+\[N_2=a\varphi^2+\frac{b}{\varphi^2}+c=0+1+1=2\]
+\[N_2=a\qty(\varphi+1)-b\qty(\frac{1}{\varphi}-1)+c=2\]
+\[N_2-N_1=a+b=2-1=1\]
+\[c=N_0-(a+b)=0-1=-1\]
+\[N_1-c=a\varphi-\frac{1-a}{\varphi}=1+1=2\]
+\[a\qty(\varphi^2+1)=2\varphi+1\]
+\[a=\frac{2\varphi+1}{\varphi+2}=\frac{\varphi^3}{\varphi+2}\]
+\[b=1-a=\frac{1-\varphi}{\varphi+2}=\frac{1}{\varphi\qty(\varphi+2)}\]
+\[N_h=\frac{1}{\varphi+2}\qty(\varphi^{h+3}+\qty(-\frac{1}{\varphi})^{h+1})-1\]
 \[\frac{1}{\varphi+2}=\frac{2}{5+\sqrt{5}}=\frac{1}{\sqrt{5}\varphi}\]
-\[N_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+3}-\qty(\frac{1-\sqrt{5}}{2})^{h+3})-1\]
+\[N_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1\]
 \epr
 So
 \[N_h=\Theta(\qty(\frac{1+\sqrt{5}}{2})^h)\]
 \[h=\log_{\frac{1+\sqrt{5}}{2}}N_h+O(1)\approx 1.44\log_2N_h+O(1)\]
 Let the maximum number of nodes in an AVL tree of height $h$ be $M_h$. Since the maximum numbers of subtrees height of the root of an AVL tree of height $h$ are $h-1$, we have:
-\[M_{-1}=0\]
-\[M_h=2M_{h-1}+1,\quad h\in\bbN_0\]
-\[M_h=2^{h+1}-1,\quad h+1\in\bbN_0\]
+\[M_0=0\]
+\[M_h=2M_{h-1}+1,\quad h\in\bbN\]
+\[M_h=2^h-1,\quad h\in\bbN_0\]
 So
 \[M_h\in\Theta(\log_2M_h)\]
 \[h=\log_2M_h+O(1)\]
@@ -318,21 +316,21 @@ to the root: For each node $x$ encountered, check if heights of its left and rig
 The worst-case and amortized time complexities are $O(h)=O(\log n)$.
 \sssc{Number of distinct AVL tree shapes}
 The number $A_{h,n}$ of distinct shapes of AVL trees with $n$ nodes and height $h$ is:
-\[A_{-1,0}=1\]
-\[A_{-1,n}=0,\quad n\ne0\]
-\[A_{0,1}=1\]
-\[A_{0,n}=0,\quad n\ne1\]
-\[A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i},\quad h\in\bbN,n\in\bbN_0\]
+\[A_{0,0}=1\]
+\[A_{0,n}=0,\quad n\ne0\]
+\[A_{1,1}=1\]
+\[A_{1,n}=0,\quad n\ne1\]
+\[A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i},\quad h-1\in\bbN,n\in\bbN_0\]
 \bpr
 The root uses one node, leaving $n-1$ nodes for the two subtrees. Since the whole tree has height $h$, the two trees must either have heights $h-1,h-2$ or both have height $h-1$. Thus,
 \[A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i}\]
 \epr
 \sssc{Number of distinct AVL tree shapes with minimum number of nodes given height}
 The number $B_h$ of distinct shapes of AVL trees with height $h$ and minimum number of nodes is:
-\[B_{-1}=1\]
 \[B_0=1\]
-\[B_h=2B_{h-1}B_{h-2},\quad h\in\bbN\]
-\[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1},\quad h+1\in\bbN_0\]
+\[B_1=1\]
+\[B_h=2B_{h-1}B_{h-2},\quad h-1\in\bbN\]
+\[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1},\quad h\in\bbN_0\]
 \bpr
 To minimize the number of nodes, the two subtrees of root must be the AVL tree with height $h-1,h-2$ and minimum number of nodes, which have $B_{h-1},B_{h-2}$ distinct shapes respectively. There are two possible arrangements:
 \bit
@@ -350,24 +348,23 @@ Let
 \[\varphi=\frac{1+\sqrt{5}}{2}\]
 Note that
 \[\frac{3+\sqrt{5}}{2}=\varphi^2=\varphi+1\]
-\[2+\sqrt{5}=\varphi^3=2\varphi+1\]
 \[\frac{1-\sqrt{5}}{2}=-\frac{1}{\varphi}=1-\varphi\]
 \[x=\frac{1\pm\sqrt{5}}{2}=\varphi,-\frac{1}{\varphi}\]
 \[C_h=a\varphi^h+b\qty(-\frac{1}{\varphi})^h+c\]
 \[C_0=a+b+c=\log_21=0\]
-\[C_1=a\varphi-\frac{b}{\varphi}+c=\log_2(2*1*1)=1\]
-\[C_2=a\varphi^2+\frac{b}{\varphi^2}+c=0+1+1=2\]
-\[C_2=a\qty(\varphi+1)-b\qty(\frac{1}{\varphi}-1)+c=2\]
-\[C_2-C_1=a+b=2-1=1\]
+\[C_1=a\varphi-\frac{b}{\varphi}+c=\log_21=0\]
+\[C_2=a\varphi^2+\frac{b}{\varphi^2}+c=0+0+1=1\]
+\[C_2=a\qty(\varphi+1)-b\qty(\frac{1}{\varphi}-1)+c=1\]
+\[C_2-C_1=a+b=1-0=1\]
 \[c=C_0-(a+b)=0-1=-1\]
-\[C_1-c=a\varphi-\frac{1-a}{\varphi}=1+1=2\]
-\[a\qty(\varphi^2+1)=2\varphi+1\]
-\[a=\frac{2\varphi+1}{\varphi+2}=\frac{\varphi^3}{\varphi+2}\]
-\[b=1-a=\frac{1-\varphi}{\varphi+2}=-\frac{1}{\varphi\qty(\varphi+2)}\]
-\[C_h=\frac{1}{\varphi+2}\qty(\varphi^{h+3}+\qty(-\frac{1}{\varphi})^{h+1})-1\]
+\[C_1-c=a\varphi-\frac{1-a}{\varphi}=0+1=1\]
+\[a\qty(\varphi^2+1)=\varphi+1\]
+\[a=\frac{\varphi+1}{\varphi+2}=\frac{\varphi^2}{\varphi+2}\]
+\[b=1-a=\frac{1}{\varphi+2}\]
+\[C_h=\frac{1}{\varphi+2}\qty(\varphi^{h+2}+\qty(-\frac{1}{\varphi})^h)-1\]
 \[\frac{1}{\varphi+2}=\frac{2}{5+\sqrt{5}}=\frac{1}{\sqrt{5}\varphi}\]
-\[C_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1\]
-\[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1}\]
+\[C_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1\]
+\[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1}\]
 \epr
 \ssc{Splay tree}
 \sssc{Splay tree}
@@ -586,7 +583,7 @@ To find the node containing the smallest key, start at root and go to the first 
 
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
-
+A 2-4 tree or 2-3-4 tree is a 4-way search tree whose all leaves are at the same depth.
 
 
 \ssc{An implementation of binary tree, BST, ASL tree, and splay tree in C++}
