@@ -15,10 +15,10 @@ A tree is an abstract data type of a set of nodes. A relationship between two no
 \eit
 A node can have at most one parent. If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
 
-A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified.
+A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified and thus node is often used interchangeably with its element.
 \sssc{Terminology}
 \bit
-\item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right order or indices.
+\item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right indices. The children whose indices differ by 1 are called adjacent.
 \item Leaf: A node with no children is called a leaf, external node, or exterior node.
 \item Internal node: A node that is not a leaf is called an internal node or interior node.
 \item Depth: The number of edges from the root to a node is called the depth of the node, while the root has depth $0$.
@@ -26,8 +26,8 @@ A node contains one or more elements, also called keys or items. For many types 
 \item Height (leaf 0 convention): Another convention of the definition of heights of nodes and trees as the leaf 1 convention above minus 1.
 \item Ancestors: The ancestors of a node is recursively defined as itself for root and itself and the ancestors of its parent for non-root nodes.
 \item Descendants: The descendants of a node is recursively defined as itself for leaves and itself and the descendants of its children for internal nodes.
-\item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right order or indices of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
-\item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right order or indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
+\item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right indices of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
+\item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
 \item The number of elements in a tree is denoted $n$.
 \eit
 \sssc{Tree representation}
@@ -619,14 +619,14 @@ Suppose we want to delete $x$. First search for it, if we don't found it, do not
 \item inorder successor: replace $x$ with the minimum item $y$ in the $(j+1)$th subtree of $L$, i.e. inorder successor, assign the node that $y$ is originally in, which is a leaf, to $L$, and remove $y$ from $L$,
 \item inorder predecessor: replace $x$ with the maximum item $y$ in the $j$th subtree of $L$, i.e. inorder predecessor, assign the node that $y$ is originally in, which is a leaf, to $L$, and remove $y$ from $L$,
 \eit
-and then, if $L$ does not underflow, we're done; otherwise, let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
+and then, if $L$ does not underflow, we're done; otherwise, let the parent of $L$ be $P$,
 \bit
-\item borrowing / redistribution case: if either the $(j-1)$th or $(j+1)$th child of $P$ has at least two items, choose one of them that does, and
+\item borrowing / redistribution case: if at least one adjacent sibling has at least two items, choose one of them that does, and, suppose that $L$ is the $j$th child of $P$,
 \bit
 \item if the $(j+1)$th child is chosen, let it be $K$, move the $j$th item of $P$ to $L$ and the smallest item of $K$ as the new $j$th item of $P$,
 \item if the $(j-1)$th child is chosen, let it be $K$, move the $(j-1)$th item of $P$ to $L$ and the largest item of $K$ as the new $(j-1)$th item of $P$,
 \eit
-\item merging case: if no sibling of $L$ has at least two items, then
+\item merging case: if no adjacent sibling of $L$ has at least two items, then
 \bit
 
 \eit
