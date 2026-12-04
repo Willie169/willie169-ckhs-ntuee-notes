@@ -586,7 +586,7 @@ To find the node containing the smallest key, start at root and, if the first ch
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
 \sssc{2-4 tree or 2-3-4 tree}
-A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ items has exactly $k+1$ children and whose all leaves are at the same depth. A node is full iff it contains 3 items. A node with $j$ children is called a $j$-node.
+A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ items has exactly $k+1$ children and whose all leaves are at the same depth. A node is full iff it contains 3 items. A node with $j$ children is called a $j$-node. A node with 4 items is called to be overflowing. A node with no item is called to be underflowing.
 \sssc{Relation of height and numbers of items}
 Let $n$ be the number of items and $h$ be the height of a 2-3-4 tree.
 \[2^h-1\le n\le 4^h-1\]
@@ -601,8 +601,8 @@ Thus
 Searching and finding minimum/maximum in 2-3-4 tree is the same as in multi-way search tree. For searching, if the item is not in the tree, the node we stop at is always a leaf.
 
 The time complexity is $O(\log n)$.
-\sssc{(Bottom-up) insertion}
-Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $L$, insert $x$ into $L$, even if it makes $L$ have 4 items, called overflow, and then iteratively do the following steps:
+\sssc{Bottom-up insertion}
+Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $L$, insert $x$ into $L$, even if it makes $L$ overflows, and then iteratively do the following steps:
 \ben
 \item if $L$ does not overflow, break the loop; otherwise, let the middle item of $L$ be $y$,
 \item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise let the parent of $L$ be $P$,
@@ -613,25 +613,31 @@ Suppose we want to insert $x$. First search for it, if we found it, do noting (o
 The operation that insert the middle item of $L$ into its ancestors is called promoting that item.
 
 The time complexity is $O(\log n)$.
-\sssc{Deletion}
-Suppose we want to delete $x$. First search for it, if we don't found it, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ have no item, called underflow; otherwise, suppose $x$ is the $j$th item of $L$, choose one of the following two approaches:
+\sssc{Bottom-up deletion}
+Suppose we want to delete $x$. First search for it, if we don't found it, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ underflows; otherwise, suppose $x$ is the $j$th item of $L$, choose one of the following two approaches:
 \bit
-\item inorder successor: replace $x$ with the minimum item $y$ in the $(j+1)$th subtree of $L$, i.e. inorder successor, assign the node that $y$ is originally in, which is a leaf, to $L$, and remove $y$ from $L$,
-\item inorder predecessor: replace $x$ with the maximum item $y$ in the $j$th subtree of $L$, i.e. inorder predecessor, assign the node that $y$ is originally in, which is a leaf, to $L$, and remove $y$ from $L$,
+\item inorder successor: replace $x$ with the minimum item $y$ in the $(j+1)$th subtree of $L$, i.e. inorder successor;
+\item inorder predecessor: replace $x$ with the maximum item $y$ in the $j$th subtree of $L$, i.e. inorder predecessor;
 \eit
-and then, if $L$ does not underflow, we're done; otherwise, let the parent of $L$ be $P$,
+and then, let $L$ be the node that originally contains $y$, which is a leaf, to $L$, and remove $y$ from $L$, and then, iteratively do the following steps:
+\ben
+\item if $L$ does not underflow, break the loop,
+\item if $L$ is root, remove $L$, assign its only child as the new root, and break the loop,
+\item let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
+\item borrowing / redistribution case: if at least one adjacent sibling has at least two items, then choose one of them that does, let it be $K$,
 \bit
-\item borrowing / redistribution case: if at least one adjacent sibling has at least two items, choose one of them that does, and, suppose that $L$ is the $j$th child of $P$,
+\item if $K$ is the $(j+1)$th child of $P$, move the $j$th item of $P$ to $L$ and the smallest item of $K$ as the new $j$th item of $P$;
+\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th item of $P$ to $L$ and the largest item of $K$ as the new $(j-1)$th item of $P$;
+\eit
+and then break the loop;
+\item merging case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
 \bit
-\item if the $(j+1)$th child is chosen, let it be $K$, move the $j$th item of $P$ to $L$ and the smallest item of $K$ as the new $j$th item of $P$,
-\item if the $(j-1)$th child is chosen, let it be $K$, move the $(j-1)$th item of $P$ to $L$ and the largest item of $K$ as the new $(j-1)$th item of $P$,
+\item if $K$ is the $(j+1)$th child of $P$, merge $L$, the $j$th item of $P$, and $K$ together as the $j$th child of $P$, and decrease the indices of all items of $P$ with index $>j$ by 1;
+\item if $K$ is the $(j-1)$th child of $P$, merge $L$, the $(j-1)$th item of $P$, and $K$ together as the $(j-1)$th child of $P$, and decrease the indices of all items of $P$ with index $\ge j$ by 1;
 \eit
-\item merging case: if no adjacent sibling of $L$ has at least two items, then
-\bit
-
-\eit
-\eit
-
+and then assign $P$ to $L$.
+\een
+The time complexity is $O(\log n)$.
 
 
 
