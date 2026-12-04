@@ -12,23 +12,23 @@ A tree is an abstract data type of a set of nodes. A relationship between two no
 \bit
 \item $i$ is called a child of $j$ and
 \item $j$ is called a parent of $i$; and
-\item a node can have at most one parent.
 \eit
-If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
+A node can have at most one parent. If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
+
+A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified.
 \sssc{Terminology}
 \bit
 \item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right order or indices.
 \item Leaf: A node with no children is called a leaf, external node, or exterior node.
 \item Internal node: A node that is not a leaf is called an internal node or interior node.
 \item Depth: The number of edges from the root to a node is called the depth of the node, while the root has depth $0$.
-\item Height: The height of a leaf is defined as 1. The height of an internal node is defined as the maximum height of its children plus 1. The maximum depth of the nodes, i.e., the height of its root, is called the height or depth of the tree and denoted $h$. The height or depth of an empty tree is defined as 0.
-
-Some define heights of nodes and trees as the definition here minus 1, which is not used here.
+\item Height (leaf 1 convention): The height of a leaf is defined as 1. The height of an internal node is defined as the maximum height of its children plus 1. The maximum depth of the nodes, i.e., the height of its root, is called the height or depth of the tree and denoted $h$. The height or depth of an empty tree is defined as 0. This convention will be used across this document unless otherwise specified.
+\item Height (leaf 0 convention): Another convention of the definition of heights of nodes and trees as the leaf 1 convention above minus 1.
 \item Ancestors: The ancestors of a node is recursively defined as itself for root and itself and the ancestors of its parent for non-root nodes.
 \item Descendants: The descendants of a node is recursively defined as itself for leaves and itself and the descendants of its children for internal nodes.
 \item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right order or indices of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
 \item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right order or indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
-\item The umber of nodes in a tree is denoted $n$.
+\item The number of elements in a tree is denoted $n$.
 \eit
 \sssc{Tree representation}
 A representation of tree where each pair of parent and child is connected with a edge.
@@ -50,7 +50,7 @@ A complete $n$-ary tree is indexed from top to bottom and then from left to righ
 \sssc{Perfect}
 A complete $n$-ary tree where all leaves are of the same depth is called perfect.
 
-A perfect $n$-ary tree with height $k$ has $\sum_{j=0}^{k-1}n^j$ nodes.
+A perfect $n$-ary tree with height $h$ has $\sum_{j=0}^{h-1}n^j$ nodes.
 \ssc{Binary tree}
 \sssc{Binary tree}
 In a binary tree, the two possible children of a node $x$ are called left child, denoted $x.\operatorname{left}$, and right child, denoted $x.\operatorname{right}$. A child is either left or right but not both even if it has no sibling. The subtrees rooted at left child and right child of a node $x$ are called left subtree and right subtree of $x$ and denoted $\operatorname{left}(x)$ and $\operatorname{right}(x)$ respectively.
@@ -62,7 +62,7 @@ For a complete binary tree with $n$ nodes:
 \item The right child of node $i$ is $2i$ for all integers $i\le\frac{n}{2}$.
 \eit
 \sssc{Perfect binary tree}
-A perfect binary tree with height $k$ has $2^k-1$ nodes.
+A perfect binary tree with height $h$ has $2^h-1$ nodes.
 \sssc{Balanced tree}
 A type of binary tree with height $O(\log n)$ where $n$ is the number of nodes is called balanced.
 \sssc{Balance factor (bf)}
@@ -561,30 +561,37 @@ There are three types of splay steps, each of which has two symmetric variants:
 Top-down splay has the same worst-case and amortized searching, insertion, and deletion time complexities as bottom-up splay and $O(1)$ extra space.
 \ssc{Multi-way search tree or M-way search tree}
 \sssc{Multi-way search tree or M-way search tree}
-An M-way search tree has the following properties:
+In a multi-way search tree, a node can contain multiple distinct items. An M-way search tree has the following properties:
 \bit
-\item Each internal node contains at lease two children.
-\item Each leaf contains no item.
-\item Each internal node contains exactly $d-1$ items where $d$ is the number of children of it. Let the items of an internal node be $k_1<\ldots<k_{d-1}$. We define 2 pseudo-items: $k_0$, defined to be smaller than any element except itself, and $k_d$ defined to be greater than any element except itself.
+\item Each node has at least one item. Items of a node are sorted. Suppose a node has $t$ items. Let the items of a node be $k_1<\ldots<k_t$. We define 2 pseudo-items: $k_0=-\infty$, defined to be smaller than any element except itself, and $k_{t+1}=\infty$ defined to be greater than any element except itself.
+\item A pseudo-child represents an empty subtree. A node with $t$ items has exactly $t+1$ children or pseudo-children, which are indexed together from left starting at 1.
 \item Any item $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
+\item The maximum number $m$ of children among the nodes is called the order of the tree, and the tree is called an $m$-way search tree.
 \eit
-The maximum number of children among the nodes is called order $m$ of the tree, and the tree is called an $m$-way search tree.
 \sssc{Searching}
-Suppose we are searching for $x$ and the root of the current subtree is $r$. Start from the whole tree.
+Suppose we are searching for $x$ and the root of the current subtree is $r$ and its items are $k_1,\ldots$. Start from the whole tree.
 \bit
 \item If $x$ is an item of $r$, then we are done.
-\item If $k_{j-1}<x<k_j$, then we search in the $j$th subtree.
+\item If $k_{j-1}<x<k_j$, then
+\bit
+\item If the $j$th child exists, we search in the $j$th subtree.
+\item Otherwise, $x$ is not in the tree.
 \eit
-If until reach leaf $x$ is still not found, $x$ is not in the tree.
-
+\eit
 The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within items in a node.
 \sssc{Finding minimum and maximum}
-To find the node containing the smallest key, start at root and go to the first (i.e. leftmost) child as long as there is one that is not leaf, and the smallest item in the node we stop at is the smallest key. Similarly for find the largest key.
+To find the node containing the smallest key, start at root and, if the first child exists, go to the first subtree; otherwise the first item of current node is the smallest item. Similarly for find the largest key.
 
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
+\sssc{2-4 tree or 2-3-4 tree}
 A 2-4 tree or 2-3-4 tree is a 4-way search tree whose all leaves are at the same depth.
-
+\sssc{Number of items}
+Let $n$ be the number of items and $h$ be the height (leaf 1 convention) of a 2-4 tree.
+\[2^h-1\le n\le \]
+\bpr
+\[\sum_{j=0}^{h-1}2^j=2^h-1\]
+\[3*\sum_{j=0}^{h-1}4^j=\]
 
 \ssc{An implementation of binary tree, BST, ASL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
