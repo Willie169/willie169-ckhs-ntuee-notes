@@ -50,7 +50,8 @@ A complete $n$-ary tree is indexed from top to bottom and then from left to righ
 \sssc{Perfect}
 A complete $n$-ary tree where all leaves are of the same depth is called perfect.
 
-A perfect $n$-ary tree with height $h$ has $\sum_{j=0}^{h-1}n^j$ nodes.
+The number of nodes in a perfect $n$-ary tree with height $h$ is
+\[\sum_{j=0}^{h-1}n^j=\frac{n^h-1}{n-1}\]
 \ssc{Binary tree}
 \sssc{Binary tree}
 In a binary tree, the two possible children of a node $x$ are called left child, denoted $x.\operatorname{left}$, and right child, denoted $x.\operatorname{right}$. A child is either left or right but not both even if it has no sibling. The subtrees rooted at left child and right child of a node $x$ are called left subtree and right subtree of $x$ and denoted $\operatorname{left}(x)$ and $\operatorname{right}(x)$ respectively.
@@ -566,8 +567,8 @@ In a multi-way search tree, a node can contain multiple distinct items. An M-way
 \item Each node has at least one item. Items of a node are sorted. Suppose a node has $t$ items. Let the items of a node be $k_1<\ldots<k_t$. We define 2 pseudo-items: $k_0=-\infty$, defined to be smaller than any element except itself, and $k_{t+1}=\infty$ defined to be greater than any element except itself.
 \item A pseudo-child represents an empty subtree. A node with $t$ items has exactly $t+1$ children or pseudo-children, which are indexed together from left starting at 1.
 \item Any item $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
-\item The maximum number $m$ of children among the nodes is called the order of the tree, and the tree is called an $m$-way search tree.
 \eit
+A $m$-way search tree or a multi-way search tree with order $m$ is a multi-way search tree with the constraint that a node has at most $m-1$ items.
 \sssc{Searching}
 Suppose we are searching for $x$ and the root of the current subtree is $r$ and its items are $k_1,\ldots$. Start from the whole tree.
 \bit
@@ -585,13 +586,22 @@ To find the node containing the smallest key, start at root and, if the first ch
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
 \sssc{2-4 tree or 2-3-4 tree}
-A 2-4 tree or 2-3-4 tree is a 4-way search tree whose all leaves are at the same depth.
-\sssc{Number of items}
-Let $n$ be the number of items and $h$ be the height (leaf 1 convention) of a 2-4 tree.
-\[2^h-1\le n\le \]
+A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ items has exactly $k+1$ children and whose all leaves are at the same depth.
+\sssc{Relation of height and numbers of items}
+Let $n$ be the number of items and $h$ be the height of a 2-4 tree.
+\[2^h-1\le n\le 4^h-1\]
 \bpr
 \[\sum_{j=0}^{h-1}2^j=2^h-1\]
-\[3*\sum_{j=0}^{h-1}4^j=\]
+\[3\sum_{j=0}^{h-1}4^j=3\frac{4^h-1}{4-1}=4^h-1\]
+\epr
+\[\log_4(n+1)\le h\le\log_2(n+1)\]
+Thus
+\[h=\Theta(\log n)\]
+\sssc{Searching and finding minimum/maximum}
+Searching and finding minimum/maximum in 2-4 tree is the same as in multi-way search tree.
+
+The time complexity is $O(\log n)$.
+
 
 \ssc{An implementation of binary tree, BST, ASL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
