@@ -17,15 +17,15 @@ A tree is an abstract data type of a set of nodes. A relationship between two no
 If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
 \sssc{Terminology}
 \bit
-\item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left to right order.
+\item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right order or indices.
 \item Leaf: A node with no children is called a leaf, external node, or exterior node.
 \item Internal node: A node that is not a leaf is called an internal node or interior node.
 \item Depth: The number of edges from the root to a node is called the depth of the node, while the root has depth $0$.
 \item Height: The height of a leaf is defined as 0. The height of an internal node is defined as the maximum height of its children plus 1. The maximum depth of the nodes, i.e., the height of its root, is called the height or depth of the tree and denoted $h$. The height or depth of an empty tree is defined as -1. Some define heights of nodes and trees as the definition here plus 1, which is not used here.
 \item Ancestors: The ancestors of a node is recursively defined as itself for root and itself and the ancestors of its parent for non-root nodes.
 \item Descendants: The descendants of a node is recursively defined as itself for leaves and itself and the descendants of its children for internal nodes.
-\item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right order of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
-\item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right order of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
+\item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right order or indices of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
+\item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right order or indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
 \item The umber of nodes in a tree is denoted $n$.
 \eit
 \sssc{Tree representation}
@@ -70,7 +70,7 @@ A binary tree whose every internal node has left child and does not have right c
 
 A binary tree whose every internal node has right child and does not have left child is called right-skewed.
 \ssc{Tree traversal}
-They are defined recursively. Suppose the root is $r$.
+They are defined recursively. Suppose the root of the current subtree is $r$. Start from the whole tree.
 \sssc{Preorder traversal}
 First visit $r$, and then visit the subtrees of $r$ from left to right.
 \sssc{Postorder traversal}
@@ -113,12 +113,14 @@ The following C code provides an algorithm to reconstruct the tree recursively:
 \sssc{Binary search tree (BST)}
 A binary search tree stores keys in the nodes of a binary tree so that searching, insertion and deletion can be done efficiently. For every node $x$, all the keys in its left subtree are smaller than $x$ and all keys in its right subtree are larger than $x$. Thus, the values are distinct.
 \sssc{Searching}
-Suppose we are searching for $x$ and the root is $r$.
+Suppose we are searching for $x$ and the root of the current subtree is $r$. Start from the whole tree.
 \bit
 \item If $x=r$, then we are done.
 \item If $x<r$, then we search in the left subtree.
 \item If $x>r$, then we search in the right subtree.
 \eit
+If until reach leaf $x$ is still not found, $x$ is not in the tree.
+
 The time complexity is $O(h)$.
 \sssc{Finding minimum and maximum}
 To find the node containing the smallest key, start at root and go to the left child as long as there is one, and the leaf we stop at is the smallest key. Similarly for find the largest key.
@@ -560,6 +562,33 @@ There are three types of splay steps, each of which has two symmetric variants:
 \eit
 \eit
 Top-down splay has the same worst-case and amortized searching, insertion, and deletion time complexities as bottom-up splay and $O(1)$ extra space.
+\ssc{Multi-way search tree or M-way search tree}
+\sssc{Multi-way search tree or M-way search tree}
+An M-way search tree has the following properties:
+\bit
+\item Each internal node contains at lease two children.
+\item Each leaf contains no item.
+\item Each internal node contains exactly $d-1$ items where $d$ is the number of children of it. Let the items of an internal node be $k_1<\ldots<k_{d-1}$. We define 2 pseudo-items: $k_0$, defined to be smaller than any element except itself, and $k_d$ defined to be greater than any element except itself.
+\item Any item $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
+\eit
+The maximum number of children among the nodes is called order $m$ of the tree, and the tree is called an $m$-way search tree.
+\sssc{Searching}
+Suppose we are searching for $x$ and the root of the current subtree is $r$. Start from the whole tree.
+\bit
+\item If $x$ is an item of $r$, then we are done.
+\item If $k_{j-1}<x<k_j$, then we search in the $j$th subtree.
+\eit
+If until reach leaf $x$ is still not found, $x$ is not in the tree.
+
+The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within items in a node.
+\sssc{Finding minimum and maximum}
+To find the node containing the smallest key, start at root and go to the first (i.e. leftmost) child as long as there is one that is not leaf, and the smallest item in the node we stop at is the smallest key. Similarly for find the largest key.
+
+The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
+\ssc{2-4 tree or 2-3-4 tree}
+
+
+
 \ssc{An implementation of binary tree, BST, ASL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
 \end{document}
