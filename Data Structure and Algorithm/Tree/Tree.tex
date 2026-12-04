@@ -586,9 +586,9 @@ To find the node containing the smallest key, start at root and, if the first ch
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
 \sssc{2-4 tree or 2-3-4 tree}
-A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ items has exactly $k+1$ children and whose all leaves are at the same depth.
+A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ items has exactly $k+1$ children and whose all leaves are at the same depth. A node is full iff it contains 3 items.
 \sssc{Relation of height and numbers of items}
-Let $n$ be the number of items and $h$ be the height of a 2-4 tree.
+Let $n$ be the number of items and $h$ be the height of a 2-3-4 tree.
 \[2^h-1\le n\le 4^h-1\]
 \bpr
 \[\sum_{j=0}^{h-1}2^j=2^h-1\]
@@ -598,9 +598,31 @@ Let $n$ be the number of items and $h$ be the height of a 2-4 tree.
 Thus
 \[h=\Theta(\log n)\]
 \sssc{Searching and finding minimum/maximum}
-Searching and finding minimum/maximum in 2-4 tree is the same as in multi-way search tree.
+Searching and finding minimum/maximum in 2-3-4 tree is the same as in multi-way search tree. For searching, if the item is not in the tree, the node we stop at is always a leaf.
 
 The time complexity is $O(\log n)$.
+\sssc{(Bottom-up) insertion}
+Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $L$, iteratively do the following steps:
+\bit
+\item if $L$ is not full, insert $x$ into $L$ and break the loop;
+\item if $L$ is root and is full,
+\bit
+\item create a new node $P$, move the middle item of $L$ to $P$,
+\item split $L$ to two nodes containing the two other items respectively, both as children of $P$,
+\item insert $x$ to the right one if $x>y$ and the left one if $x<y$,
+\item assign $P$ as the new root, and
+\item break the loop;
+\eit
+\item otherwise,
+\bit
+\item let the parent of $L$ be $P$ and let the middle item of $L$ be $y$,
+\item split $L$ to two nodes containing the two other items respectively, both as children of $P$,
+\item insert $x$ to the right one if $x>y$ and the left one if $x<y$, and
+\item assign $y$ to $x$ and assign $P$ to $L$,
+\eit
+\eit
+
+
 
 
 \ssc{An implementation of binary tree, BST, ASL tree, and splay tree in C++}
