@@ -73,13 +73,13 @@ A binary tree whose every internal node has left child and does not have right c
 
 A binary tree whose every internal node has right child and does not have left child is called right-skewed.
 \ssc{Tree traversal}
-They are defined recursively. Suppose the root of the current subtree is $r$. Start from the whole tree.
+They are defined recursively. Suppose the current node is $c$. Start from the root.
 \sssc{Preorder traversal}
-First visit $r$, and then visit the subtrees of $r$ from left to right.
+First visit $c$, and then visit the subtrees of $c$ from left to right.
 \sssc{Postorder traversal}
-Visit the subtrees of $r$ from left to right, and finally visit $r$.
+Visit the subtrees of $c$ from left to right, and finally visit $c$.
 \sssc{Inorder traversal (binary tree)}
-First visit the left subtree of $r$, and then visit $r$, and then visit the right subtree of $r$.
+First visit the left subtree of $c$, and then visit $c$, and then visit the right subtree of $c$.
 \sssc{Full binary tree with distinct values can be uniquely determined by its preorder and postorder traversals}
 A full binary tree with distinct values can be uniquely determined by its preorder and postorder traversals.
 \bpr
@@ -116,14 +116,20 @@ The following C code provides an algorithm to reconstruct the tree recursively:
 \sssc{Binary search tree (BST)}
 A binary search tree stores keys in the nodes of a binary tree so that searching, insertion and deletion can be done efficiently. For every node $x$, all the keys in its left subtree are smaller than $x$ and all keys in its right subtree are larger than $x$. Thus, the values are distinct.
 \sssc{Searching}
-Suppose we are searching for $x$ and the root of the current subtree is $r$. Start from the whole tree.
+Suppose we are searching for $x$. Let $c$ be the root. Iteratively, do:
 \bit
-\item If $x=r$, then we are done.
-\item If $x<r$, then we search in the left subtree.
-\item If $x>r$, then we search in the right subtree.
+\item if $x=c$, then we found it, and break the loop;
+\item if $x<c$, then,
+\bit
+\item if $c$ has a left child, assign it to $c$;
+\item otherwise, $x$ is not in the tree, and break the loop;
 \eit
-If until reach leaf $x$ is still not found, $x$ is not in the tree.
-
+\item otherwise,
+\bit
+\item if $c$ has a right child, assign it to $c$;
+\item otherwise, $x$ is not in the tree, and break the loop;
+\eit
+\eit
 The time complexity is $O(h)$.
 \sssc{Finding minimum and maximum}
 To find the node containing the smallest key, start at root and go to the left child as long as there is one, and the leaf we stop at is the smallest key. Similarly for find the largest key.
@@ -394,7 +400,7 @@ or
 \sssc{Split}
 Given a BST and a value $x$, splitting the BST at $x$ returns two new BSTs, one containing all elements less than or equal to $x$, $L$, and the other containing all elements greater than $x$, $R$. This can be done with:
 \ben
-\item Search for $x$ in the tree. If we found it, let $y$ be that node; otherwise let $y$ be the node we stop at.
+\item Search for $x$ in the tree. If we found it, let $y$ be that node; otherwise, let $y$ be the node we stop at.
 \item Splay $y$.
 \item Split its right subtree, which is $R$, from the rest of the tree, which is $L$.
 \een
@@ -570,13 +576,13 @@ In a multi-way search tree, a node can contain multiple distinct items. An M-way
 \eit
 A $m$-way search tree or a multi-way search tree with order $m$ is a multi-way search tree with the constraint that a node has at most $m-1$ items.
 \sssc{Searching}
-Suppose we are searching for $x$ and the root of the current subtree is $r$ and its items are $k_1,\ldots$. Start from the whole tree.
+Suppose we are searching for $x$. Let $c$ be the root. Denote the items of $c$ as $k_1,\ldots$.
 \bit
-\item If $x$ is an item of $r$, then we are done.
-\item If $k_{j-1}<x<k_j$, then
+\item If $x$ is an item of $c$, then we found it.
+\item If $k_{j-1}<x<k_j$, then,
 \bit
-\item If the $j$th child exists, we search in the $j$th subtree.
-\item Otherwise, $x$ is not in the tree.
+\item if the $j$th child exists, search in the $j$th subtree;
+\item otherwise, $x$ is not in the tree.
 \eit
 \eit
 The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within items in a node.
@@ -605,9 +611,8 @@ The time complexity is $O(\log n)$.
 Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $L$, insert $x$ into $L$, even if it makes $L$ overflows, and then iteratively do the following steps:
 \ben
 \item if $L$ does not overflow, break the loop; otherwise, let the middle item of $L$ be $y$,
-\item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise let the parent of $L$ be $P$,
-\item insert $y$ to $P$, called promoting, and remove it from $L$,
-\item split $L$ into two nodes containing the two sides of $y$ as two children of $P$ of appropriate index, and
+\item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
+\item move $y$ to $P$ and split $L$ into two nodes containing the two sides of $y$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
 \item assign $P$ to $L$.
 \een
 The operation that insert the middle item of $L$ into its ancestors is called promoting that item.
@@ -638,8 +643,23 @@ and then break the loop;
 and then assign $P$ to $L$.
 \een
 The time complexity is $O(\log n)$.
-
-
+\sssc{Top-down insertion}
+Suppose we want to insert $x$. Let $L$ be the root. Denote the items of $L$ as $k_1,\ldots$. Iteratively, do the following steps:
+\ben
+\item if $x$ is an item of $L$, then we found it, do noting (or update something) and break the loop;
+\item if $x$ is a full node, then,
+\ben
+\item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
+\item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
+\item assign $P$ to $L$,
+\een
+\item if $k_{j-1}<x<k_j$, then
+\bit
+\item if the $j$th child exists, assign it to $L$;
+\item otherwise, insert $x$ into $L$.
+\eit
+\een
+The time complexity is $O(\log n)$.
 
 
 
