@@ -9,15 +9,15 @@
 \ssc{Tree}
 \sssc{Tree}
 A tree is an abstract data type of a set of nodes. A relationship between two nodes $i,j$ is defined with
-\bit
+\begin{itemize}
 \item $i$ is called a child of $j$ and
 \item $j$ is called a parent of $i$; and
-\eit
+\end{itemize}
 A node can have at most one parent. If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
 
 A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified and thus node is often used interchangeably with its element.
 \sssc{Terminology}
-\bit
+\begin{itemize}
 \item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right indices. The children whose indices differ by 1 are called adjacent.
 \item Leaf: A node with no children is called a leaf, external node, or exterior node.
 \item Internal node: A node that is not a leaf is called an internal node or interior node.
@@ -29,7 +29,7 @@ A node contains one or more elements, also called keys or items. For many types 
 \item Level: Nodes of the same depth are called a level. Levels are ordered by depth. The left-to-right indices of nodes in a level is defined recursively to, if they are siblings, follow that of siblings; otherwise follow that of their parents.
 \item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
 \item The number of elements in a tree is denoted $n$.
-\eit
+\end{itemize}
 \sssc{Tree representation}
 A representation of tree where each pair of parent and child is connected with a edge.
 \sssc{Left child, right sibling representation}
@@ -57,11 +57,11 @@ The number of nodes in a perfect $n$-ary tree with height $h$ is
 In a binary tree, the two possible children of a node $x$ are called left child, denoted $x.\operatorname{left}$, and right child, denoted $x.\operatorname{right}$. A child is either left or right but not both even if it has no sibling. The subtrees rooted at left child and right child of a node $x$ are called left subtree and right subtree of $x$ and denoted $\operatorname{left}(x)$ and $\operatorname{right}(x)$ respectively.
 \sssc{Complete binary tree}
 For a complete binary tree with $n$ nodes:
-\bit
+\begin{itemize}
 \item Parent of node $i$ is node $\floor{\frac{i}{2}}$ for all integers $i>1$.
 \item The left child of node $i$ is $2i+1$ for all integers $i\le\frac{n-1}{2}$.
 \item The right child of node $i$ is $2i$ for all integers $i\le\frac{n}{2}$.
-\eit
+\end{itemize}
 \sssc{Perfect binary tree}
 A perfect binary tree with height $h$ has $2^h-1$ nodes.
 \sssc{Balanced tree}
@@ -116,20 +116,20 @@ The following C code provides an algorithm to reconstruct the tree recursively:
 \sssc{Binary search tree (BST)}
 A binary search tree stores keys in the nodes of a binary tree so that searching, insertion and deletion can be done efficiently. For every node $x$, all the keys in its left subtree are smaller than $x$ and all keys in its right subtree are larger than $x$. Thus, the values are distinct.
 \sssc{Searching}
-Suppose we are searching for $x$. Let $c$ be the root. Iteratively, do:
-\bit
-\item if $x=c$, then we found it, and break the loop;
+Suppose we are searching for $x$. Let $c$ be the root. Iteratively do:
+\begin{itemize}
+\item if $x=c$, then we found it and are done;
 \item if $x<c$, then,
-\bit
+\begin{itemize}
 \item if $c$ has a left child, assign it to $c$;
-\item otherwise, $x$ is not in the tree, and break the loop;
-\eit
+\item otherwise, $x$ is not in the tree, and we've done;
+\end{itemize}
 \item otherwise,
-\bit
+\begin{itemize}
 \item if $c$ has a right child, assign it to $c$;
-\item otherwise, $x$ is not in the tree, and break the loop;
-\eit
-\eit
+\item otherwise, $x$ is not in the tree, and we've done;
+\end{itemize}
+\end{itemize}
 The time complexity is $O(h)$.
 \sssc{Finding minimum and maximum}
 To find the node containing the smallest key, start at root and go to the left child as long as there is one, and the leaf we stop at is the smallest key. Similarly for find the largest key.
@@ -137,41 +137,41 @@ To find the node containing the smallest key, start at root and go to the left c
 The time complexity is $O(h)$.
 \sssc{Insertion}
 Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $y$,
-\bit
+\begin{itemize}
 \item if $x>y$, insert $x$ as the right child of $y$ if $x>y$, and
 \item if $x<y$, insert $x$ as the left child of $y$.
-\eit
+\end{itemize}
 The time complexity is $O(h)$.
 \sssc{Deletion}
 Suppose we want to delete $x$. First search for it, if we don't found it, do noting (or update something); otherwise,
-\bit
+\begin{itemize}
 \item if it is a leaf, delete it,
 \item if it has one child $y$, adjust $y$ as a child of the parent of $x$ of the same position as $x$ and delete $x$, and
 \item if it has two children, choose one of the following two approaches:
-\bit
+\begin{itemize}
 \item inorder successor: replace the value of $x$ with the value of the minimum element $y$ in the right subtree of $x$, i.e. inorder successor, i.e., the leftmost descendant of the right child of $x$, which has no left child but may have right child, and
-\bit
+\begin{itemize}
 \item remove node $y$ if it has no child, and
 \item replace node $y$ with its right child if it has one;
-\eit
+\end{itemize}
 \item inorder predecessor: replace the value of $x$ with the value of the maximum element $y$ in the left subtree of $x$, i.e. inorder predecessor, i.e., the rightmost descendant of the left child of $x$, which has no right child but may have left child, and
-\bit
+\begin{itemize}
 \item remove node $y$ if it has no child, and
 \item replace node $y$ with its left child if it has one;
-\eit
-\eit
-\eit
+\end{itemize}
+\end{itemize}
+\end{itemize}
 The time complexity is $O(h)$.
 \sssc{(Simple) rotation}
 A (simple) rotation on an edge between a node $p$ and its child $x$, also called rooted at or on $p$, with $p$ called root and $x$ called pivot of the rotation, is a tree operation on BST and has the following two symmetric variants:
-\bit
+\begin{itemize}
 \item Right rotation: This is done when $x$ is a left child of $p$. We perform the following assignments:
 \[p.\operatorname{left}=x.\operatorname{right}\]
 \[x.\operatorname{right}=p\]
 \item Left rotation: This is done when $x$ is a right child of $p$. We perform the following assignments:
 \[p.\operatorname{right}=x.\operatorname{left}\]
 \[x.\operatorname{left}=p\]
-\eit
+\end{itemize}
 \sssc{Uniqueness given preorder traversal}
 A BST is uniquely determined by its preorder traversal.
 \bpr
@@ -281,7 +281,7 @@ Searching and finding minimum/maximum in AVL tree is the same as in BST.
 The worst-case and amortized time complexities are $O(h)=O(\log n)$.
 \sssc{Rotation}
 When insertion/deletion, the AVL property may be violated, called unbalanced. Since an insertion/deletion involves adding/deleting a single node, this can only increase/decrease the height of some subtree by 1. Thus, if the AVL property is violated at a node $x$, it means that the heights of left and right subtrees of it differ by exactly 2. We need to transform the tree to restore the AVL property, called rebalancing, using a single/simple rotation or a double rotation, each has two symmetric variants:
-\bit
+\begin{itemize}
 \item LL case / right single rotation: Let the left child of $x$ be $y$. The LL case is where the left subtree of $y$ has height $h+1$, while the right subtree of $y$ and the right subtree of $x$ have height $h$. We perform a right rotation on the edge between $x$ and $y$, i.e.,
 \[x.\operatorname{left}=y.\operatorname{right}\]
 \[y.\operatorname{right}=x\]
@@ -298,28 +298,28 @@ When insertion/deletion, the AVL property may be violated, called unbalanced. Si
 \[z.\operatorname{right}=y\]
 \[x.\operatorname{right}=z.\operatorname{left}\]
 \[z.\operatorname{left}=x\]
-\eit
+\end{itemize}
 \sssc{Insertion}
 Insertion in AVL tree involves first doing insertion as with a normal BST, and then tracing the path from the new leaf to the root: For each node $x$ encountered, check if heights of its left and right subtrees differ by at most 1,
-\bit
+\begin{itemize}
 \item if yes, proceed to the parent of $x$;
-\item if not, we say the AVL property is violated at $x$ and perform rotations to restore it, and then break the loop since no second violation may exist.
-\eit
+\item if not, we say the AVL property is violated at $x$ and perform rotations to restore it, and then we've done since no second violation may exist.
+\end{itemize}
 \bpr
 Let $x$ be the first node encountered when traversing upward from the newly inserted node toward the root that violates the AVL property. Since an insertion involves adding a single node, this can only increase the height of some subtree by 1. Thus, the heights of the left and right subtrees differ by exactly 2. For any of the four cases (LL, RR, LR, RL), since the inserted node must be in the subtree of height $h+1$ of $y$, the height of the subtree whose root is $x$ has height $h+2$ both before insertion and after rotation. Thus, the fact that the AVL property is satisfied for all ancestors of $x$ before insertion implies that the AVL property is satisfied for all ancestors of $x$ after rotation.
 \epr
 The worst-case and amortized time complexities are $O(h)=O(\log n)$.
 \sssc{Deletion}
 Deletion in AVL tree involves first doing deletion the same as in BST, and then tracing the path from
-\bit
+\begin{itemize}
 \item the original parent of the deleted node if the deleted node had zero or one child, and
 \item the original parent of the inorder successor or inorder predecessor that was moved if the deleted node had two children,
-\eit
+\end{itemize}
 to the root: For each node $x$ encountered, check if heights of its left and right subtrees differ by at most 1,
-\bit
+\begin{itemize}
 \item if yes, proceed to the parent of $x$;
 \item if not, we say the AVL property is violated at $x$ and perform rotations to restore it, and then proceed to the parent of $x$ since violation may propagate upwards.
-\eit
+\end{itemize}
 The worst-case and amortized time complexities are $O(h)=O(\log n)$.
 \sssc{Number of distinct AVL tree shapes}
 The number $A_{h,n}$ of distinct shapes of AVL trees with $n$ nodes and height $h$ is:
@@ -340,10 +340,10 @@ The number $B_h$ of distinct shapes of AVL trees with height $h$ and minimum num
 \[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1},\quad h\in\bbN_0\]
 \bpr
 To minimize the number of nodes, the two subtrees of root must be the AVL tree with height $h-1,h-2$ and minimum number of nodes, which have $B_{h-1},B_{h-2}$ distinct shapes respectively. There are two possible arrangements:
-\bit
+\begin{itemize}
 \item Left subtree has height $h-1$, and right subtree has height $h-2$.
 \item Left subtree has height $h-2$, and right subtree has height $h-1$.
-\eit
+\end{itemize}
 Thus,
 \[B_h=2B_{h-1}B_{h-2}\]
 Let
@@ -375,58 +375,58 @@ Note that
 \epr
 \ssc{Splay tree}
 \sssc{Splay tree}
-A splay tree is a self-adjusting binary search tree (BST) that keeps no info of height and in which every access operation moves the accessed node to the root through an operation called splaying, invented by Daniel Dominic Sleator and Robert Endre Tarjan. The idea is locality, that is,  if an item is accessed, it is likely to be accessed again soon. The worst-case searching, insertion, and deletion time complexities are as with a normal BST, while the amortized time complexities are $O(\log n)$.
+A splay tree is a self-adjusting binary search tree (BST) that keeps no info of height and in which every access operation moves the accessed node to the root through an operation called splaying, invented by Daniel Dominic Sleator and Robert Endre Tarjan. The idea is locality, that is,  if a key is accessed, it is likely to be accessed again soon. The worst-case searching, insertion, and deletion time complexities are as with a normal BST, while the amortized time complexities are $O(\log n)$.
 \sssc{(Bottom-up) splay}
 When a node $x$ is accessed, a (bottom-up) splay operation consisting of a sequence of splay steps is performed on $x$ to move it to the root, called splaying $x$. Let the parent of $x$ be $p$ and the parent of $p$ be $g$. There are three types of splay steps, each of which has two symmetric variants:
-\bit
+\begin{itemize}
 \item Zig / simple rotation step: This is done if $x$ is a child of the root. We perform a rotation on the edge between root and $x$. This only happens as the last step and only happens when $x$ originally has odd depth.
 \item Zig-zig step: This is done either when $x$ is a left child of $p$ and $p$ is a left child of $g$, or when $x$ is a right child of $p$ and $p$ is a right child of $g$. We perform a rotation on the edge between $g$ and $p$ and then a rotation on the edge between $p$ and $x$.
 \item Zig-zag step: This is done either when $x$ is a left child of $p$ and $p$ is a right child of $g$, or when $x$ is a right child of $p$ and $p$ is a left child of $g$. We perform a rotation on the edge between $p$ and $x$, and then a rotation on the edge between $g$ and $x$, now at the original position of $p$.
-\eit
+\end{itemize}
 A zig step is a 1-level splay step while a zig-zig or zig-zag step is a 2-level splay step.
 \sssc{Searching and finding minimum/maximum}
 Searching and finding minimum/maximum in splay tree involves first doing the operation as with a normal BST and then splay the found node if found.
 \sssc{Join}
 Given two BSTs $S$ and $T$ such that all elements of $S$ are smaller than all elements of $T$, the following steps can be used to join them to a single BST: either
-\ben
-\item Splay the largest item in $S$. Now this item is in the root $r$ of $S$ and has no right child.
+\begin{enumerate}
+\item Splay the largest key in $S$. Now this key is in the root $r$ of $S$ and has no right child.
 \item Set the right child of the new root $r$ of $S$ to the root of $T$.
-\een
+\end{enumerate}
 or
-\ben
-\item Splay the smallest item in $T$. Now this item is in the root $r$ of $T$ and has no left child.
+\begin{enumerate}
+\item Splay the smallest key in $T$. Now this key is in the root $r$ of $T$ and has no left child.
 \item Set the left child of the new root $r$ of $T$ to the root of $S$.
-\een
+\end{enumerate}
 \sssc{Split}
 Given a BST and a value $x$, splitting the BST at $x$ returns two new BSTs, one containing all elements less than or equal to $x$, $L$, and the other containing all elements greater than $x$, $R$. This can be done with:
-\ben
+\begin{enumerate}
 \item Search for $x$ in the tree. If we found it, let $y$ be that node; otherwise, let $y$ be the node we stop at.
 \item Splay $y$.
 \item Split its right subtree, which is $R$, from the rest of the tree, which is $L$.
-\een
+\end{enumerate}
 \sssc{Insertion}
 To insert a value $x$ into a splay tree, there are two ways: either
-\ben
+\begin{enumerate}
 \item Insert $x$ as with a normal BST.
 \item Splay $x$.
-\een
+\end{enumerate}
 or
-\ben
+\begin{enumerate}
 \item Split at $x$. However, if $x$ is found in the tree, stop after splaying $x$.
 \item Create a new tree with $x$ as root and the two split trees as its subtrees.
-\een
+\end{enumerate}
 \sssc{Deletion}
 To delete a node $x$ from a splay tree: either
-\ben
+\begin{enumerate}
 \item Search for $x$.
 \item Splay $x$.
 \item Delete $x$ and join the two subtrees of $x$.
-\een
+\end{enumerate}
 or
-\ben
+\begin{enumerate}
 \item Delete $x$ as with a normal BST.
 \item Splay the original parent of the deleted $x$.
-\een
+\end{enumerate}
 \sssc{Amortized analysis}
 We define size of a node $s(x)$ as the number of nodes in the subtree whose root is node $x$, rank of a node as
 \[r(x)=\log_2s(x)\]
@@ -434,7 +434,7 @@ and potential function of a tree $P(T)$ is
 \[P(T)=\sum_{x\in T}r(x)\]
 The actual cost $C_i$ of an operation $i$ is defined as the number of rotations in the operation. Let the state before operation $i$ be denoted by the original functions and the state after operation $i$ be denoted with a prime symbol. The amortized cost $A_i$ of an operation $i$ with actual cost $C_i$ that transforms the tree $T_{i-1}$ to $T_i$ is defined as
 \[A_i=C_i+\Delta P=C_i+P(T_i)-P(T_{i-1})\]
-\bit
+\begin{itemize}
 \item Zig step:
 \[C_i=1\]
 \[r'(p)\le r(p)\]
@@ -466,7 +466,7 @@ Hence
 \[r(x)\le r(p)\le r(g)\]
 \[\Delta P=r'(x)+r'(p)+r'(g)-r(x)-r(p)-r(g)\le 3(r'(x)-r(x))-2\]
 \[A_i\le 3(r'(x)-r(x))\]
-\eit
+\end{itemize}
 When splaying a node $x$, zero or more 2-level splay steps followed by zero or one 1-level splay step is conducted. Let $r_2(x)$ be the rank of $x$ just after the last 2-level splay step and $r_f(x)$ be the final rank of $x$. The amortized cost $A$ of splaying $x$ is
 \[\ba
 	A&\le 1+r_f(x)-r_2(x)+3(r_2(x)-r(x))\\
@@ -545,12 +545,12 @@ Use working set theorem.
 \epr
 \sssc{Top-down splay}
 An alternative implementation of splay that is done together with traversal from root to the node $x$ to be accessed. Top-down splay also consists of a sequence of splay steps. We start at the root and maintain two trees, left tree $L$ of nodes smaller than $x$ and right tree $R$ of nodes larger than $x$. The original tree is called middle or center tree. In each step, the current node in the middle tree is denoted $m$, which is root of the original tree, the current node in the left tree is denoted $l$, and the current node of the right tree is denoted $r$. We first define linking, which has two symmetric variants:
-\bit
+\begin{itemize}
 \item Right linking: If $R$ is nonempty, connect $m$ as the left child of $r$ and then assign $r$ as it; if $R$ is empty, assign $m$ as both the root of $R$ and $r$; and then detach the left child of $m$ and assign it as the new $m$.
 \item Left linking: If $L$ is nonempty, connect $m$ as the right child of $l$ and then assign $l$ as it; if $L$ is empty, assign $m$ as both the root of $L$ and $l$; and then detach the right child of $m$ and assign it as the new $m$.
-\eit
+\end{itemize}
 There are three types of splay steps, each of which has two symmetric variants:
-\bit
+\begin{itemize}
 \item LL case zig-zig step: This is done when $x<m.\operatorname{left}$ and $m.\operatorname{left}.\operatorname{left}$ exists. We perform a right rotation on the edge between $m$ and its left child, and assign its original left child, now parent, as the new $m$, and then perform a right linking.
 \item RR case zig-zig step: This is done when $x>m.\operatorname{right}$ and $m.\operatorname{right}.\operatorname{right}$ exists. We perform a left rotation on the edge between $m$ and its right child, and assign its original right child, now parent, as the new $m$, and then a left linking.
 
@@ -560,41 +560,41 @@ There are three types of splay steps, each of which has two symmetric variants:
 \item RL case zig-zag step: This is done when $x$ is in $m.\operatorname{right}.\operatorname{left}$, i.e., $m<x\le m.\operatorname{right}$. We perform a left linking.
 \item $x=m$, $x<m$ and $m$ has no left child, or $x>m$ and $m$ has no right child: We stop the traversal and go to the last step.
 \item Last step:
-\bit
+\begin{itemize}
 \item If $L$ is nonempty, connect $m.\operatorname{left}$ as $l.\operatorname{right}$, and connect the root of $L$ as $m.\operatorname{left}$;
 \item if $R$ is nonempty, connect $m.\operatorname{right}$ as $r.\operatorname{left}$, and connect the root of $R$ as $m.\operatorname{right}$.
-\eit
-\eit
+\end{itemize}
+\end{itemize}
 Top-down splay has the same worst-case and amortized searching, insertion, and deletion time complexities as bottom-up splay and $O(1)$ extra space.
 \ssc{Multi-way search tree or M-way search tree}
 \sssc{Multi-way search tree or M-way search tree}
-In a multi-way search tree, a node can contain multiple distinct items. An M-way search tree has the following properties:
-\bit
-\item Each node has at least one item. Items of a node are sorted. Suppose a node has $t$ items. Let the items of a node be $k_1<\ldots<k_t$. We define 2 pseudo-items: $k_0=-\infty$, defined to be smaller than any element except itself, and $k_{t+1}=\infty$ defined to be greater than any element except itself.
-\item A pseudo-child represents an empty subtree. A node with $t$ items has exactly $t+1$ children or pseudo-children, which are indexed together from left starting at 1.
-\item Any item $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
-\eit
-A $m$-way search tree or a multi-way search tree with order $m$ is a multi-way search tree with the constraint that a node has at most $m-1$ items.
+In a multi-way search tree, a node can contain multiple distinct keys. An M-way search tree has the following properties:
+\begin{itemize}
+\item Each node has at least one key. Keys of a node are sorted. Suppose a node has $t$ keys. Let the keys of a node be $k_1<\ldots<k_t$. We define 2 pseudo-keys: $k_0=-\infty$, defined to be smaller than any element except itself, and $k_{t+1}=\infty$ defined to be greater than any element except itself.
+\item A pseudo-child represents an empty subtree. A node with $t$ keys has exactly $t+1$ children or pseudo-children, which are indexed together from left starting at 1.
+\item Any key $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
+\end{itemize}
+A $m$-way search tree or a multi-way search tree with order $m$ is a multi-way search tree with the constraint that a node has at most $m-1$ keys.
 \sssc{Searching}
-Suppose we are searching for $x$. Let $c$ be the root. Denote the items of $c$ as $k_1,\ldots$.
-\bit
-\item If $x$ is an item of $c$, then we found it.
+Suppose we are searching for $x$. Let $c$ be the root. Denote the keys and pseudo-keys of $c$ as $k_0,k_1,\ldots$.
+\begin{itemize}
+\item If $x$ is an key of $c$, then we found it.
 \item If $k_{j-1}<x<k_j$, then,
-\bit
+\begin{itemize}
 \item if the $j$th child exists, search in the $j$th subtree;
 \item otherwise, $x$ is not in the tree.
-\eit
-\eit
-The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within items in a node.
+\end{itemize}
+\end{itemize}
+The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within keys in a node.
 \sssc{Finding minimum and maximum}
-To find the node containing the smallest key, start at root and, if the first child exists, go to the first subtree; otherwise the first item of current node is the smallest item. Similarly for find the largest key.
+To find the node containing the smallest key, start at root and, if the first child exists, go to the first subtree; otherwise the first key of current node is the smallest key. Similarly for find the largest key.
 
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
 \sssc{2-4 tree or 2-3-4 tree}
-A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ items has exactly $k+1$ children and whose all leaves are at the same depth. A node is full iff it contains 3 items. A node with $j$ children is called a $j$-node. A node with 4 items is called to be overflowing. A node with no item is called to be underflowing.
-\sssc{Relation of height and numbers of items}
-Let $n$ be the number of items and $h$ be the height of a 2-3-4 tree.
+A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ keys has exactly $k+1$ children and whose all leaves are at the same depth. A node with 3 keys is called a full node. A node with $j$ children is called a $j$-node. A node with 4 keys is called to be overflowing. A node with no key is called to be underflowing.
+\sssc{Relation of height and numbers of keys}
+Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 \[2^h-1\le n\le 4^h-1\]
 \bpr
 \[\sum_{j=0}^{h-1}2^j=2^h-1\]
@@ -604,63 +604,142 @@ Let $n$ be the number of items and $h$ be the height of a 2-3-4 tree.
 Thus
 \[h=\Theta(\log n)\]
 \sssc{Searching and finding minimum/maximum}
-Searching and finding minimum/maximum in 2-3-4 tree is the same as in multi-way search tree. For searching, if the item is not in the tree, the node we stop at is always a leaf.
+Searching and finding minimum/maximum in 2-3-4 tree is the same as in multi-way search tree. For searching, if the key is not in the tree, the node we stop at is always a leaf.
 
 The time complexity is $O(\log n)$.
 \sssc{Bottom-up insertion}
 Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $L$, insert $x$ into $L$, even if it makes $L$ overflows, and then iteratively do the following steps:
-\ben
-\item if $L$ does not overflow, break the loop; otherwise, let the middle item of $L$ be $y$,
+\begin{enumerate}
+\item if $L$ does not overflow, we've done; otherwise, let the middle key of $L$ be $y$,
 \item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
 \item move $y$ to $P$ and split $L$ into two nodes containing the two sides of $y$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
 \item assign $P$ to $L$.
-\een
-The operation that insert the middle item of $L$ into its ancestors is called promoting that item.
+\end{enumerate}
+The operation that insert the middle key of $L$ into its ancestors is called promoting that key.
 
 The time complexity is $O(\log n)$.
 \sssc{Bottom-up deletion}
-Suppose we want to delete $x$. First search for it, if we don't found it, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ underflows; otherwise, suppose $x$ is the $j$th item of $L$, choose one of the following two approaches:
-\bit
-\item inorder successor: replace $x$ with the minimum item $y$ in the $(j+1)$th subtree of $L$, i.e. inorder successor;
-\item inorder predecessor: replace $x$ with the maximum item $y$ in the $j$th subtree of $L$, i.e. inorder predecessor;
-\eit
+Suppose we want to delete $x$. First search for it, if it's not in the tree, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ underflows; otherwise, suppose $x$ is the $j$th key of $L$, choose one of the following two approaches:
+\begin{itemize}
+\item inorder successor: replace $x$ with the minimum key $y$ in the $(j+1)$th subtree of $L$, i.e. inorder successor;
+\item inorder predecessor: replace $x$ with the maximum key $y$ in the $j$th subtree of $L$, i.e. inorder predecessor;
+\end{itemize}
 and then, let $L$ be the node that originally contains $y$, which is a leaf, to $L$, and remove $y$ from $L$, and then, iteratively do the following steps:
-\ben
-\item if $L$ does not underflow, break the loop,
-\item if $L$ is root, remove $L$, assign its only child as the new root, and break the loop,
+\begin{enumerate}
+\item if $L$ does not underflow, we've done,
+\item if $L$ is root, remove $L$, assign its only child as the new root, and we've done;
 \item let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
-\item borrowing / redistribution case: if at least one adjacent sibling has at least two items, then choose one of them that does, let it be $K$,
-\bit
-\item if $K$ is the $(j+1)$th child of $P$, move the $j$th item of $P$ to $L$ and the smallest item of $K$ as the new $j$th item of $P$;
-\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th item of $P$ to $L$ and the largest item of $K$ as the new $(j-1)$th item of $P$;
-\eit
-and then break the loop;
+\item there are two cases:
+\begin{itemize}
+\item borrowing / redistribution case: if at least one adjacent sibling has at least two keys, then choose one of them that does, let it be $K$,
+\begin{itemize}
+\item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$;
+\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$;
+\end{itemize}
+and we've done;
 \item merging case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
-\bit
-\item if $K$ is the $(j+1)$th child of $P$, merge $L$, the $j$th item of $P$, and $K$ together as the $j$th child of $P$, and decrease the indices of all items of $P$ with index $>j$ by 1;
-\item if $K$ is the $(j-1)$th child of $P$, merge $L$, the $(j-1)$th item of $P$, and $K$ together as the $(j-1)$th child of $P$, and decrease the indices of all items of $P$ with index $\ge j$ by 1;
-\eit
-and then assign $P$ to $L$.
-\een
+\begin{itemize}
+\item if $K$ is the $(j+1)$th child of $P$, merge $L$, the $j$th key of $P$, and $K$ together as the $j$th child of $P$, and decrease the indices of all keys of $P$ with index $>j$ by 1;
+\item if $K$ is the $(j-1)$th child of $P$, merge $L$, the $(j-1)$th key of $P$, and $K$ together as the $(j-1)$th child of $P$, and decrease the indices of all keys of $P$ with index $\ge j$ by 1;
+\end{itemize}
+and assign $P$ to $L$.
+\end{itemize}
+\end{enumerate}
 The time complexity is $O(\log n)$.
 \sssc{Top-down insertion}
-Suppose we want to insert $x$. Let $L$ be the root. Denote the items of $L$ as $k_1,\ldots$. Iteratively, do the following steps:
-\ben
-\item if $x$ is an item of $L$, then we found it, do noting (or update something) and break the loop;
-\item if $x$ is a full node, then,
-\ben
+Suppose we want to insert $x$. Let $L$ be the root. Denote the keys and pseudo-keys of $L$ as $k_0,k_1,\ldots$. Iteratively do the following steps:
+\begin{enumerate}
+\item if $x$ is an key of $L$, then we found it, do noting (or update something), and we've done;
+\item if $L$ is a full node, then,
+\begin{enumerate}
 \item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
 \item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
 \item assign $P$ to $L$,
-\een
+\end{enumerate}
 \item if $k_{j-1}<x<k_j$, then
-\bit
+\begin{itemize}
 \item if the $j$th child exists, assign it to $L$;
-\item otherwise, insert $x$ into $L$ and break the loop.
-\eit
-\een
+\item otherwise, insert $x$ into $L$, and we've done.
+\end{itemize}
+\end{enumerate}
 The time complexity is $O(\log n)$.
 \sssc{Top-down deletion}
+Suppose we want to delete $x$. Let $L$ be the root. Denote the keys and pseudo-keys of $L$ as $k_0,k_1,\ldots$. If root is leaf,
+\bit
+\item if $x$ not in root, do noting (or update something);
+\item if root has only one item, delete root and the tree becomes empty;
+\item otherwise, delete $x$ from root;
+\eit
+and we've done; otherwise, choose one of the following two approaches:
+\begin{itemize}
+\item inorder successor: for a node $N$, define $m$ as the minimum key of $L$, and define $b=1$ and $c=1$;
+\item inorder predecessor: for a node $N$, define $m$ as the maximum key of $L$, and define $b=0$ and $c$ be the number of keys in $L$ plus 1;
+\end{itemize}
+and then, iteratively do the following steps:
+\begin{enumerate}
+\item determining variables:
+\begin{itemize}
+\item if $T$ is not defined, then
+\begin{itemize}
+\item if $k_{j-1}<x<k_j$, then
+\begin{itemize}
+\item if the $j$th child exists, assign it to $C$;
+\item otherwise, it's not in the tree, do noting (or update something), and we've done;
+\end{itemize}
+\item if $L$ is an internal node,
+\begin{enumerate}
+\item assign $L$ to $T$,
+\item assign the $j+b$th child of $L$ to $C$,
+\end{enumerate}
+\item otherwise, delete $x$ from $L$, where $L$ can't underflow due to earlier restructuring, and we've done;
+\end{itemize}
+\item otherwise,
+\begin{itemize}
+\item if $L$ is an internal node, assign the $c$th child of $L$ to $C$;
+\item otherwise, $m$ is the inorder successor/predecessor of $x$, swap $x$ in $T$ and $m$ in $L$, delete $x$ from $L$, where $L$ can't underflow due to earlier restructuring, and we've done;
+\end{itemize}
+\end{itemize}
+\item if $C$ is a 2-node,
+\ben
+
+
+\een
+
+
+
+
+
+\item if $L$ is a 2-node, then
+\begin{enumerate}
+\item let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
+\item if $L$ is root, remove $L$, assign its only child as the new root, and break the loop,
+\item there are two cases:
+\begin{itemize}
+\item borrowing / redistribution / transfer / rotation case: if at least one adjacent sibling has at least two keys, then choose one of them that does, let it be $K$,
+\begin{itemize}
+\item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$;
+\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$;
+\end{itemize}
+\item merging / fusion case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
+\begin{itemize}
+\item if $K$ is the $(j+1)$th child of $P$, merge $L$, the $j$th key of $P$, and $K$ together as the $j$th child of $P$ and assign the new node to $L$, and decrease the indices of all keys of $P$ with index $>j$ by 1;
+\item if $K$ is the $(j-1)$th child of $P$, merge $L$, the $(j-1)$th key of $P$, and $K$ together as the $(j-1)$th child of $P$ and assign the new node to $L$, and decrease the indices of all keys of $P$ with index $\ge j$ by 1;
+\end{itemize}
+\end{itemize}
+
+
+\begin{enumerate}
+\item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
+\item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
+\item assign $P$ to $L$,
+\end{enumerate}
+\item if $k_{j-1}<x<k_j$, then
+\begin{itemize}
+\item if the $j$th child exists, assign it to $L$;
+\item otherwise, insert $x$ into $L$ and break the loop.
+\end{itemize}
+\end{enumerate}
+The time complexity is $O(\log n)$.
 
 
 
