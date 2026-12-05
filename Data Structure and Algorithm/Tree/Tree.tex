@@ -641,8 +641,8 @@ and then, let $L$ be the node that originally contains $y$, which is a leaf, to 
 and we've done;
 \item merging / fusion case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
 \begin{itemize}
-\item if $K$ is the $(j+1)$th child of $P$, merge the $j$th key of $P$, and $K$, into $L$, as the $j$th child of $P$, decrease the indices of all keys of $P$ with index $>j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
-\item if $K$ is the $(j-1)$th child of $P$, merge the $(j-1)$th key of $P$, and $K$, into $L$, as the $(j-1)$th child of $P$, decrease the indices of all keys of $P$ with index $\ge j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
+\item if $K$ is the $(j+1)$th child of $P$, merge the $j$th key of $P$, and $K$, into $L$, as the $j$th child of $P$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
+\item if $K$ is the $(j-1)$th child of $P$, merge the $(j-1)$th key of $P$, and $K$, into $L$, as the $(j-1)$th child of $P$, decrease the indices of all keys with index $>j-1$ and all children with index $>j$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
 \end{itemize}
 and assign $P$ to $L$.
 \end{itemize}
@@ -683,7 +683,7 @@ and then, iteratively do the following steps:
 \begin{itemize}
 \item if $T$ is not defined or $P=T$, then
 \begin{itemize}
-\item if $P_{j-1}<x<P_j$, then
+\item if $P_{j-1}<x<P_j$ (can only happened if $T$ is not defined), then
 \begin{itemize}
 \item if the $j$th child of $P$ exists, assign it to $L$;
 \item otherwise, $x$ is not in the tree, do noting (or update something), and we've done;
@@ -709,8 +709,8 @@ and then, iteratively do the following steps:
 \end{itemize}
 \item merging / fusion case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
 \begin{itemize}
-\item if $K$ is the $(j+1)$th child of $P$, merge the $j$th key of $P$, and $K$, into $L$, as the $j$th child of $P$, decrease the indices of all keys of $P$ with index $>j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
-\item if $K$ is the $(j-1)$th child of $P$, merge the $(j-1)$th key of $P$, and $K$, into $L$, as the $(j-1)$th child of $P$, decrease the indices of all keys of $P$ with index $\ge j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
+\item if $K$ is the $(j+1)$th child of $P$, merge the $j$th key of $P$, and $K$, into $L$, as the $j$th child of $P$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
+\item if $K$ is the $(j-1)$th child of $P$, merge the $(j-1)$th key of $P$, and $K$, into $L$, as the $(j-1)$th child of $P$, decrease the indices of all keys with index $>j-1$ and all children with index $>j$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
 \end{itemize}
 and, if $P$ is root and is empty, make $L$ the new root and delete $P$;
 \end{itemize}
