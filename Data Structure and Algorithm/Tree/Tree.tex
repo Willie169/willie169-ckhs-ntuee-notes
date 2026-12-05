@@ -581,13 +581,13 @@ Suppose we are searching for $x$. Let $c$ be the root. Denote the keys and pseud
 \item If $x$ is an key of $c$, then we found it.
 \item If $k_{j-1}<x<k_j$, then,
 \begin{itemize}
-\item if the $j$th child exists, search in the $j$th subtree;
+\item if the $j$th child of $c$ exists, assign it to $c$;
 \item otherwise, $x$ is not in the tree.
 \end{itemize}
 \end{itemize}
 The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within keys in a node.
 \sssc{Finding minimum and maximum}
-To find the node containing the smallest key, start at root and, if the first child exists, go to the first subtree; otherwise the first key of current node is the smallest key. Similarly for find the largest key.
+To find the node containing the smallest key, start at root and, if the first child exists, go to it; otherwise the first key of current node is the smallest key. Similarly for find the largest key.
 
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
@@ -631,16 +631,16 @@ and then, let $L$ be the node that originally contains $y$, which is a leaf, to 
 \item let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
 \item there are two cases:
 \begin{itemize}
-\item borrowing / redistribution case: if at least one adjacent sibling has at least two keys, then choose one of them that does, let it be $K$,
+\item borrowing / redistribution / transfer / rotation case: if at least one adjacent sibling of $L$ has at least two keys, then choose one of them that does, let it be $K$,
 \begin{itemize}
-\item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$;
-\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$;
+\item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$, and if $L$ is not leaf, move the leftmost child of $K$ as the rightmost child $L$ and decrease indices of all remaining children of $K$ by 1;
+\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$, and if $L$ is not leaf, increase indices of all children of $L$ by 1 and move the rightmost child of $K$ as the leftmost child $L$;
 \end{itemize}
 and we've done;
-\item merging case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
+\item merging / fusion case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
 \begin{itemize}
-\item if $K$ is the $(j+1)$th child of $P$, merge $L$, the $j$th key of $P$, and $K$ together as the $j$th child of $P$, and decrease the indices of all keys of $P$ with index $>j$ by 1;
-\item if $K$ is the $(j-1)$th child of $P$, merge $L$, the $(j-1)$th key of $P$, and $K$ together as the $(j-1)$th child of $P$, and decrease the indices of all keys of $P$ with index $\ge j$ by 1;
+\item if $K$ is the $(j+1)$th child of $P$, merge the $j$th key of $P$, and $K$, into $L$, as the $j$th child of $P$, decrease the indices of all keys of $P$ with index $>j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
+\item if $K$ is the $(j-1)$th child of $P$, merge the $(j-1)$th key of $P$, and $K$, into $L$, as the $(j-1)$th child of $P$, decrease the indices of all keys of $P$ with index $\ge j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
 \end{itemize}
 and assign $P$ to $L$.
 \end{itemize}
@@ -653,18 +653,18 @@ Suppose we want to insert $x$. Let $L$ be the root. Denote the keys and pseudo-k
 \item if $L$ is a full node, then,
 \begin{enumerate}
 \item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
-\item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
+\item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ to the appropriate one of the two resulting nodes, and
 \item assign $P$ to $L$,
 \end{enumerate}
 \item if $k_{j-1}<x<k_j$, then
 \begin{itemize}
-\item if the $j$th child exists, assign it to $L$;
+\item if the $j$th child of $L$ exists, assign it to $L$;
 \item otherwise, insert $x$ into $L$, and we've done.
 \end{itemize}
 \end{enumerate}
 The time complexity is $O(\log n)$.
 \sssc{Top-down deletion}
-Suppose we want to delete $x$. Let $L$ be the root. Denote the keys and pseudo-keys of $L$ as $k_0,k_1,\ldots$. If root is leaf,
+Suppose we want to delete $x$. Let $P$ be the root. Denote the keys and pseudo-keys of $P$ as $k_0,k_1,\ldots$. If the root is a leaf,
 \bit
 \item if $x$ not in root, do noting (or update something);
 \item if root has only one item, delete root and the tree becomes empty;
@@ -672,8 +672,8 @@ Suppose we want to delete $x$. Let $L$ be the root. Denote the keys and pseudo-k
 \eit
 and we've done; otherwise, choose one of the following two approaches:
 \begin{itemize}
-\item inorder successor: for a node $N$, define $m$ as the minimum key of $L$, and define $b=1$ and $c=1$;
-\item inorder predecessor: for a node $N$, define $m$ as the maximum key of $L$, and define $b=0$ and $c$ be the number of keys in $L$ plus 1;
+\item inorder successor: for a node $N$, define $m$ as the minimum key of $P$, and define $b=1$ and $c=1$;
+\item inorder predecessor: for a node $N$, define $m$ as the maximum key of $P$, and define $b=0$ and $c$ be the number of keys in $L$ plus 1;
 \end{itemize}
 and then, iteratively do the following steps:
 \begin{enumerate}
@@ -683,66 +683,42 @@ and then, iteratively do the following steps:
 \begin{itemize}
 \item if $k_{j-1}<x<k_j$, then
 \begin{itemize}
-\item if the $j$th child exists, assign it to $C$;
-\item otherwise, it's not in the tree, do noting (or update something), and we've done;
+\item if the $j$th child of $P$ exists, assign it to $L$;
+\item otherwise, $x$ is not in the tree, do noting (or update something), and we've done;
 \end{itemize}
-\item if $L$ is an internal node,
+\item if $P$ is an internal node,
 \begin{enumerate}
-\item assign $L$ to $T$,
-\item assign the $j+b$th child of $L$ to $C$,
+\item assign $P$ to $T$,
+\item assign the $j+b$th child of $P$ to $L$,
 \end{enumerate}
-\item otherwise, delete $x$ from $L$, where $L$ can't underflow due to earlier restructuring, and we've done;
+\item otherwise, delete $x$ from $P$, where $P$ can't underflow due to earlier restructuring, and we've done;
 \end{itemize}
 \item otherwise,
 \begin{itemize}
-\item if $L$ is an internal node, assign the $c$th child of $L$ to $C$;
-\item otherwise, $m$ is the inorder successor/predecessor of $x$, swap $x$ in $T$ and $m$ in $L$, delete $x$ from $L$, where $L$ can't underflow due to earlier restructuring, and we've done;
+\item if $P$ is an internal node, assign the $c$th child of $P$ to $L$;
+\item otherwise, $m$ is the inorder successor/predecessor of $x$, swap $x$ in $T$ and $m$ in $P$, delete $x$ from $P$, where $P$ can't underflow due to earlier restructuring, and we've done;
 \end{itemize}
 \end{itemize}
-\item if $C$ is a 2-node,
-\ben
-
-
-\een
-
-
-
-
-
-\item if $L$ is a 2-node, then
-\begin{enumerate}
-\item let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
-\item if $L$ is root, remove $L$, assign its only child as the new root, and break the loop,
-\item there are two cases:
+\item if $L$ is a 2-node, there are two cases:
 \begin{itemize}
-\item borrowing / redistribution / transfer / rotation case: if at least one adjacent sibling has at least two keys, then choose one of them that does, let it be $K$,
+\item borrowing / redistribution / transfer / rotation case: if at least one adjacent sibling of $L$ has at least two keys, then choose one of them that does, let it be $K$,
 \begin{itemize}
-\item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$;
-\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$;
+\item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$, and if $L$ is not leaf, move the leftmost child of $K$ as the rightmost child $L$ and decrease indices of all remaining children of $K$ by 1;
+\item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$, and if $L$ is not leaf, increase indices of all children of $L$ by 1 and move the rightmost child of $K$ as the leftmost child $L$;
 \end{itemize}
 \item merging / fusion case: otherwise, choose one adjacent sibling of $L$, let it be $K$,
 \begin{itemize}
-\item if $K$ is the $(j+1)$th child of $P$, merge $L$, the $j$th key of $P$, and $K$ together as the $j$th child of $P$ and assign the new node to $L$, and decrease the indices of all keys of $P$ with index $>j$ by 1;
-\item if $K$ is the $(j-1)$th child of $P$, merge $L$, the $(j-1)$th key of $P$, and $K$ together as the $(j-1)$th child of $P$ and assign the new node to $L$, and decrease the indices of all keys of $P$ with index $\ge j$ by 1;
+\item if $K$ is the $(j+1)$th child of $P$, merge the $j$th key of $P$, and $K$, into $L$, as the $j$th child of $P$, decrease the indices of all keys of $P$ with index $>j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
+\item if $K$ is the $(j-1)$th child of $P$, merge the $(j-1)$th key of $P$, and $K$, into $L$, as the $(j-1)$th child of $P$, decrease the indices of all keys of $P$ with index $\ge j$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of $L$;
 \end{itemize}
+and, if $P$ is root and is empty, make $L$ the new root and delete $P$;
 \end{itemize}
-
-
-\begin{enumerate}
-\item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
-\item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ the appropriate one of the two resulting nodes, and
-\item assign $P$ to $L$,
-\end{enumerate}
-\item if $k_{j-1}<x<k_j$, then
-\begin{itemize}
-\item if the $j$th child exists, assign it to $L$;
-\item otherwise, insert $x$ into $L$ and break the loop.
-\end{itemize}
+\item assign $L$ to $P$.
 \end{enumerate}
 The time complexity is $O(\log n)$.
 
 
 
-\ssc{An implementation of binary tree, BST, ASL tree, and splay tree in C++}
+\ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
 \end{document}
