@@ -575,11 +575,13 @@ In a multi-way search tree, a node can contain multiple distinct keys. An M-way 
 \item Any key $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
 \end{itemize}
 A $m$-way search tree or a multi-way search tree with order $m$ is a multi-way search tree with the constraint that a node has at most $m-1$ keys.
+
+Below, we denote the keys and pseudo-keys of a node $N$ as $N_0,N_1,\ldots$.
 \sssc{Searching}
-Suppose we are searching for $x$. Let $c$ be the root. Denote the keys and pseudo-keys of $c$ as $k_0,k_1,\ldots$.
+Suppose we are searching for $x$. Let $c$ be the root.
 \begin{itemize}
 \item If $x$ is an key of $c$, then we found it.
-\item If $k_{j-1}<x<k_j$, then,
+\item If $c_{j-1}<x<c_j$, then,
 \begin{itemize}
 \item if the $j$th child of $c$ exists, assign it to $c$;
 \item otherwise, $x$ is not in the tree.
@@ -647,16 +649,16 @@ and assign $P$ to $L$.
 \end{enumerate}
 The time complexity is $O(\log n)$.
 \sssc{Top-down insertion}
-Suppose we want to insert $x$. Let $L$ be the root. Denote the keys and pseudo-keys of $L$ as $k_0,k_1,\ldots$. Iteratively do the following steps:
+Suppose we want to insert $x$. Let $L$ be the root. Iteratively do the following steps:
 \begin{enumerate}
 \item if $x$ is an key of $L$, then we found it, do noting (or update something), and we've done;
 \item if $L$ is a full node, then,
 \begin{enumerate}
 \item if $L$ is root, create a new node $P$, assign $L$ as a child of $P$, and assign $P$ as the new root; otherwise, let the parent of $L$ be $P$,
-\item move $k_2$ to $P$ and split $L$ into two nodes containing $k_1$ and $k_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ to the appropriate one of the two resulting nodes, and
+\item move $L_2$ to $P$ and split $L$ into two nodes containing $L_1$ and $L_3$ respectively as two children of $P$ of appropriate index, distribute the original children of $L$ to the appropriate one of the two resulting nodes, and
 \item assign $P$ to $L$,
 \end{enumerate}
-\item if $k_{j-1}<x<k_j$, then
+\item if $L_{j-1}<x<L_j$, then
 \begin{itemize}
 \item if the $j$th child of $L$ exists, assign it to $L$;
 \item otherwise, insert $x$ into $L$, and we've done.
@@ -664,16 +666,16 @@ Suppose we want to insert $x$. Let $L$ be the root. Denote the keys and pseudo-k
 \end{enumerate}
 The time complexity is $O(\log n)$.
 \sssc{Top-down deletion}
-Suppose we want to delete $x$. Let $P$ be the root. Denote the keys and pseudo-keys of $P$ as $k_0,k_1,\ldots$. If the root is a leaf,
+Suppose we want to delete $x$. If the root is a leaf,
 \bit
 \item if $x$ not in root, do noting (or update something);
 \item if root has only one item, delete root and the tree becomes empty;
 \item otherwise, delete $x$ from root;
 \eit
-and we've done; otherwise, choose one of the following two approaches:
+and we've done; otherwise, let $P$ be the root, choose one of the following two approaches, where variables involving $P$ are recomputed on every call:
 \begin{itemize}
-\item inorder successor: for a node $N$, define $m$ as the minimum key of $P$, and define $b=1$ and $c=1$;
-\item inorder predecessor: for a node $N$, define $m$ as the maximum key of $P$, and define $b=0$ and $c$ be the number of keys in $L$ plus 1;
+\item inorder successor: define $m$ as the minimum key of $P$, $b=1$, and $c=1$;
+\item inorder predecessor: define $m$ as the maximum key of $P$, $b=0$, and $c$ as the number of keys in $P$ plus 1;
 \end{itemize}
 and then, iteratively do the following steps:
 \begin{enumerate}
@@ -681,7 +683,7 @@ and then, iteratively do the following steps:
 \begin{itemize}
 \item if $T$ is not defined, then
 \begin{itemize}
-\item if $k_{j-1}<x<k_j$, then
+\item if $P_{j-1}<x<P_j$, then
 \begin{itemize}
 \item if the $j$th child of $P$ exists, assign it to $L$;
 \item otherwise, $x$ is not in the tree, do noting (or update something), and we've done;
@@ -699,7 +701,7 @@ and then, iteratively do the following steps:
 \item otherwise, $m$ is the inorder successor/predecessor of $x$, swap $x$ in $T$ and $m$ in $P$, delete $x$ from $P$, where $P$ can't underflow due to earlier restructuring, and we've done;
 \end{itemize}
 \end{itemize}
-\item if $L$ is a 2-node, there are two cases:
+\item if $L$ is a 2-node, let $L$ be the $j$th child of $P$, and there are two cases, in both cases, whenever $x$ is moved, $T$ is redefined as the node containing $x$:
 \begin{itemize}
 \item borrowing / redistribution / transfer / rotation case: if at least one adjacent sibling of $L$ has at least two keys, then choose one of them that does, let it be $K$,
 \begin{itemize}
