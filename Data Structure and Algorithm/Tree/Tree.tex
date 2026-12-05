@@ -688,18 +688,12 @@ and then, iteratively do the following steps:
 \item if the $j$th child of $P$ exists, assign it to $L$;
 \item otherwise, $x$ is not in the tree, do noting (or update something), and we've done;
 \end{itemize}
-\item if $P$ is an internal node,
-\begin{enumerate}
-\item assign $P$ to $T$,
-\item assign the $j+b$th child of $P$ to $L$,
-\end{enumerate}
+\item if $P$ is an internal node and $x=P_j$, assign $P$ to $T$ and assign the $j+b$th child of $P$ to $L$;
 \item otherwise, delete $x$ from $P$, where $P$ can't underflow due to earlier restructuring, and we've done;
 \end{itemize}
-\item otherwise,
-\begin{itemize}
+\item if $P=T$ and $x=P_j$, assign the $j+b$th child of $P$ to $L$;
 \item if $P$ is an internal node, assign the $c$th child of $P$ to $L$;
 \item otherwise, $m$ is the inorder successor/predecessor of $x$, swap $x$ in $T$ and $m$ in $P$, delete $x$ from $P$, where $P$ can't underflow due to earlier restructuring, and we've done;
-\end{itemize}
 \end{itemize}
 \item if $L$ is a 2-node, let $L$ be the $j$th child of $P$, and there are two cases, in both cases, whenever $x$ is moved, $T$ is redefined as the node containing $x$:
 \begin{itemize}
