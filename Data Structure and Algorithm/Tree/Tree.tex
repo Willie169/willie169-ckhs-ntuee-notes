@@ -621,14 +621,14 @@ The operation that insert the middle key of $L$ into its ancestors is called pro
 
 The time complexity is $O(\log n)$.
 \sssc{Borrowing, redistribution, transfer, or rotation}
-Borrowing make a node $L$ have one more item when at least one adjacent sibling of $L$ has at least two keys. Choose one of them that does, let it be $K$,
+Borrowing make a 2-node or underflowing node $L$ have one more item when at least one adjacent sibling of $L$ has at least two keys. Choose one of them that does, let it be $K$,
 \begin{itemize}
 \item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$, and if $L$ is not leaf, move the leftmost child of $K$ as the rightmost child $L$ and decrease indices of all remaining children of $K$ by 1;
 \item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$, and if $L$ is not leaf, increase indices of all children of $L$ by 1 and move the rightmost child of $K$ as the leftmost child $L$;
 \end{itemize}
-The operation is called borrowing from $K$ for $L$.
+The operation is called borrowing from $K$ to fix $L$.
 \sssc{Merging or fusion}
-Merging make a node $L$ have two more items by merge it with an adjacent sibling of $L$ that is a 2-node and an item from the parent $P$ of $L$. Let the left and right ones of them be the $j$th and $(j+1)$th child of $P$. We merge the two nodes and $P_j$ together as the new $L$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of the new $L$. The operation is called merging $K$ into $L$.
+Merging make a 2-node or underflowing node $L$ have two more items by merge it with an adjacent sibling of $L$ that is a 2-node and an item from the parent $P$ of $L$. Let the left and right ones of them be the $j$th and $(j+1)$th child of $P$. We merge the two nodes and $P_j$ together as the new $L$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of the new $L$. The operation is called merging $K$ into $L$.
 \sssc{Bottom-up deletion}
 Suppose we want to delete $x$. First search for it, if it's not in the tree, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ underflows; otherwise, suppose $x$ is the $j$th key of $L$, choose one of the following two approaches:
 \begin{itemize}
@@ -637,12 +637,12 @@ Suppose we want to delete $x$. First search for it, if it's not in the tree, do 
 \end{itemize}
 and then, let $L$ be the node that originally contains $y$, which is a leaf, to $L$, and remove $y$ from $L$, and then, iteratively do the following steps:
 \begin{enumerate}
-\item if $L$ does not underflow, we've done,
+\item if $L$ does not underflow, we've done,del_cur.node_num
 \item if $L$ is root, remove $L$, assign its only child as the new root, and we've done;
 \item let the parent of $L$ be $P$ and $L$ be the $j$th child of $P$,
 \item there are two cases:
 \begin{itemize}
-\item if at least one adjacent sibling of $L$ has at least two keys, then borrow from one of them that does for $L$, and we've done;
+\item if at least one adjacent sibling of $L$ has at least two keys, then borrow from one of them that does to fix $L$, and we've done;
 \item otherwise, merge an adjacent sibling of $L$ into $L$, and assign $P$ to $L$.
 \end{itemize}
 \end{enumerate}
@@ -701,7 +701,7 @@ and then, iteratively do the following steps:
 \end{itemize}
 \item if $L$ is a 2-node, let $L$ be the $j$th child of $P$, and there are two cases, where in both cases, whenever $x$ is moved, $T$ is redefined as the node containing $x$:
 \begin{itemize}
-\item if at least one adjacent sibling of $L$ has at least two keys, then borrow from one of them that does for $L$;
+\item if at least one adjacent sibling of $L$ has at least two keys, then borrow from one of them that does to fix $L$;
 \item otherwise, merge an adjacent sibling of $L$ into $L$, and, if $P$ is root and is empty, make $L$ the new root and delete $P$;
 \end{itemize}
 \item assign $L$ to $P$.
