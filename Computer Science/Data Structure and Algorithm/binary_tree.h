@@ -738,7 +738,7 @@ public:
   using value_type = T;
   using node_type = Base::node_type;
 
-  mutable int height = 1; // leaf 1
+  mutable std::size_t height = 1; // leaf 1
 
   void _clone_helper(AVLTreeNode *other) const override {
     other->height = height;
