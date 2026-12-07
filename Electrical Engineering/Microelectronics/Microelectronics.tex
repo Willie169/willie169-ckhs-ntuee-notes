@@ -1120,18 +1120,18 @@ A VCCS connecting D and S with input $V_{GS}$ and output $I_D$ enforcing
 \[I_D=\frac{1}{2}k_nV_{OV}^{\phantom{OV}2}\]
 \sssc{Saturation region/mode - channel-length modulation (CLM)}
 When $v_{DS}>v_{OV}$, the channel length is actually less than $L$, with a portion near drain being of zero depth, i.e., depletion region, called channel-length modulation or Early effect, and the current equation becomes
-\[i_{D,\text{clm}}=\frac{1}{2}k_nv_{OV}^{\phantom{OV}2}(1+\lambda v_{DS}),\]
+\[i_{D,\text{CLM}}=\frac{1}{2}k_nv_{OV}^{\phantom{OV}2}(1+\lambda v_{DS}),\]
 where $\lambda\ge 0$ is a device parameter of the dimension of V$^{-1}$ and is inversely proportional to $L$. For device with large $L$, $\lambda$ is often negligible, while for submicron (micron = \textmu{}m) scale, $\lambda$ is often large. We take $V_A=\frac{1}{\lambda}$, called early voltage. The voltage axis interception of the current equation is $-V_A$.  We can isolate the dependence on $L$ with
 \[V_A=V_A'L\]
 The output resistance $r_O$ is
-\[r_O=\qty(\evlp(\pdv{i_{D,\text{clm}}}{v_{DS}})_{v_{GS}})^{-1}=\frac{V_A}{i_D}\]
+\[r_O=\qty(\evlp(\pdv{i_{D,\text{CLM}}}{v_{DS}})_{v_{GS}})^{-1}=\frac{V_A}{i_D}\]
 where $i_D$ is the output current at that $v_{GS}$ in the ideal case without channel-length modulation
 \[i_D=\frac{1}{2}k_nv_{OV}^{\phantom{OV}2}\]
 And
-\[i_{D,\text{clm}}=i_D+\frac{v_{DS}}{r_O}\]
+\[i_{D,\text{CLM}}=i_D+\frac{v_{DS}}{r_O}\]
 $r_O$ is typically in the range of 10k to 1000k Ohm.
 
-Note that $i_D$ of triode region and $i_{D,\text{clm}}$ here is not continuous at $v_{DS}=v_{OV}$.
+Note that $i_D$ of triode region and $i_{D,\text{CLM}}$ here is not continuous at $v_{DS}=v_{OV}$.
 \sssc{Large-signal equivalent circuit model of saturation mode with channel-length modulation}
 A VCCS connecting D and S with input $V_{GS}$ and output $I_D$ enforcing
 \[I_D=\frac{1}{2}k_nV_{OV}^{\phantom{OV}2}\]
@@ -1161,7 +1161,7 @@ in parallel with a resistance $r_O$.
 \item Saturation region - channel-length modulation:
 \[V_A=\frac{1}{\lambda}>0\]
 \[r_O=\frac{V_A}{i_{SD}}\]
-\[i_{SD,\text{clm}}=i_{SD}+\frac{v_{SD}}{r_O}\]
+\[i_{SD,\text{CLM}}=i_{SD}+\frac{v_{SD}}{r_O}\]
 \eit
 NMOS and PMOS are said to be complementary device.
 \sssc{CMOS (complementary MOS)}
@@ -1192,7 +1192,7 @@ To have a voltage output, ground source, flow current $i_D$ through a resistor $
 \[i_D=\frac{V_{DD}-v_{DS}}{R_D}=\frac{1}{2}k_n\qty(v_{GS}-V_t)^2\]
 \[v_{DS}=V_{DD}-i_DR_D=V_{DD}-\frac{1}{2}k_nR_D\qty(v_{GS}-V_t)^2\]
 \item Channel-length modulation with finite output resistance $r_O$:
-\[i_{D,\text{clm}}=\frac{V_{DD}-v_{DS}}{R_D}=\frac{1}{2}k_n\qty(v_{GS}-V_t)^2+\frac{v_{DS}}{r_O}\]
+\[i_{D,\text{CLM}}=\frac{V_{DD}-v_{DS}}{R_D}=\frac{1}{2}k_n\qty(v_{GS}-V_t)^2+\frac{v_{DS}}{r_O}\]
 \[i_D=\frac{V_{DD}}{R_D}-\frac{v_{DS}}{R_D\parallel r_O}\]
 \[v_{DS}=V_{DD}\frac{r_O}{R_D+r_O}-i_D(R_D\parallel r_O)=V_{DD}\frac{r_O}{R_D+r_O}-\frac{1}{2}k_n(R_D\parallel r_O)\qty(v_{GS}-V_t)^2\]
 \eit
@@ -1233,20 +1233,19 @@ g_m&\coloneq\frac{i_d}{v_{gs}}\\
 \[v_{ds}=-i_dR_D\]
 \item Channel-length modulation with finite output resistance $r_O$:
 \[v_{ds}=-i_d(R_D\parallel r_O)\]
-\[i_{d,\text{clm}}=i_d+\frac{v_{ds}}{r_O}=i_d\frac{r_O}{R_D+r_O}\]
+\[i_{d,\text{CLM}}=i_d+\frac{v_{ds}}{r_O}=i_d\frac{r_O}{R_D+r_O}\]
 \eit
 \sssc{Small-signal hybrid-\textpi model for transconductance amplifier}
 \bit
-\item Ideal: A linear VCCS between D and S that enforces
+\item Ideal: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
-\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS between D and S that enforces
+\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
-in parallel with a resistance $r_O$. And
-\[i_{d,\text{clm}}=i_d+\frac{v_{ds}}{r_O}\]
+in parallel with a resistance $r_O$.
 \eit
 \sssc{Small-signal hybrid-\textpi model for voltage amplifier}
 \bit
-\item Ideal: A linear VCCS between D and S that enforces
+\item Ideal: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $R_D$.
 \bit
@@ -1255,7 +1254,7 @@ in parallel with a resistance $R_D$.
 \item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_v\frac{R_L}{R_D+R_L}\]
 \eit
-\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS between D and S that enforces
+\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $r_O$ and a resistance $R_D$.
 \bit
@@ -1322,7 +1321,7 @@ Start from hybrid-$\pi$ model.
 \een
 This is the T-equivalent circuit model, where D, S, G are the three vertices of letter T and X is the intersection point.
 
-For that with channel-length modulation with finite output resistance $r_O$, the resistance $r_O$ between D and S remains.
+For that with channel-length modulation with finite output resistance $r_O$, the resistance $r_O$ connecting D and S remains.
 
 It is still equivalent if we replace the VCCS with a CCCS enforcing same current as that through the $\frac{1}{g_m}$ resistor between G and S.
 
@@ -1387,7 +1386,7 @@ $A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total res
 \item Channel-length modulation with finite output resistance $r_O$:
 \[v_o=-i_d(R_d\parallel r_O)=-g_m(R_d\parallel r_O)v_i\]
 \[A_{vo}=-g_m(R_d\parallel r_O)\]
-\[i_{d,\text{clm}}=\frac{r_O}{R_d+r_O}i_d=\frac{g_mr_O}{R_d+r_O}v_i\]
+\[i_{d,\text{CLM}}=\frac{r_O}{R_d+r_O}i_d=\frac{g_mr_O}{R_d+r_O}v_i\]
 \[R_o=R_d\parallel r_O\]
 \eit
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
@@ -1426,11 +1425,11 @@ $A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total res
 \bpr
 Set $v_i=0$ and apply a test voltage at $v_o$.
 \[v_{gs}=-v_s\]
-\[i_{d,\text{clm}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}-g_mv_s=\frac{v_s}{R_S}\]
+\[i_{d,\text{CLM}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}-g_mv_s=\frac{v_s}{R_S}\]
 \[v_s\qty(\frac{1}{r_O}+\frac{1}{R_S}+g_m)=\frac{v_o}{r_O}\]
 \[v_s=\frac{R_S}{r_O+R_S+g_mr_OR_S}v_o\]
-\[i_{d,\text{clm}}=\frac{1}{r_O+R_S+g_mr_OR_S}v_o\]
-\[R_o=R_d\parallel\frac{v_o}{i_{d,\text{clm}}}=R_d\parallel(r_O+R_S+g_mr_OR_S)\]
+\[i_{d,\text{CLM}}=\frac{1}{r_O+R_S+g_mr_OR_S}v_o\]
+\[R_o=R_d\parallel\frac{v_o}{i_{d,\text{CLM}}}=R_d\parallel(r_O+R_S+g_mr_OR_S)\]
 \epr
 \eit
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
@@ -1451,18 +1450,18 @@ $A_{vo}$ is the total resistance on drain $R_d$ divided by total resistance on s
 The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of the input is:
 \[G_{vo}=A_{vo}\frac{R_i}{R_{\tx{sig}}+R_i}=\frac{R_d}{R_{\tx{sig}}+R_i}\]
 \itm Channel-length modulation with finite output resistance $r_O$:
-\[v_o=-i_{d,\text{clm}}R_d=\frac{(1+g_mr_O)R_d}{r_O+R_d}v_i\]
+\[v_o=-i_{d,\text{CLM}}R_d=\frac{(1+g_mr_O)R_d}{r_O+R_d}v_i\]
 \[A_{vo}=\frac{(1+g_mr_O)R_d}{r_O+R_d}\]
-\[i_{d,\text{clm}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
+\[i_{d,\text{CLM}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
 \[R_i=\frac{r_O+R_d}{1+g_mr_O}\]
 The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of the input is:
 \[G_{vo}=A_{vo}\frac{R_i}{R_{\tx{sig}}+R_i}=\frac{R_d}{R_{\tx{sig}}+R_i}\]
 \bpr
-\[i_{d,\text{clm}}=g_mv_{gs}+\frac{v_o-v_i}{r_O}=-g_mv_i+\frac{v_o-v_i}{r_O}=-\frac{v_o}{R_d}\]
+\[i_{d,\text{CLM}}=g_mv_{gs}+\frac{v_o-v_i}{r_O}=-g_mv_i+\frac{v_o-v_i}{r_O}=-\frac{v_o}{R_d}\]
 \[v_o\qty(\frac{1}{R_d}+\frac1{r_O})=v_i\qty(g_m+\frac{1}{r_O})\]
 \[v_o=\frac{(1+g_mr_O)R_d}{r_O+R_d}v_i\]
-\[i_{d,\text{clm}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
-\[R_i=\frac{v_i}{-i_{d,\text{clm}}}=\frac{r_O+R_d}{1+g_mr_O}\]
+\[i_{d,\text{CLM}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
+\[R_i=\frac{v_i}{-i_{d,\text{CLM}}}=\frac{r_O+R_d}{1+g_mr_O}\]
 \epr
 \[R_o=R_d\parallel r_O\]
 \eit
@@ -1490,12 +1489,12 @@ $v_o$ can be obtained from the voltage divider.
 \[v_o=\frac{R_L\parallel r_O}{\frac{1}{g_m}+(R_L\parallel r_O)}v_i\]
 \[A_{vo}=\frac{R_L\parallel r_O}{\frac{1}{g_m}+(R_L\parallel r_O)}\]
 \[i_d=\frac{v_o}{R_L\parallel r_O}=\frac1{\frac{1}{g_m}+(R_L\parallel r_O)}v_i\]
-\[i_{d,\text{clm}}=\frac{v_o}{R_L}=\frac{g_mr_O}{(1+g_m)R_L+r_O}v_i\]
+\[i_{d,\text{CLM}}=\frac{v_o}{R_L}=\frac{g_mr_O}{(1+g_m)R_L+r_O}v_i\]
 \[R_o=\frac{1}{g_m}\parallel R_L\parallel r_O\]
 \[\lim_{R_L\to\infty}v_o=\frac{r_O}{\frac{1}{g_m}+r_O}v_i\]
 \[\lim_{R_L\to\infty}A_{vo}=\frac{r_O}{\frac{1}{g_m}+r_O}\]
 \[\lim_{R_L\to\infty}i_d=0\]
-\[\lim_{R_L\to\infty}i_{d,\tx{clm}}=0\]
+\[\lim_{R_L\to\infty}i_{d,\text{CLM}}=0\]
 \[\lim_{R_L\to\infty}R_o=\frac{1}{g_m}\parallel r_O\]
 \eit
 Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged. Since $\frac{1}{g_m}$ is usually small, $A_{vo}$ can be close to 1.
@@ -1594,25 +1593,25 @@ Thus,
 \sssc{Collector-Based Reverse Current}
 For both cutoff and active region, we ignored the small reverse currents carried by thermally generated minority carriers in BCJ. This current, denoted $i_{CBO}$ is the reverse current flowing from collector to base with the emitter open-circuited. This current is usually in the nanoampere range and whose value depends on $v_{BC}$ and strongly depends on temperature, approximately doubling for every 10 K rise.
 \sssc{(Forward) active region/mode - Early effect or base-width modulation (BWM)}
-In practical BJT, however, $i_C$ is dependent on $v_{BC}$ due to Early effect or base-width modulation. At a given value of $v_{BE}$, decreasing $v_{BC}$, i.e., increasing $v_{CE}$, increases the reverse-bias voltage on BCJ, which increases the width of the depletion region of BCJ, which decrease the effective (neutral) width of width $W$. The collector current considering the effect $i_{C,\text{early}}$ is
-\[i_{C,\text{early}}=I_Se^{\frac{v_{BE}}{V_T}}\qty(1+\frac{v_{CE}}{V_A})\]
+In practical BJT, however, $i_C$ is dependent on $v_{BC}$ due to Early effect or base-width modulation. At a given value of $v_{BE}$, decreasing $v_{BC}$, i.e., increasing $v_{CE}$, increases the reverse-bias voltage on BCJ, which increases the width of the depletion region of BCJ, which decrease the effective (neutral) width of width $W$. The collector current considering the effect $i_{C,\text{Early}}$ is
+\[i_{C,\text{Early}}=I_Se^{\frac{v_{BE}}{V_T}}\qty(1+\frac{v_{CE}}{V_A})\]
 where $V_A$ is a parameter of a particular BJT called Early voltage.
 
 We can define an incremental resistance
-\[r_O=\qty(\evlp(\pdv{i_{C,\text{early}}}{v_{CE}})_{v_{BE}})^{-1}=\frac{V_A}{i_C}\]
+\[r_O=\qty(\evlp(\pdv{i_{C,\text{Early}}}{v_{CE}})_{v_{BE}})^{-1}=\frac{V_A}{i_C}\]
 where $i_C$ is the collector current at that $v_{BE}$ in the ideal case without Early effect
 \[i_C=I_Se^{\frac{v_{BE}}{V_T}}\]
 And
-\[i_{C,\text{early}}=i_C+\frac{v_{CE}}{r_O}\]
+\[i_{C,\text{Early}}=i_C+\frac{v_{CE}}{r_O}\]
 \sssc{Large-signal equivalent circuit model of active mode with Early effect - VCCS-$D_B$}
 A VCCS connecting C and E enforcing
 \[i_C=I_Se^{\frac{v_{BE}}{V_T}}\]
 in parallel with a resistance $r_O$, together in series connection with a forward-biased diode $D_B$ with + terminal connected to B and - terminal connected to E of exponential model and constant voltage drop $V_{th,BE}$ with saturation current
 \[I_{SB}=\frac{I_S}{\beta}\]
 Thus,
-\[i_{C,\text{early}}=i_C+\frac{v_{CE}}{r_O}\]
+\[i_{C,\text{Early}}=i_C+\frac{v_{CE}}{r_O}\]
 \[i_B=I_{SB}e^{\frac{v_{BE}}{V_T}}=\frac{I_S}{\beta}e^{\frac{v_{BE}}{V_T}}\]
-\[i_E=i_{C,\text{early}}+i_B=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_E=i_{C,\text{Early}}+i_B=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
 \sssc{Large-signal equivalent circuit model of active mode with Early effect - CCCS-$D_B$}
 A CCCS connecting C and E enforcing
 \[i_C=\beta i_B\]
@@ -1621,8 +1620,8 @@ in parallel with a resistance $r_O$, together in series connection with a forwar
 Thus,
 \[i_B=I_{SB}e^{\frac{v_{BE}}{V_T}}=\frac{I_S}{\beta}e^{\frac{v_{BE}}{V_T}}\]
 \[i_C=\beta i_B=I_Se^{\frac{v_{BE}}{V_T}}\]
-\[i_{C,\text{early}}=i_C+\frac{v_{CE}}{r_O}\]
-\[i_E=i_{C,\text{early}}+i_B=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_{C,\text{Early}}=i_C+\frac{v_{CE}}{r_O}\]
+\[i_E=i_{C,\text{Early}}+i_B=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
 \sssc{Saturation region/mode}
 Saturation region is the region that
 \[v_{BE}>V_{th,BE},v_{BC}>V_{th,BC}\]
@@ -1693,7 +1692,7 @@ To have a voltage output, ground emitter, flow current $i_C$ through a resistor 
 \[i_C=\frac{V_{CC}-v_{CE}}{R_C}=I_Se^{\frac{v_{BE}}{V_T}}\]
 \[v_{CE}=V_{CC}-i_CR_C=V_{CC}-R_CI_Se^{\frac{v_{BE}}{V_T}}\]
 \item Early effect with finite output resistance $r_O$:
-\[i_{C,\text{early}}=\frac{V_{CC}-v_{CE}}{R_C}=I_Se^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_{C,\text{Early}}=\frac{V_{CC}-v_{CE}}{R_C}=I_Se^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
 \[i_C=\frac{V_{CC}}{R_C}-\frac{v_{CE}}{R_C\parallel r_O}\]
 \[v_{CE}=V_{CC}\frac{r_O}{R_C+r_O}-i_C(R_C\parallel r_O)=V_{CC}\frac{r_O}{R_C+r_O}-(R_C\parallel r_O)I_Se^{\frac{v_{BE}}{V_T}}\]
 \eit
@@ -1730,18 +1729,35 @@ Determine the resistance $r_e$ seen into emitter:
 Relations:
 \[v_{be}=i_br_{\pi}=i_er_e\]
 \[r_{\pi}=\frac{i_e}{i_b}r_e=(\beta+1)r_e\]
+\bit
+\item Ideal:
+\[v_{ce}=-i_cR_C\]
+\item Early effect with finite output resistance $r_O$:
+\[v_{ce}=-i_c(R_D\parallel r_O)\]
+\[i_{c,\text{Early}}=i_c+\frac{v_{ce}}{r_O}\]
+\eit
 \sssc{Small-signal hybrid-\textpi model for current amplifier}
 \bit
-\item Ideal: A linear CCCS between C and E that enforces
+\item Ideal:
+\bit
+\item Either a linear CCCS connecting C and E that enforces
 \[i_c=\beta i_b\]
-\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS between D and S that enforces
-\[i_d=g_mv_{gs}\]
-in parallel with a resistance $r_O$. And
-\[i_{d,\text{clm}}=i_d+\frac{v_{ds}}{r_O}\]
+\item or a linear VCCS connecting C and E that enforces
+\[i_c=g_mv_{be}\]
+\eit
+and a resistance $r_{\pi}$ connecting between B and E.
+\item Early effect with finite output resistance $r_O$:
+\bit
+\item Either a linear CCCS connecting C and E that enforces
+\[i_c=\beta i_b\]
+\item or a linear VCCS connecting C and E that enforces
+\[i_c=g_mv_{be}\]
+\eit
+in parallel with a resistance $r_O$, and a resistance $r_{\pi}$ connecting between B and E.
 \eit
 \sssc{Small-signal hybrid-\textpi model for voltage amplifier}
 \bit
-\item Ideal: A linear VCCS between D and S that enforces
+\item Ideal: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $R_D$.
 \bit
@@ -1750,7 +1766,7 @@ in parallel with a resistance $R_D$.
 \item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_v\frac{R_L}{R_D+R_L}\]
 \eit
-\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS between D and S that enforces
+\item Early effect with finite output resistance $r_O$: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $r_O$ and a resistance $R_D$.
 \bit
@@ -1760,6 +1776,6 @@ in parallel with a resistance $r_O$ and a resistance $R_D$.
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel r_O\parallel R_L)=A_v\frac{R_L}{R_D\parallel r_O+R_L}\]
 \eit
 \eit
-Thus, the voltage amplifier is inverting, and channel-length modulation will reduce the magnitudes of voltage gain.
+Thus, the voltage amplifier is inverting, and Early effect will reduce the magnitudes of voltage gain.
 
 \end{document}
