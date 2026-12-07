@@ -18,24 +18,26 @@ Output of a component as the input of another.
 A transducer is a device that convert a signal to a voltage or current signal or vice versa.
 \sssc{Signal processing}
 Signal processing includes analog signal processing (ASP), analog-to-digital converter (ADC), digital signal processor (DSP), digital-to-analog converter (DAC), amplifier, etc.
-\sssc{Coupling capacitor}
-To prevent the dc component of signal source, amplifier bias point, and the dc component of load circuit from disturbing each other, we add a capacitor $C_{C1}$ between input signal and AC input terminal of the amplifier and a capacitor $C_{C2}$ between load and AC output terminal of the amplifier. The capacitors must be large enough to approximate a short circuit at all signal frequencies of interest and are called coupling capacitor. And the amplifier is called capacitively coupled amplifier.
 \sssc{Gain-bandwidth product (GBW, GBWP, GBP, or GB)}
 For an amplifier with a finite band over which the gain is almost constant, the product of the gain magnitude and the (3-dB) bandwidth, called gain-bandwidth product (GBW, GBWP, GBP, or GB), is a figure of merit for the amplifier that is often specified in the data sheet.
+\sssc{Differential and common-mode signal}
+For two input signals, the differential signal is the difference between them, and the common-mode signal (DC signal) is the algebraic average of them.
+\sssc{Operating point, operation point, Q-point, quiescent point, or bias point}
+The steady-state dc signals that an electronic component processing time-varying signals is set to operate around is called bias point $Q$. Voltage and current at the bias point is called bias or dc (voltage and current) and can be denoted for bias point $Q$ by adding a subscript $Q$. A bias circuit is a portion of the device's circuit that supplies this steady current or voltage. A component in the bias circuit is called biasing. The total signal is the bias signal plus a time-varying signal.
+\sssc{Time-varying signal or ac signal}
+The time-varying signal is the total signal minus the dc signal at the bias point at which the device is operated at. A resistance, conductance, transconductance, or transresistance defined using small-signal is called incremental.
 \sssc{Symbol convention}
 \bit
 \item Lowercase character with uppercase subscript means total signal, e.g. $i_C(t)$.
-\item Lowercase character with lowercase subscript means AC signal, e.g. $i_c(t)$.
-\item Uppercase character with uppercase subscript means DC signal, e.g. $I_C$.
+\item Lowercase character with lowercase subscript means time-varying signal, e.g. $i_c(t)$.
+\item Uppercase character with uppercase subscript means dc signal, e.g. $I_C$.
 \item Uppercase character with lowercase subscript means peak signal, e.g. $I_c$.
 \eit
 Their relation is
 \[i_C(t)=i_c(t)+I_C\]
 \[i_c(t)=I_c\sin(\omega t+\varphi)\]
-\sssc{Differential and common-mode signal}
-For two input signals, the differential signal (AC signal) is the difference between them, and the common-mode signal (DC signal) is the algebraic average of them.
-\sssc{Operating point, operation point, Q-point, quiescent point, or bias point}
-The steady-state dc voltage and current values that an electronic component processing time-varying signals is set to operate around is called bias point $Q$. Voltage and current at the bias point is called bias (voltage and current). A bias circuit is a portion of the device's circuit that supplies this steady current or voltage. A component in the bias circuit is called biasing. A (dc) bias voltage/current of a bias point $Q$ can be denoted by adding $\vert_Q$. The total signal is the bias signal plus a time-varying signal.
+\sssc{Coupling capacitor}
+To prevent the dc component of signal source, amplifier bias point, and the dc component of load circuit from disturbing each other, we add a capacitor $C_{C1}$ between input signal and AC input terminal of the amplifier and a capacitor $C_{C2}$ between load and AC output terminal of the amplifier. The capacitors must be large enough to approximate a short circuit at all signal frequencies of interest and are called coupling capacitor. And the amplifier is called capacitively coupled amplifier.
 \sssc{Procedure of solving for the small-signal response of a device at a bias point}
 \bit
 \item Eliminate the signal source and determine the dc bias point.
@@ -1202,9 +1204,10 @@ At a bias point $Q$:
 \[v_{GS}(t)=V_{GS}+v_{gs}(t)\]
 \[v_{DS}(t)=V_{DS}+v_{ds}(t)\]
 \[i_D(t)=I_D+i_d(t)\]
+\[I_D=\frac{1}{2}k_n\qty(V_{GS}-V_t)^2\]
 \[v_{OV}(t)=V_{OV}+v_{gs}(t)\]
 \[V_{OV}=V_{GS}-V_t\]
-\sssc{Small-signal current}
+\sssc{Small-signal analysis}
 \[\ba
 i_d&=i_D-I_D\\
    &=\frac{1}{2}k_n\qty(V_{GS}+v_{gs}-V_t)^2-\frac{1}{2}k_n\qty(V_{GS}-V_t)^2\\
@@ -1216,6 +1219,15 @@ The input signal is kept sufficiently small such that
 that is
 \[\abs{v_{gs}}\ll 2(V_{GS}-V_t)=2V_{OV}\]
 \[i_d=k_n(V_{GS}-V_t)v_{gs}\]
+The transconductance $g_m$ is
+\[\ba
+g_m&\coloneq\frac{i_d}{v_{gs}}\\
+   &=\evlv{\pdv{i_D}{v_{GS}}}_{v_{GS}=V_{GS}}\\
+   &=k_n(V_{GS}-V_t)\\
+   &=k_nV_{OV}\\
+   &=\frac{2I_D}{V_{OV}}\\
+   &=\sqrt{2k_nI_D}
+\ea\]
 \bit
 \item Ideal:
 \[v_{ds}=-i_dR_D\]
@@ -1232,33 +1244,24 @@ that is
 in parallel with a resistance $r_O$. And
 \[i_{d,\text{clm}}=i_d+\frac{v_{ds}}{r_O}\]
 \eit
-In both cases, the (incremental) transconductance $g_m$ is
-\[\ba
-g_m&\coloneq\frac{i_d}{v_{gs}}\\
-   &=\evlv{\pdv{i_D}{v_{GS}}}_{v_{GS}=V_{GS}}\\
-   &=k_n(V_{GS}-V_t)\\
-   &=k_nV_{OV}\\
-   &=\frac{2I_D}{V_{OV}}\\
-   &=\sqrt{2k_nI_D}
-\ea\]
 \sssc{Small-signal hybrid-\textpi model for voltage amplifier}
 \bit
 \item Ideal: A linear VCCS between D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $R_D$.
 \bit
-\item Open-circuit (incremental) voltage gain $A_v$:
+\item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ds}}{v_{gs}}=-g_mR_D\]
-\item Closed-circuit (incremental) voltage gain $G_v$ with load $R_L$:
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_v\frac{R_L}{R_D+R_L}\]
 \eit
 \item Channel-length modulation with finite output resistance $r_O$: A linear VCCS between D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $r_O$ and a resistance $R_D$.
 \bit
-\item Open-circuit (incremental) voltage gain $A_v$:
+\item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ds}}{v_{gs}}=-g_m(R_D\parallel r_O)\]
-\item Closed-circuit (incremental) voltage gain $G_v$ with load $R_L$:
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel r_O\parallel R_L)=A_v\frac{R_L}{R_D\parallel r_O+R_L}\]
 \eit
 \eit
@@ -1702,9 +1705,23 @@ At a bias point $Q$:
 \[i_C(t)=I_C+i_c(t)\]
 \[i_E(t)=I_E+i_e(t)\]
 \[i_B(t)=I_B+i_b(t)\]
-\sssc{Small-signal current}
-
-
+\[I_C=I_Se^{\frac{V_{BE}}{V_T}}\]
+\[I_B=\frac{I_C}{\beta}\]
+\[I_E=\frac{I_C}{\alpha}\]
+\sssc{Small-signal analysis}
+\[i_C=I_Se^{\frac{v_{BE}}{V_T}}=I_Se^{\frac{V_{BE}}{V_T}}e^{\frac{v_{be}}{V_T}}=I_Ce^{\frac{v_{be}}{V_T}}\]
+Since $v_{be}\ll V_T$,
+\[i_C=I_C\qty(1+\frac{v_{be}}{V_T})\]
+\[i_c=i_C-I_C=\frac{I_C}{V_T}v_{be}\]
+The transconductance $g_m$ is
+\[\ba
+g_m&\coloneq\frac{i_d}{v_{be}}\\
+   &=\evlv{\pdv{i_D}{v_{BE}}}_{v_{BE}=V_{BE}}\\
+   &=\frac{I_C}{V_T}
+\ea\]
+Determine the resistance $r_{\pi}$ seen by $v_{be}$:
+\[i_B=\frac{i_C}{\beta}=\frac{I_C}{\beta}+\frac{g_m}{\beta}v_{be}=I_B+i_b\]
+\[i_b=\frac{g_m}{\beta}v_{be}\]
 
 
 
@@ -1718,33 +1735,24 @@ At a bias point $Q$:
 in parallel with a resistance $r_O$. And
 \[i_{d,\text{clm}}=i_d+\frac{v_{ds}}{r_O}\]
 \eit
-In both cases, the (incremental) transconductance $g_m$ is
-\[\ba
-g_m&\coloneq\frac{i_d}{v_{gs}}\\
-   &=\evlv{\pdv{i_D}{v_{GS}}}_{v_{GS}=V_{GS}}\\
-   &=k_n(V_{GS}-V_t)\\
-   &=k_nV_{OV}\\
-   &=\frac{2I_D}{V_{OV}}\\
-   &=\sqrt{2k_nI_D}
-\ea\]
 \sssc{Small-signal hybrid-\textpi model for voltage amplifier}
 \bit
 \item Ideal: A linear VCCS between D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $R_D$.
 \bit
-\item Open-circuit (incremental) voltage gain $A_v$:
+\item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ds}}{v_{gs}}=-g_mR_D\]
-\item Closed-circuit (incremental) voltage gain $G_v$ with load $R_L$:
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_v\frac{R_L}{R_D+R_L}\]
 \eit
 \item Channel-length modulation with finite output resistance $r_O$: A linear VCCS between D and S that enforces
 \[i_d=g_mv_{gs}\]
 in parallel with a resistance $r_O$ and a resistance $R_D$.
 \bit
-\item Open-circuit (incremental) voltage gain $A_v$:
+\item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ds}}{v_{gs}}=-g_m(R_D\parallel r_O)\]
-\item Closed-circuit (incremental) voltage gain $G_v$ with load $R_L$:
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel r_O\parallel R_L)=A_v\frac{R_L}{R_D\parallel r_O+R_L}\]
 \eit
 \eit
