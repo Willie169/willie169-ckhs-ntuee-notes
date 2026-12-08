@@ -2,7 +2,10 @@
 \newcounter{CJKLanguage}
 \setcounter{CJKLanguage}{3}
 \input{LaTeX-ToolKit/template.tex}
-\usepackage{CJKvert}
+\DeclareDocumentCommand{\CJKmovesymbol}{m}{\raise.35em\hbox{#1}}
+\DeclareDocumentCommand{\CJKmove}{\punctstyle{plain}\let\CJKsymbol\CJKmovesymbol\let\CJKpunctsymbol\CJKsymbol}
+\DeclareDocumentCommand{\CJKVertBox}{mm}{\rotatebox{-90}{\fbox{\begin{minipage}{#1}\CJKmove#2\end{minipage}}}}
+\let\CVB\CJKVertBox
 \begin{document}
 \title{口語文法}
 \author{沈威宇}
@@ -11,7 +14,7 @@
 \sct{口語文法}
 \ssc{Linguistics}
 \sssc{Pronunciation}
-\CJKvert{自立語}
+\CVB{1em}{自立語}
 \begin{itemize}
 \item \ruby{訓読}{くんよ}み is the way of reading \ruby{漢字}{かんじ} characters using the native Japanese word that matches the meaning of the Chinese character when it was introduced.
 \item \ruby{音読}{おんよ}み is the way of reading \ruby{漢字}{かんじ} characters based on the original Chinese pronunciation of the character.
