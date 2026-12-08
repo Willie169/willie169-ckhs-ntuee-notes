@@ -1381,7 +1381,7 @@ Both are proportional to $e^{\frac{v_{BE}}{V_T}}$ and
 \[i_B=\frac{i_C}{\beta}=\frac{I_S}{\beta}e^{\frac{v_{BE}}{V_T}}\]
 where $\beta$ is a parameter of a particular BJT called the common-emitter current gain and is much large than 1 and typically 100. Thus $i_B$ is much smaller than $i_C$.
 \itm Applying KCL, we obtain $i_E$:
-\[i_E=i_B+i_C=\frac{\beta+1}{\beta}I_Se^{\frac{v_{BE}}{V_T}}=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}=\frac{i_C}{\alpha}\]
+\[i_E=i_B+i_C=\frac{\beta+1}{\beta}I_Se^{\frac{v_{BE}}{V_T}}=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}=\frac{i_C}{\alpha}=i_B(\beta+1)\]
 where
 \[\alpha=\frac{\beta}{\beta+1}\]
 and is called common-base current gain, which is approximately 1 since $\beta\gg1$.
@@ -1686,16 +1686,21 @@ However, this alone is not a good design for the following reason: Large variati
 Add a resistance $R_S$/$R_E$ connecting S/E to ground called source/emitter (degeneration) resistance. This configuration is called source/emitter degeneration.
 \bit
 \item For NMOS:
-\[I_D=\frac{V_G-V_{GS}}{R_S}\]
+\[I_D=\frac{V_S}{R_S}=\frac{V_G-V_{GS}}{R_S}\]
 \item For NPN:
-\[I_E=\frac{V_{BB}-V_{BE}}{R_E+\frac{R_B}{\beta+1}}\]
+\[I_E=\frac{V_E}{R_E}=\frac{V_{BB}-V_{BE}}{R_E+\frac{R_B}{\beta+1}}\]
+\[I_C=I_E\alpha\]
 \bpr
-
+\[I_B=\frac{V_{BB}-V_B}{R_B}\]
+\[I_E=I_B(\beta+1)=\frac{V_E}{R_E}=\frac{V_{BB}-V_{BE}-V_E}{\frac{R_B}{\beta+1}}\]
+\[\frac{V_E}{R_E\parallel\frac{R_B}{\beta+1}}=\frac{V_{BB}-V_{BE}}{\frac{R_B}{\beta+1}}\]
+\[V_E=\qty(V_{BB}-V_{BE})\frac{R_E}{R_E+\frac{R_B}{\beta+1}}\]
+\[I_E=\frac{V_{BB}-V_{BE}}{R_E+\frac{R_B}{\beta+1}}\]
 \epr
 \eit
+The resistance $R_S$/$R_E$ provides negative feedback, which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_G$/$V_{BB}$ and $R_S$/$R_E+\frac{R_B}{\beta+1}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 
-
-The resistance $R_S$ provides negative feedback, which stabilize the bias current $I_D$: As $I_D$ increases, $V_{GS}$ will have to decrease because $V_G$ is constant, which in turn results in a decrease in $I_D$.
+TODO
 
 On $I_D$-$V_{GS}$ graph, the former equation has slope $-\frac{1}{R_S}$ and $V_{GS}$ axis interception $V_G$. Compared to without source resistance, the variability across different devices is much smaller and decreases as $R_S$ increases.
 \sssc{Biasing by a drain-to-gate feedback resistor}
