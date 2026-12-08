@@ -1199,6 +1199,12 @@ To have a voltage output, ground source, flow current $i_D$ through a resistor $
 As $v_{GS}$ increases, $i_D$ increases, and $v_{DS}$ decreases.
 
 When a load resistance $R_L$ is applied, replace $R_D$ with $R_D\parallel R_L$ to obtain closed-loop gain.
+\sssc{Graphical analysis}
+We may analyze by plotting on $i_D$-$v_{DS}$ graph the NMOS current equations corresponding to each fixed $v_{GS}$ and the resistance line
+\[i_D=\frac{V_{DD}}{R_D}-\frac{v_{DS}}{R_D},\]
+which has $v_{DS}$ interception $V_{DD}$ and $i_D$ interception $\frac{V_{DD}}{R_D}$.
+
+The circuit will be operating on their intersection.
 \sssc{DC analysis}
 At a bias point $Q$:
 \[v_{GS}(t)=V_{GS}+v_{gs}(t)\]
@@ -1293,12 +1299,6 @@ The incremental output resistance $r_{DS}$ at $C$
 \[r_{DS}\vert_C=\frac{1}{k_nV_{OV}\vert_C}=\frac{1}{k_n\qty(V_{DD}-V_t)}\]
 is called closure resistance.
 \eit
-\sssc{Graphical analysis}
-We may analyze by plotting on $i_D$-$v_{DS}$ graph the NMOS current equations corresponding to each fixed $v_{GS}$ and the resistance line
-\[i_D=\frac{V_{DD}}{R_D}-\frac{v_{DS}}{R_D},\]
-which has $v_{DS}$ interception $V_{DD}$ and $i_D$ interception $\frac{V_{DD}}{R_D}$.
-
-The circuit will be operating on their intersection.
 \sssc{Maximum gain}
 We can write $k_n$ in terms of $V_{OV}\vert_B$:
 \[k_n=\frac{2(V_{DD}-V_{OV}\vert_B)}{R_D\qty(V_{OV}\vert_B)^2}\]
@@ -1325,7 +1325,7 @@ For that with channel-length modulation with finite output resistance $r_O$, the
 
 It is still equivalent if we replace the VCCS with a CCCS enforcing same current as that through the $\frac{1}{g_m}$ resistor between G and S.
 
-Whenever a resistance is connected between S and ground, T-equivalent circuit model is preferred.
+When a resistance is connected between S and ground, T-equivalent circuit model is often preferred.
 \sssc{Properties of transconductance}
 \bit
 \item For a given bias point, $g_m$ is proportional to $k_n$, which is proportional to $\frac{W}{L}$ for a given $k'_n$.
@@ -1697,6 +1697,12 @@ To have a voltage output, ground emitter, flow current $i_C$ through a resistor 
 \[v_{CE}=V_{CC}\frac{r_O}{R_C+r_O}-i_C(R_C\parallel r_O)=V_{CC}\frac{r_O}{R_C+r_O}-(R_C\parallel r_O)I_Se^{\frac{v_{BE}}{V_T}}\]
 \eit
 As $v_{BE}$ increases, $i_C$ increases, and $v_{CE}$ decreases.
+\sssc{Graphical analysis}
+We may analyze by plotting on $i_C$-$v_{CE}$ graph the collector current equations corresponding to each fixed $v_{BE}$ and the resistance line
+\[i_C=\frac{V_{CC}}{R_C}-\frac{v_{CE}}{R_C},\]
+which has $v_{CE}$ interception $V_{CC}$ and $i_D$ interception $\frac{V_{CC}}{R_C}$.
+
+The circuit will be operating on their intersection.
 \sssc{DC analysis}
 At a bias point $Q$:
 \[v_{BE}(t)=V_{BE}+v_{be}(t)\]
@@ -1729,6 +1735,7 @@ Determine the resistance $r_e$ seen into emitter:
 Relations:
 \[v_{be}=i_br_{\pi}=i_er_e\]
 \[r_{\pi}=\frac{i_e}{i_b}r_e=(\beta+1)r_e\]
+\[\frac{1}{g_m}\parallel r_{\pi}=\frac{1}{g_m}\frac{\beta}{\beta+1}=\frac{\alpha}{g_m}=r_e\]
 \bit
 \item Ideal:
 \[v_{ce}=-i_cR_C\]
@@ -1787,5 +1794,18 @@ in parallel with a resistance $r_O$ and a resistance $R_D$.
 \eit
 \eit
 Thus, the voltage amplifier is inverting, and Early effect will reduce the magnitudes of voltage gain.
+\sssc{Small-signal T-equivalent circuit model}
+Start from hybrid-$\pi$ model.
+\ben
+\item Replace the VCCS/CCCS with two same VCCS/CCCS in series, with the node in between being X.
+\item Set the voltage of X relative E to $v_{be}$, and thus connect B to X.
+\item Replace the VCCS between X and E with a resistance $\frac{1}{g_m}$.
+\item Replace the $\frac{1}{g_m}$ and $r_{\pi}$ resistances between B (i.e. X) and E with a resistance $\frac{1}{g_m}\parallel r_{\pi}=r_e$.
+\een
+This is the T-equivalent circuit model, where C, E, B are the three vertices of letter T and X is the intersection point.
+
+For that with Early effect with finite output resistance $r_O$, the resistance $r_O$ connecting C and E remains.
+
+When a resistance is connected between E and ground, T-equivalent circuit model is often preferred.
 
 \end{document}
