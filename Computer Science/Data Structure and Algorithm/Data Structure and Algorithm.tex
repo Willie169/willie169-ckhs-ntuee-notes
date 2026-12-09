@@ -111,7 +111,7 @@ A node contains one or more elements, also called keys or items. For many types 
 \item Descendants: The descendants of a node is recursively defined as itself for leaves and itself and the descendants of its children for internal nodes.
 \item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
 \item The number of elements in a tree is denoted $n$.
-\item External/exterior node, NIL/null leaf/node, or sentinel leaf: For types of trees whose number of children for a node is constrained as a number, an external node is defined as an empty subtree introduced to fill the position of missing children to fulfill that number. An external node is typically not considered to be a node, but an edge to an external node is typically considered an edge, called null pointer.
+\item External/exterior node, NIL/null leaf/node, or sentinel leaf: For types of trees whose number of children for a node is constrained as a number, an external node is defined as an empty subtree introduced to fill the position of missing children to fulfill that number. An external node is not considered to be a node and is counted as child, and an edge to an external node is considered an edge, called null pointer.
 \item Path: An ordered set of edges where for $i$th and $(i+1)$th edges, either the child of $i$ is the parent of $i+1$ for all $i$, or the child of $i+1$ is the parent of $i$ for all $i$.
 \end{itemize}
 \sssc{Tree representation}
@@ -352,13 +352,13 @@ Let the maximum number of nodes in an AVL tree of height $h$ be $M_h$. Since the
 \[M_h=2M_{h-1}+1,\quad h\in\bbN\]
 \[M_h=2^h-1,\quad h\in\bbN_0\]
 So
-\[M_h\in\Theta(\log_2M_h)\]
+\[M_h=\Theta(\log_2M_h)\]
 \[h=\log_2M_h+O(1)\]
 Let the number of nodes be $n$.
 \[N_h\le n\le M_h\]
 \[\log_2n+O(1)\le h\le\log_{\frac{1+\sqrt{5}}{2}}n+O(1)\approx 1.44\log_2N_h+O(1)\]
 Thus
-\[h\in\Theta(\log n)\]
+\[h=\Theta(\log n)\]
 \sssc{Searching and finding minimum/maximum}
 Searching and finding minimum/maximum in AVL tree is the same as in BST.
 
@@ -805,7 +805,7 @@ We also define color for edges as,
 \eit
 Thus, color of nodes and color of edges can be deduced from each other, and only one of them needs to be stored.
 
-As a BST, we conclude that a red-black tree is a BST that has the following properties:
+As a BST, we conclude that a red-black tree is a BST with all nodes having 2 children including external nodes that has the following properties:
 \bit
 \item Each node is colored red or black. / Every edge is colored red or black.
 \item Root and all external leaves are black. / Edges to external nodes are black.
@@ -818,16 +818,21 @@ We also define:
 \item Black height: The black height of a node $N$ is defined as the number of black nodes (including external node and not including $N$) in any $N$-to-external-node path, that is, the number of black edges in any $N$-to-external-node path. The black height of an external node is defined as 0. The black height of the tree is defined as the black height of the root, that is, the black depth of any leaf.
 \eit
 We will denote the number of internal nodes $n$ and the black height $b$.
-\sssc{Relation of height and numbers of nodes}
-TODO
+\sssc{Relation of black height, height, and numbers of nodes}
+\[b\le h\le 2b\]
+\[2^b-1\le n\le 4^b-1\]
 \bpr
 No red nodes:
-\[n=2^b-1\]
+\[h=b\]
+\[n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1\]
 All black nodes have two red children:
-\[n=\]
+\[h=2b\]
+\[n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1\]
 \epr
-
-Thus, the black height as well as the height as a BST is $O(\log n)$.
+\[\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)\]
+\[b=\Theta(\log n)\]
+\[h=\Theta(b)=\Theta(\log n)\]
+Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
 
 
 
