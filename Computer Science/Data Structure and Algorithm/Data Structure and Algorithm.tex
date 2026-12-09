@@ -94,15 +94,15 @@ This is an implementation of above mentioned dynamic array of fixed-size blocks 
 A tree is an abstract data type of a set of nodes. A relationship between two nodes $i,j$ is defined with
 \begin{itemize}
 \item $i$ is called a child of $j$ and
-\item $j$ is called a parent of $i$; and
+\item $j$ is called a parent of $i$;
 \end{itemize}
-A node can have at most one parent. If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
+and it is called that there exists an edge or pointer from $j$ to $i$. A node can have at most one parent. If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
 
 A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified and thus node is often used interchangeably with its element.
 \sssc{Terminology}
 \begin{itemize}
 \item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right indices. The children whose indices differ by 1 are called adjacent.
-\item Leaf: A node with no children is called a leaf, external node, or exterior node.
+\item Leaf: A node with no children is called a leaf.
 \item Internal node: A node that is not a leaf is called an internal node or interior node.
 \item Depth: The number of edges from the root to a node is called the depth of the node, while the root has depth $0$. Nodes of the same depth is defined with a left-to-right order recursively as, if they are siblings, follow that of siblings; otherwise follow that of their parents.
 \item Height (leaf 1 convention): The height of a leaf is defined as 1. The height of an internal node is defined as the maximum height of its children plus 1. The maximum depth of the nodes, i.e., the height of its root, is called the height or depth of the tree and denoted $h$. The height or depth of an empty tree is defined as 0. This convention will be used across this document unless otherwise specified.
@@ -111,6 +111,8 @@ A node contains one or more elements, also called keys or items. For many types 
 \item Descendants: The descendants of a node is recursively defined as itself for leaves and itself and the descendants of its children for internal nodes.
 \item Subtree: A tree consisting of all descendants of a node is called a subtree. The left-to-right indices of subtrees whose roots are of the same depth are defined as that of their roots. A subtree whose root is a child of a node is called a subtree of the node or rooted at the node.
 \item The number of elements in a tree is denoted $n$.
+\item External/exterior node, NIL/null leaf/node, or sentinel leaf: For types of trees whose number of children for a node is constrained as a number, an external node is defined as an empty subtree introduced to fill the position of missing children to fulfill that number. An external node is typically not considered to be a node, but an edge to an external node is typically considered an edge, called null pointer.
+\item Path: An ordered set of edges where for $i$th and $(i+1)$th edges, either the child of $i$ is the parent of $i+1$ for all $i$, or the child of $i+1$ is the parent of $i$ for all $i$.
 \end{itemize}
 \sssc{Tree representation}
 A representation of tree where each pair of parent and child is connected with a edge.
@@ -650,15 +652,14 @@ There are three types of splay steps, each of which has two symmetric variants:
 Top-down splay has the same worst-case and amortized searching, insertion, and deletion time complexities as bottom-up splay and $O(1)$ extra space.
 \ssc{Multi-way search tree or M-way search tree}
 \sssc{Multi-way search tree or M-way search tree}
-In a multi-way search tree, a node can contain multiple distinct keys. An M-way search tree has the following properties:
+In a multi-way search tree, a node can contain multiple distinct keys. An $m$-way search tree or a M-way search tree with order $m$ is a tree that has the following properties:
 \begin{itemize}
-\item Each node has at least one key. Keys of a node are sorted. Suppose a node has $t$ keys. Let the keys of a node be $k_1<\ldots<k_t$. We define 2 pseudo-keys: $k_0=-\infty$, defined to be smaller than any element except itself, and $k_{t+1}=\infty$ defined to be greater than any element except itself.
-\item A pseudo-child represents an empty subtree. A node with $t$ keys has exactly $t+1$ children or pseudo-children, which are indexed together from left starting at 1.
+\item A node with $d-1$ keys has exactly $d$ children (including external nodes), which are indexed from left starting at 1.
+\item Each node has at least one key and at most $m-1$ keys. Keys of a node are sorted. Suppose a node has $d-1$ keys. Let the keys of a node be $k_1<\ldots<k_{d-1}$. We define 2 pseudo-keys: $k_0=-\infty$, defined to be smaller than any element except itself, and $k_d=\infty$ defined to be greater than any element except itself. And the node is called a $d$-node.
 \item Any key $c$ in the subtree rooted at the $j$th (starting at 1 from left) child of an internal node is such that $k_{j-1}<c<k_j$.
+\item A node with $m$ keys is called overflow. A node with no key is called underflow. They may only exist during intermediate steps.
 \end{itemize}
-A $m$-way search tree or a multi-way search tree with order $m$ is a multi-way search tree with the constraint that a node has at most $m-1$ keys.
-
-Below, we denote the keys and pseudo-keys of a node $N$ as $N_0,N_1,\ldots$.
+We will denote the keys and pseudo-keys of a node $N$ as $N_0,N_1,\ldots$.
 \sssc{Searching}
 Suppose we are searching for $x$. Let $c$ be the root.
 \begin{itemize}
@@ -676,7 +677,7 @@ To find the node containing the smallest key, start at root and, if the first ch
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
 \ssc{2-4 tree or 2-3-4 tree}
 \sssc{2-4 tree or 2-3-4 tree}
-A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ keys has exactly $k+1$ children and whose all leaves are at the same depth. A node with 3 keys is called a full node. A node with $j$ children is called a $j$-node. A node with 4 keys is called to be overflowing. A node with no key is called to be underflowing.
+A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ keys has exactly $k+1$ children and whose all leaves are at the same depth. A node with 3 keys is called a full node.
 \sssc{Relation of height and numbers of keys}
 Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 \[2^h-1\le n\le 4^h-1\]
@@ -703,14 +704,14 @@ The operation that insert the middle key of $L$ into its ancestors is called pro
 
 The time complexity is $O(\log n)$.
 \sssc{Borrowing, redistribution, transfer, or rotation}
-Borrowing make a 2-node or underflowing node $L$ have one more item when at least one adjacent sibling of $L$ has at least two keys. Choose one of them that does, let it be $K$,
+Borrowing make a 2-node or underflow node $L$ have one more item when at least one adjacent sibling of $L$ has at least two keys. Choose one of them that does, let it be $K$,
 \begin{itemize}
 \item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$, and if $L$ is not leaf, move the leftmost child of $K$ as the rightmost child $L$ and decrease indices of all remaining children of $K$ by 1;
 \item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$, and if $L$ is not leaf, increase indices of all children of $L$ by 1 and move the rightmost child of $K$ as the leftmost child $L$;
 \end{itemize}
 The operation is called borrowing from $K$ to fix $L$.
 \sssc{Merging or fusion}
-Merging make a 2-node or underflowing node $L$ have two more items by merge it with an adjacent sibling of $L$ that is a 2-node and an item from the parent $P$ of $L$. Let the left and right ones of them be the $j$th and $(j+1)$th child of $P$. We merge the two nodes and $P_j$ together as the new $L$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of the new $L$. The operation is called merging $K$ into $L$.
+Merging make a 2-node or underflow node $L$ have two more items by merge it with an adjacent sibling of $L$ that is a 2-node and an item from the parent $P$ of $L$. Let the left and right ones of them be the $j$th and $(j+1)$th child of $P$. We merge the two nodes and $P_j$ together as the new $L$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of the new $L$. The operation is called merging $K$ into $L$.
 \sssc{Bottom-up deletion}
 Suppose we want to delete $x$. First search for it, if it's not in the tree, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ underflows; otherwise, suppose $x$ is the $j$th key of $L$, choose one of the following two approaches:
 \begin{itemize}
@@ -789,6 +790,45 @@ and then, iteratively do the following steps:
 \item assign $L$ to $P$.
 \end{enumerate}
 The time complexity is $O(\log n)$.
+\ssc{Red-black (RB) tree}
+\sssc{Red-black (RB) tree}
+For 2-3-4 trees, 2- and 3-nodes waste space, and there are overhead of moving pointers when changing among 2-, 3-, and 4-nodes. Red-black tree, invented by Leonidas J. Guibas and Robert Sedgewick instead, expand each node as a BST, making the entire tree a BST, and define a color for every node that is either red (R) or black (B), where:
+\bit
+\item 4-node: The middle key is black, and its two children are red.
+\item 3-node: Either one can be the parent, and the parent is black while the child is red.
+\item 2-node: The only key is black.
+\eit
+We also define color for edges as,
+\bit
+\item An edge to a red is red.
+\item An edge to a black child is black.
+\eit
+Thus, color of nodes and color of edges can be deduced from each other, and only one of them needs to be stored.
+
+As a BST, we conclude that a red-black tree is a BST that has the following properties:
+\bit
+\item Each node is colored red or black. / Every edge is colored red or black.
+\item Root and all external leaves are black. / Edges to external nodes are black.
+\item No root-to-external-node path has two consecutive red nodes. / No root-to-external-node path has two consecutive red edges.
+\item All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
+\eit
+We also define:
+\bit
+\item Black depth: The black depth of a node or external node $N$ is defined as the number of black nodes in the root-to-$N$ path (including $N$ and not including root), that is, the number of black edges in the root-to-$N$ path.
+\item Black height: The black height of a node $N$ is defined as the number of black nodes (including external node and not including $N$) in any $N$-to-external-node path, that is, the number of black edges in any $N$-to-external-node path. The black height of an external node is defined as 0. The black height of the tree is defined as the black height of the root, that is, the black depth of any leaf.
+\eit
+We will denote the number of internal nodes $n$ and the black height $b$.
+\sssc{Relation of height and numbers of nodes}
+TODO
+\bpr
+No red nodes:
+\[n=2^b-1\]
+All black nodes have two red children:
+\[n=\]
+\epr
+
+Thus, the black height as well as the height as a BST is $O(\log n)$.
+
 
 
 
