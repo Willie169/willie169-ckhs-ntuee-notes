@@ -899,13 +899,15 @@ otherwise,
 The time complexity is $O(\log n)$.
 \ssc{AA tree}
 \sssc{AA tree}
-An AA tree is a red-black tree that satisfies that any left child may not be red, invented by Arne Andersson in 1993. It makes the algorithm easier to implement but generally less efficient. Instead of storing color, we store a level for each node. The level is defined with:
+An AA tree is a red-black tree that satisfies that any left child may not be red, invented by Arne Andersson in 1993. It makes the algorithm easier to implement but generally less efficient. We define a level for each node. The level is defined with:
 \bit
 \item The level of every leaf node is one.
 \item The level of every red node is that of its parent.
 \item The level of every black node is one less than that of its parent.
 \eit
-A link to a child of the same level is called a horizontal link.
+We may either store the level for each node, or store a level difference of its parent relative to it for each node, which is either 1, corresponding to black node, or 0, corresponding to red node.
+
+A link to a (left/right) child of the same level is called a (left/right) horizontal link. Left horizontal links and consecutive right horizontal links may only exist in an intermediate step.
 
 As a BST with level, we conclude that an AA tree is a BST that has the following properties:
 \bit
@@ -915,6 +917,10 @@ As a BST with level, we conclude that an AA tree is a BST that has the following
 \item The level of every right grandchild is strictly less than that of its grandparent.
 \item Every node of level greater than one has two children.
 \eit
+\sssc{Skew}
+Skew removes a left horizontal link from node $a$ to node $b$ by doing a right single rotation on $a,b$. After skew, a right horizontal link exists from $b$ to $a$.
+\sssc{Split}
+Split removes two consecutive right horizontal links from $a$ to $b$ and from $b$ to $c$ by doing a left single rotation on $a,b$ and 
 
 
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}

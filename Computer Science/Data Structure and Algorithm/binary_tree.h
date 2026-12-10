@@ -1395,7 +1395,7 @@ public:
   using value_type = T;
   using node_type = Base::node_type;
 
-  mutable bool color = false; // black false, red true
+  mutable bool color = true; // black: true, red: false
 
   void _clone_helper(RBTreeNode *other) const override { other->color = color; }
 
