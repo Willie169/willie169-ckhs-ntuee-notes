@@ -384,7 +384,7 @@ When insertion/deletion, the AVL property may be violated, called unbalanced. Si
 \[z.\operatorname{left}=x\]
 \end{itemize}
 \sssc{Insertion}
-Insertion in AVL tree involves first doing insertion as with a normal BST, and then tracing the path from the new leaf to the root: For each node $x$ encountered, check if heights of its left and right subtrees differ by at most 1,
+First insert as with a normal BST, and then trace the path from the new leaf to the root: For each node $x$ encountered, check if heights of its left and right subtrees differ by at most 1,
 \begin{itemize}
 \item if yes, proceed to the parent of $x$;
 \item if not, we say the AVL property is violated at $x$ and perform rotations to restore it, and then we've done since no second violation may exist.
@@ -809,8 +809,8 @@ As a BST, we conclude that a red-black tree is a BST with all nodes having 2 chi
 \bit
 \item Each node is colored red or black. / Every edge is colored red or black.
 \item Root and all external leaves are black. / Edges to external nodes are black.
-\item No root-to-external-node path has two consecutive red nodes. / No root-to-external-node path has two consecutive red edges.
-\item All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
+\item No-consecutive-red property: No root-to-external-node path has two consecutive red nodes. / No root-to-external-node path has two consecutive red edges.
+\item Black-height property: All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
 \eit
 We also define:
 \bit
@@ -835,10 +835,11 @@ All black nodes have two red children:
 Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
 \sssc{Searching and finding minimum/maximum}
 Searching and finding minimum/maximum in red-black tree is the same as in BST.
-\sssc{Insertion}
+\sssc{Bottom-up insertion}
+First insert as with a normal BST and color the new node red. If the parent of the new node is black, we're done; otherwise, the no-consecutive-red property is violated. Let the new node be $z$, parent of $z$ be $p$, parent of $p$ be $g$, and the sibling of $p$ be $u$, called uncle of $z$.
+\bit
 
-
-
+\eit
 
 
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
