@@ -1386,3 +1386,22 @@ public:
     return {nullptr, true};
   }
 };
+
+template <class T>
+class RBTreeNode : public BaseBinaryTreeNode<T, RBTreeNode<T>> {
+public:
+  using Base = BaseBinaryTreeNode<T, RBTreeNode<T>>;
+  using Base::Base;
+  using Base::left;
+  using Base::right;
+  using value_type = T;
+  using node_type = Base::node_type;
+
+  mutable bool color = false; // black false, red true
+
+  void _clone_helper(RBTreeNode *other) const override { other->color = color; }
+
+  static bool get_color(RBTreeNode *node) noexcept {
+    return node == nullptr ? false : node->color;
+  }
+};

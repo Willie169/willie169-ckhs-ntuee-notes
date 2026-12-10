@@ -156,6 +156,40 @@ The height of the left subtree minus the height of the right subtree of a node i
 A binary tree whose every internal node has left child and does not have right child is called left-skewed.
 
 A binary tree whose every internal node has right child and does not have left child is called right-skewed.
+\sssc{(Simple) rotation}
+A (simple) rotation on an edge between a node $p$ and its child $x$, also called on $p,x$, rooted at $p$, or on $p$, and with $p$ called root and $x$ called pivot of the rotation, is a tree operation on BST and has the following two symmetric variants:
+\begin{itemize}
+\item Right rotation: This is done when $x$ is a left child of $p$. We perform the following assignments:
+\[p.\operatorname{left}=x.\operatorname{right}\]
+\[x.\operatorname{right}=p\]
+\item Left rotation: This is done when $x$ is a right child of $p$. We perform the following assignments:
+\[p.\operatorname{right}=x.\operatorname{left}\]
+\[x.\operatorname{left}=p\]
+\end{itemize}
+\sssc{Triangle and line configurations}
+Let $x$ be a node, $p$ be the parent of $x$, and $g$ be the parent of $p$. Their configuration has the following 4 cases:
+\bit
+\item LL (left-left) line configuration: $p$ is a left child of $g$ and $x$ is left child of $p$;
+\item RR (right-right) line configuration: $p$ is a right child of $g$ and $x$ is a right child of $p$.
+\item LR (left-right) triangle configuration: $p$ is a left child of $g$ and $x$ is right child of $p$;
+\item RL (right-left) triangle configuration: $p$ is a right child of $g$ and $x$ is a left child of $p$.
+\eit
+\sssc{Double rotation}
+A double rotation on $g,p,x$ forming a triangle configuration, also called on $g$ or rooted at $g$ and with $x$ called pivot of the rotation is:
+\bit
+\item LR case / Left-then-right double rotation: If $g,p,x$ form a LR triangle configuration, we perform a left rotation on the edge between $p$ and $x$ and then a right rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
+\[p.\operatorname{right}=x.\operatorname{left}\]
+\[x.\operatorname{left}=p\]
+\[g.\operatorname{left}=x.\operatorname{right}\]
+\[x.\operatorname{right}=g\]
+\item RL case / Right-then-left double rotation: If $g,p,x$ form a RL triangle configuration, we perform a right rotation on the edge between $p$ and $x$ and then a left rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
+\[p.\operatorname{left}=x.\operatorname{right}\]
+\[x.\operatorname{right}=p\]
+\[g.\operatorname{right}=x.\operatorname{left}\]
+\[x.\operatorname{left}=g\]
+\eit
+\sssc{Near and far child}
+From the perspecitve of a node $a$, if $b$ is the sibling of $a$, $p$ is the parent of $a$ and $b$, and $c,d$ are the left and right children of $b$, then we call $c$ near child and $d$ far child if $a$ is the left child of $p$, and $d$ near child and $c$ far child if $a$ is the right child of $p$.
 \ssc{Tree traversal}
 They are defined recursively. Suppose the current node is $c$. Start from the root.
 \sssc{Preorder traversal}
@@ -246,38 +280,6 @@ Suppose we want to delete $x$. First search for it, if we don't found it, do not
 \end{itemize}
 \end{itemize}
 The time complexity is $O(h)$.
-\sssc{(Simple) rotation}
-A (simple) rotation on an edge between a node $p$ and its child $x$, also called on $p,x$, rooted at $p$, or on $p$, and with $p$ called root and $x$ called pivot of the rotation, is a tree operation on BST and has the following two symmetric variants:
-\begin{itemize}
-\item Right rotation: This is done when $x$ is a left child of $p$. We perform the following assignments:
-\[p.\operatorname{left}=x.\operatorname{right}\]
-\[x.\operatorname{right}=p\]
-\item Left rotation: This is done when $x$ is a right child of $p$. We perform the following assignments:
-\[p.\operatorname{right}=x.\operatorname{left}\]
-\[x.\operatorname{left}=p\]
-\end{itemize}
-\sssc{Triangle and line configurations}
-Let $x$ be a node, $p$ be the parent of $x$, and $g$ be the parent of $p$. Their configuration has the following 4 cases:
-\bit
-\item LL (left-left) line configuration: $p$ is a left child of $g$ and $x$ is left child of $p$;
-\item RR (right-right) line configuration: $p$ is a right child of $g$ and $x$ is a right child of $p$.
-\item LR (left-right) triangle configuration: $p$ is a left child of $g$ and $x$ is right child of $p$;
-\item RL (right-left) triangle configuration: $p$ is a right child of $g$ and $x$ is a left child of $p$.
-\eit
-\sssc{Double rotation}
-A double rotation on $g,p,x$ forming a triangle configuration, also called on $g$ or rooted at $g$ and with $x$ called pivot of the rotation is:
-\bit
-\item LR case / Left-then-right double rotation: If $g,p,x$ form a LR triangle configuration, we perform a left rotation on the edge between $p$ and $x$ and then a right rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
-\[p.\operatorname{right}=x.\operatorname{left}\]
-\[x.\operatorname{left}=p\]
-\[g.\operatorname{left}=x.\operatorname{right}\]
-\[x.\operatorname{right}=g\]
-\item RL case / Right-then-left double rotation: If $g,p,x$ form a RL triangle configuration, we perform a right rotation on the edge between $p$ and $x$ and then a left rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
-\[p.\operatorname{left}=x.\operatorname{right}\]
-\[x.\operatorname{right}=p\]
-\[g.\operatorname{right}=x.\operatorname{left}\]
-\[x.\operatorname{left}=g\]
-\eit
 \sssc{Uniqueness given preorder traversal}
 A BST is uniquely determined by its preorder traversal.
 \bpr
@@ -820,7 +822,7 @@ As a BST, we conclude that a red-black tree is a BST with all nodes having 2 chi
 \item Each node is colored red or black. / Every edge is colored red or black.
 \item Root and all external leaves are black. / Edges to external nodes are black.
 \item No-consecutive-red property: No root-to-external-node path has two consecutive red nodes. / No root-to-external-node path has two consecutive red edges.
-\item Black-height property: All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
+\item Const black-height property: All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
 \eit
 We also define:
 \bit
@@ -855,7 +857,8 @@ First insert as with a normal BST and color the new node red. Let the current no
 \eit
 The time complexity is $O(\log n)$.
 \sssc{Bottom-up deletion}
-First delele as with a normal BST. Let the current node be $z$
+First delele as with a normal BST. If the removed node wwas red, we've done; otherwise, const black-height property is violated.
+Let the current node be $z$, parent of $z$ be $p$, parent of $p$ be $g$, and the sibling of $p$ be $u$, called uncle of $z$. Start with the new node.
 
 The time complexity is $O(\log n)$.
 
