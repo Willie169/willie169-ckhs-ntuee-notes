@@ -484,14 +484,16 @@ public:
 
   // O(1)
   virtual Node *rotate_left_right(Node *node) const {
+    log("Left-then-right double rotation:\n");
     rotate_left(node->left);
-    rotate_right(node);
+    return rotate_right(node);
   }
 
   // O(1)
   virtual Node *rotate_right_left(Node *node) const {
+    log("Right-then-left double rotation:\n");
     rotate_left(node->right);
-    rotate_right(node);
+    return rotate_right(node);
   }
 
   // O(1)
@@ -501,14 +503,14 @@ public:
       throw std::invalid_argument("Node is nullptr");
     if (is_left_child(node->parent) == 1) {
       if (is_left_child(node) == 1)
-        rotate_right(node->parent->parent); // LL
+        return rotate_right(node->parent->parent); // LL
       else
-        rotate_left_right(node->parent->parent); // LR
+        return rotate_left_right(node->parent->parent); // LR
     } else {
       if (is_left_child(node) == 1)
-        rotate_right_left(node->parent->parent); // RL
+        return rotate_right_left(node->parent->parent); // RL
       else
-        rotate_left(node->parent->parent); // RR
+        return rotate_left(node->parent->parent); // RR
     }
   }
 };
@@ -793,6 +795,9 @@ public:
   using Base::log;
   using Base::log_forest;
   using Base::root;
+  using Base::rotate_grandparent;
+  using Base::rotate_left_right;
+  using Base::rotate_right_left;
   using value_type = T;
   using node_type = Node;
 
@@ -823,20 +828,22 @@ public:
     if (bf > 1) {
       Node *child = node->left;
       if (Node::bf(child) < 0) {
-        log("LR case left-then-right double rotation:\n");
-        rotate_left(child);
-      } else
-        log("LL case right single rotation:\n");
-      return rotate_right(node);
+        log("LR case:\n");
+        return rotate_left_right(child);
+      } else {
+        log("LL case:\n");
+        return rotate_right(node);
+      }
     }
     if (bf < -1) {
       Node *child = node->right;
       if (Node::bf(child) > 0) {
-        log("RL case right-then-left double rotation:\n");
-        rotate_right(child);
-      } else
-        log("RR case left single rotation:\n");
-      return rotate_left(node);
+        log("RL case:\n");
+        return rotate_right_left(child);
+      } else {
+        log("RR case:\n");
+        return rotate_left(node);
+      }
     }
     if (node->parent == nullptr)
       return node;
