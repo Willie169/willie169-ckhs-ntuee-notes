@@ -760,7 +760,7 @@ The time complexity is $O(\log n)$.
 \sssc{Top-down deletion}
 Suppose we want to delete $x$. If the root is a leaf,
 \begin{itemize}
-\item if $x$ not in root, do noting (or update something);
+\item if $x$ is not in root, do noting (or update something);
 \item if root has only one item, delete root and the tree becomes empty;
 \item otherwise, delete $x$ from root;
 \end{itemize}
@@ -863,15 +863,15 @@ The time complexity is $O(\log n)$.
 \sssc{Bottom-up deletion}
 First delete as with a normal BST. If the removed node was red, we've done; otherwise, const black-height property is violated. Let the parent of the removed node be $x$. We define an operation called reassign variables as: Let the parent of $x$ be $p$, the sibling of $x$ be $w$, the child of $w$ that is nearer to $x$ be $n$, and the child of $w$ that is farther to $x$ be $f$. And iteratively do the following steps:
 \begin{enumerate}
-\item Case 1 Red sibling: If $w$ is red, then color $w$ black and color $p$ red, rotate on $p,w$, and reassign variables;
-\item Case 2 Black sibling with two black children: If $w$ is black and with two black children, then color $w$ red, and then:
+\item Case 1 Red sibling: if $w$ is red, then color $w$ black and color $p$ red, rotate on $p,w$, and reassign variables;
+\item Case 2 Black sibling with two black children: if $w$ is black and with two black children, then color $w$ red, and then:
 \begin{itemize}
 \item if $p$ is red, color $p$ black and we've done;
 \item if $p$ is root, we've done, and the black height of the tree decrease by 1;
 \item otherwise, assign $p$ to $x$, reassign variables, and continue the loop;
 \end{itemize}
 \item Case 3 Black sibling, red near child, black far child: if $w$ is black, $n$ is red, and $f$ is black, then color $w$ red and $n$ black, rotate on $w,n$, and reassign variables;
-\item Case 4 (default): Set the color of $w$ to the color $p$, color $p$ and $f$ black, rotate on $p,w$, and we've done.
+\item Case 4 (default): set the color of $w$ to the color $p$, color $p$ and $f$ black, rotate on $p,w$, and we've done.
 \end{enumerate}
 The time complexity is $O(\log n)$.
 \sssc{Top-down insertion}
@@ -902,6 +902,62 @@ otherwise,
 \item otherwise, assign the right child of $z$ to $z$;
 \end{itemize}
 \item if $z$ is red, then: if $x<z$, assign the left child of $z$ to $z$; otherwise, assign the right child of $z$ to $z$;
+\end{enumerate}
+The time complexity is $O(\log n)$.
+
+
+\sssc{Top-down deletion}
+Suppose we want to delete $x$. Choose from inorder successor and inorder predecessor approaches. We define an operation called reassign variables as: Let the parent of $z$ be $p$, the sibling of $z$ be $w$, the child of $w$ that is nearer to $z$ be $n$, and the child of $w$ that is farther to $z$ be $f$. Let $z$ be the root, and iteratively do the following steps:
+\begin{enumerate}
+\item determining variables:
+\begin{itemize}
+\item if $T$ is not defined, then
+\begin{itemize}
+\item if $x<z$, then
+\begin{itemize}
+\item if $z$ does not have a left child, $x$ is not in the tree, do noting (or update something), and we've done;
+\item otherwise, assign the left child of $z$ to $c$;
+\end{itemize}
+\item if $x>z$, then
+\begin{itemize}
+\item if $z$ does not have a right child, $x$ is not in the tree, do noting (or update something), and we've done;
+\item otherwise, assign the right child of $z$ to $c$;
+\end{itemize}
+\item if $x=z$, let $T$ be $z$, and
+\begin{itemize}
+\item inorder successor: if $z$ has a right child, assign it to $c$;
+\item inorder predecessor: if $z$ has a left child, assign it to $c$;
+\end{itemize}
+\end{itemize}
+\item otherwise,
+\begin{itemize}
+\item inorder successor:
+\begin{itemize}
+\item if $z$ does not have a left child, swap the values of $T$ and $z$ and let $T$ be $z$;
+\item otherwise, assign the left child of $z$ to $c$;
+\end{itemize}
+\item inorder predecessor:
+\begin{itemize}
+\item if $z$ does not have a right child, swap the values of $T$ and $z$ and let $T$ be $z$;
+\item otherwise, assign the right child of $z$ to $c$;
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\item if $T$ is a red leaf, delete it, and we've done;
+\item if $T$ has black height 1 and only one red child, swap the values of $T$ and the red child and delete that child, and we've done;
+\item if $T$ has black height 1 and two red children, swap the values of $T$ and $c$ and delete $c$, and we've done;
+\item if $c$ is red, assign $c$ to $z$ and continue the loop;
+\item if the sibling $d$ of $c$ is red, color $z$ red and $d$ black, rotate on $z,d$, assign $c$ to $z$, and continue the loop;
+\item reassign variables;
+\item if $w$ is black and with two black children, then color $z$ and $w$ red, and then:
+\begin{itemize}
+\item if $p$ is root, the black height of the tree decrease by 1;
+\item otherwise, color $p$ black;
+\end{itemize}
+and assign $c$ to $z$ and continue the loop;
+\item if $w$ is black, $n$ is red, and $f$ is black, then color $w$ red and $n$ black, rotate on $w,n$, and reassign variables;
+\item color $w$ red, $z$ and $f$ black, and rotate on $p,w$;
+\item assign $c$ to $z$.
 \end{enumerate}
 The time complexity is $O(\log n)$.
 
