@@ -474,12 +474,42 @@ public:
   }
 
   // O(1)
-  virtual Node *rotate_parent(Node *child) const {
-    if (child == nullptr || child->parent == nullptr)
+  virtual Node *rotate_parent(Node *node) const {
+    if (node == nullptr || node->parent == nullptr)
       throw std::invalid_argument("Node is nullptr");
-    if (is_left_child(child) == 1)
-      return rotate_right(child->parent);
-    return rotate_left(child->parent);
+    if (is_left_child(node) == 1)
+      return rotate_right(node->parent);
+    return rotate_left(node->parent);
+  }
+
+  // O(1)
+  virtual Node *rotate_left_right(Node *node) const {
+    rotate_left(node->left);
+    rotate_right(node);
+  }
+
+  // O(1)
+  virtual Node *rotate_right_left(Node *node) const {
+    rotate_left(node->right);
+    rotate_right(node);
+  }
+
+  // O(1)
+  virtual Node *rotate_grandparent(Node *node) const {
+    if (node == nullptr || node->parent == nullptr ||
+        node->parent->parent == nullptr)
+      throw std::invalid_argument("Node is nullptr");
+    if (is_left_child(node->parent) == 1) {
+      if (is_left_child(node) == 1)
+        rotate_right(node->parent->parent); // LL
+      else
+        rotate_left_right(node->parent->parent); // LR
+    } else {
+      if (is_left_child(node) == 1)
+        rotate_right_left(node->parent->parent); // RL
+      else
+        rotate_left(node->parent->parent); // RR
+    }
   }
 };
 
@@ -500,8 +530,6 @@ public:
   using Base::preorder_node;
   using Base::rightmost_child;
   using Base::root;
-  using Base::rotate_left;
-  using Base::rotate_right;
   using value_type = T;
   using node_type = Node;
 
