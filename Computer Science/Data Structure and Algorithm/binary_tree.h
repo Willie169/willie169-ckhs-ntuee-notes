@@ -1011,7 +1011,6 @@ public:
     return nullptr;
   }
 
-protected:
   virtual SplayTree split_right(Node *other_root) {
     if (other_root == nullptr)
       return SplayTree(nullptr, oss, comp);
@@ -1036,7 +1035,6 @@ protected:
     return result;
   }
 
-public:
   virtual SplayTree split_after(const T &x) {
     log("Split after:\n");
     return split_right(ordered_after(x));
