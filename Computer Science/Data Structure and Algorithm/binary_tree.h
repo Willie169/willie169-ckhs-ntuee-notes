@@ -30,6 +30,17 @@ public:
   virtual ~BaseBinaryTreeNode() = default;
 
   virtual void _clone_helper(Node *) const {}
+
+  virtual void latex_forest_value(std::ostream *oss) const { *oss << value; }
+
+  static void from_latex_forest_value(std::string value_str) {
+    std::istringstream vs(value_str);
+    T _value{};
+    if (!(vs >> _value))
+      throw std::invalid_argument("from_latex_forest: bad value '" + value_str +
+                                  "'");
+    return new Node(_value);
+  }
 };
 
 template <class T>
@@ -198,7 +209,8 @@ public:
       return;
     if (outer)
       *oss << "\\begin{center}\n\\begin{forest}\n";
-    *oss << "[" << node->value;
+    *oss << "[";
+    node->latex_forest_value(oss);
     bool has_left = (node->left != nullptr);
     bool has_right = (node->right != nullptr);
     if (has_left)
@@ -258,12 +270,7 @@ Node *from_latex_forest(std::string s) {
     while (pos < s.size() && s[pos] != '[' && s[pos] != ']')
       ++pos;
     std::string value_str = s.substr(start, pos - start);
-    std::istringstream vs(value_str);
-    T value{};
-    if (!(vs >> value))
-      throw std::invalid_argument("from_latex_forest: bad value '" + value_str +
-                                  "'");
-    Node *node = new Node(value);
+    Node *node = Node::from_latex_forest_value(value_str);
     owned.push_back(node);
     if (pos < s.size() && s[pos] == '[') {
       node->left = self(self);
