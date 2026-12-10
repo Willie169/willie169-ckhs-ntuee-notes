@@ -168,15 +168,15 @@ A (simple) rotation on an edge between a node $p$ and its child $x$, also called
 \end{itemize}
 \sssc{Triangle and line configurations}
 Let $x$ be a node, $p$ be the parent of $x$, and $g$ be the parent of $p$. Their configuration has the following 4 cases:
-\bit
+\begin{itemize}
 \item LL (left-left) line configuration: $p$ is a left child of $g$ and $x$ is left child of $p$;
 \item RR (right-right) line configuration: $p$ is a right child of $g$ and $x$ is a right child of $p$.
 \item LR (left-right) triangle configuration: $p$ is a left child of $g$ and $x$ is right child of $p$;
 \item RL (right-left) triangle configuration: $p$ is a right child of $g$ and $x$ is a left child of $p$.
-\eit
+\end{itemize}
 \sssc{Double rotation}
 A double rotation on $g,p,x$ forming a triangle configuration, also called on $g$ or rooted at $g$ and with $x$ called pivot of the rotation is:
-\bit
+\begin{itemize}
 \item LR case / Left-then-right double rotation: If $g,p,x$ form a LR triangle configuration, we perform a left rotation on the edge between $p$ and $x$ and then a right rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
 \[p.\operatorname{right}=x.\operatorname{left}\]
 \[x.\operatorname{left}=p\]
@@ -187,7 +187,7 @@ A double rotation on $g,p,x$ forming a triangle configuration, also called on $g
 \[x.\operatorname{right}=p\]
 \[g.\operatorname{right}=x.\operatorname{left}\]
 \[x.\operatorname{left}=g\]
-\eit
+\end{itemize}
 \ssc{Tree traversal}
 They are defined recursively. Suppose the current node is $c$. Start from the root.
 \sssc{Preorder traversal}
@@ -759,11 +759,11 @@ Suppose we want to insert $x$. Let $L$ be the root. Iteratively do the following
 The time complexity is $O(\log n)$.
 \sssc{Top-down deletion}
 Suppose we want to delete $x$. If the root is a leaf,
-\bit
+\begin{itemize}
 \item if $x$ not in root, do noting (or update something);
 \item if root has only one item, delete root and the tree becomes empty;
 \item otherwise, delete $x$ from root;
-\eit
+\end{itemize}
 and we've done; otherwise, let $P$ be the root, choose one of the following two approaches, where variables involving $P$ are recomputed on every call:
 \begin{itemize}
 \item inorder successor: define $m$ as the minimum key of $P$, $b=1$, and $c=1$;
@@ -803,30 +803,30 @@ The time complexity is $O(\log n)$.
 \ssc{Red-black (RB) tree}
 \sssc{Red-black (RB) tree}
 For 2-3-4 trees, 2- and 3-nodes waste space, and there are overhead of moving pointers when changing among 2-, 3-, and 4-nodes. Red-black tree, invented by Leonidas J. Guibas and Robert Sedgewick instead, expand each node as a BST, making the entire tree a BST, and define a color for every node that is either red (R) or black (B), where:
-\bit
+\begin{itemize}
 \item 4-node: The middle key is black, and its two children are red.
 \item 3-node: Either one can be the parent, and the parent is black while the child is red.
 \item 2-node: The only key is black.
-\eit
+\end{itemize}
 We also define color for edges as,
-\bit
+\begin{itemize}
 \item An edge to a red is red.
 \item An edge to a black child is black.
-\eit
+\end{itemize}
 Thus, color of nodes and color of edges can be deduced from each other, and only one of them needs to be stored.
 
 As a BST, we conclude that a red-black tree is a BST with all nodes having 2 children including external nodes that has the following properties:
-\bit
+\begin{itemize}
 \item Each node is colored red or black. / Every edge is colored red or black.
 \item Root and all external leaves are black. / Edges to external nodes are black.
 \item No-consecutive-red property: No root-to-external-node path has two consecutive red nodes. / No root-to-external-node path has two consecutive red edges.
 \item Const black-height property: All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
-\eit
+\end{itemize}
 We also define:
-\bit
+\begin{itemize}
 \item Black depth: The black depth of a node or external node $N$ is defined as the number of black nodes in the root-to-$N$ path (including $N$ and not including root), that is, the number of black edges in the root-to-$N$ path.
 \item Black height: The black height of a node $N$ is defined as the number of black nodes (including external node and not including $N$) in any $N$-to-external-node path, that is, the number of black edges in any $N$-to-external-node path. The black height of an external node is defined as 0. The black height of the tree is defined as the black height of the root, that is, the black depth of any leaf.
-\eit
+\end{itemize}
 We will denote the number of internal nodes $n$ and the black height $b$.
 \sssc{Relation of black height, height, and numbers of nodes}
 \[b\le h\le 2b\]
@@ -845,32 +845,64 @@ All black nodes have two red children:
 Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
 \sssc{Searching and finding minimum/maximum}
 Searching and finding minimum/maximum in red-black tree is the same as in BST.
+
+The time complexity is $O(\log n)$.
 \sssc{Bottom-up insertion}
-First insert as with a normal BST and color the new node red. Let the current node be $z$, parent of $z$ be $p$, parent of $p$ be $g$, and the sibling of $p$ be $u$, called uncle of $z$. Start with the new node. Iteratively do the following steps:
-\bit
+First insert as with a normal BST and color the new node red. Let the current node be $z$, parent of $z$ be $p$, parent of $p$ be $g$, and the sibling of $p$ be $u$, called uncle of $z$. Start from the new node. Iteratively do the following steps:
+\begin{itemize}
 \item If the $p$ is black, we've done; otherwise, the no-consecutive-red property is violated, and we have the following cases:
 \item Case 1 Red uncle: If $u$ is red, color $p$ and $u$ black and then:
-\bit
+\begin{itemize}
 \item if $g$ is root, we've done, and the black height of the tree increase by 1;
 \item otherwise, color $g$ red, and assign $g$ to $z$;
-\eit
+\end{itemize}
 \item Case 2 Black uncle with triangle configuration: If $u$ is black and $g,p,z$ form a triangle configuration, do a double rotation on $g,p,z$ and color $z$ black and $g$ red;
 \item Case 3 Black uncle with line configuration: If $u$ is black and $g,p,z$ form a line configuration, do a single rotation on $g,p$, color $p$ black and $g$ red, and we've done.
-\eit
+\end{itemize}
 The time complexity is $O(\log n)$.
 \sssc{Bottom-up deletion}
-First delele as with a normal BST. If the removed node was red, we've done; otherwise, const black-height property is violated. Let the parent of the removed node be $x$. We define an operation called reassign variables as: Let the parent of $x$ be $p$, the sibling of $x$ be $w$, the child of $w$ that is nearer to $x$ be $n$, and the child of $w$ that is farther to $x$ be $f$. And iteratively do the following steps:
-\ben
+First delete as with a normal BST. If the removed node was red, we've done; otherwise, const black-height property is violated. Let the parent of the removed node be $x$. We define an operation called reassign variables as: Let the parent of $x$ be $p$, the sibling of $x$ be $w$, the child of $w$ that is nearer to $x$ be $n$, and the child of $w$ that is farther to $x$ be $f$. And iteratively do the following steps:
+\begin{enumerate}
 \item Case 1 Red sibling: If $w$ is red, then color $w$ black and color $p$ red, rotate on $p,w$, and reassign variables;
 \item Case 2 Black sibling with two black children: If $w$ is black and with two black children, then color $w$ red, and then:
-\bit
+\begin{itemize}
 \item if $p$ is red, color $p$ black and we've done;
 \item if $p$ is root, we've done, and the black height of the tree decrease by 1;
 \item otherwise, assign $p$ to $x$, reassign variables, and continue the loop;
-\eit
+\end{itemize}
 \item Case 3 Black sibling, red near child, black far child: if $w$ is black, $n$ is red, and $f$ is black, then color $w$ red and $n$ black, rotate on $w,n$, and reassign variables;
 \item Case 4 (default): Set the color of $w$ to the color $p$, color $p$ and $f$ black, rotate on $p,w$, and we've done.
-\een
+\end{enumerate}
+The time complexity is $O(\log n)$.
+\sssc{Top-down insertion}
+Suppose we want to insert $x$. Let the current node be $z$, parent of $z$ be $p$, and parent of $p$ be $g$. Start from the root. Iteratively do the following steps:
+\begin{enumerate}
+\item if $x$ equals $z$ or any child of $z$, then we found it, do noting (or update something), and we've done;
+\item if $z$ has two red children, then color the two children of $z$ black, and
+\begin{itemize}
+\item if $z$ is root, the black height of the tree increase by 1;
+\item otherwise, color $z$ red, and
+\begin{itemize}
+\item if $p$ is black, do nothing;
+\item if $p$ is red, the no-consecutive-red property is violated, and
+\begin{enumerate}
+\item If $g,p,z$ form a triangle configuration, do a double rotation on $g,p,z$ and color $z$ black; otherwise, do a single rotation on $g,p$, color $p$ black;
+\item if $g$ is root, the black height of the tree increase by 1; otherwise, color $g$ red;
+\end{enumerate}
+\end{itemize}
+\end{itemize}
+\item if $x<z$,
+\begin{itemize}
+\item if $z$ does not have a left child, create a red left child of $z$ containing $x$ and we've done;
+\item otherwise, assign the left child of $z$ to $z$;
+\end{itemize}
+otherwise,
+\begin{itemize}
+\item if $z$ does not have a right child, create a red right child of $z$ containing $x$, and we've done;
+\item otherwise, assign the right child of $z$ to $z$;
+\end{itemize}
+\item if $z$ is red, then: if $x<z$, assign the left child of $z$ to $z$; otherwise, assign the right child of $z$ to $z$;
+\end{enumerate}
 The time complexity is $O(\log n)$.
 
 
