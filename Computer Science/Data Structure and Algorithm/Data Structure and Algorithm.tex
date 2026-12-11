@@ -956,7 +956,64 @@ Let the parent of the removed node be $c$. Iteratively do the following steps:
 \item Rebalance $c$.
 \item Assign the parent of $c$ to $c$.
 \een
-
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
+\sct{Hash Table}
+\ssc{Hash table}
+\sssc{Hash table}
+A hash table, also called dictionary, hash map, or simply map, is an abstract data structure that
+\bit
+\item stores unordered key-value pairs with unique keys in an array $T$ of buckets or slots,
+\item uses a possibly non-injective hash function $h$ to map keys to integer indices, called hash code, and
+\item supports average $O(1)$ search (aka lookup) of a key and insertion and deletion of a key-value pair given a key.
+\eit
+\sssc{Hash function}
+A hash function is a deterministic function $h$ whose domain is the universe of keys $K$ and codomain is $M=[0,m-1]$ with integer $m$ that maps a key $k\in K$ to its hash code $h(k)\in M$. A non-injective hash function is called imperfect. The number of buckets needed in the array is $m$. Thus, the choice of $m$ is a trade-off between space and time, and an imperfect hash function is typically used.
+
+Suppose a probability mass function of key occurrences $P\colon K\to[0,1]$ has been known. We define a derived probability mass function $H\colon M\to[0,1]$ as
+\[H(m)=\sum_{k\in K\colon h(k)=m}P(k).\]
+A good hash function shall have a near uniform $H$.
+\sssc{Load factor}
+Load factor $\alpha$ is the number of stored elements $n$ divided by the number of buckets $m$.
+\sssc{Collision}
+A collision is an occurrence of mapping different keys to the same index. When inserting a key whose index has already be used by a previous key, an approach need to be taken to store that new key-value pair. There are two major approaches to collision resolution: separate chaining and open addressing.
+\ssc{Separate chaining}
+\sssc{Separate chaining}
+Each slot $T[i]$ stores a collection of entries of the keys of hash code $i$, often in a singly linked list.
+\sssc{Search}
+To search a key $k$, search $k$ in the collection at $T[h(k)]$.
+\sssc{Insertion}
+To insert a key-value pair $(k,v)$, search $k$, if we found it, do noting (or update something); otherwise, insert it into the collection in $T[i]$.
+\sssc{Deletion}
+To delete a key-value pair $(k,v)$, search $k$, if it's not in the hash table, do noting (or update something); otherwise, delete it from the collection in $T[i]$.
+\sssc{Time complexity}
+Suppose $P$ and $H$ are both uniform. The expected time complexity of search, insertion, and deletion are all $O(1+\alpha)$.
+\ssc{Open addressing}
+\sssc{Open addressing}
+Instead of storing multiple entries in one bucket, open addressing stores every entry directly inside the array. When a collision occurs, we search for another available slot according a probing function $p\colon M^2\to M$ that maps a hash code $j\in M$ and a probe number $i\in M$ to a new position $p(j,i)\in M$. For open addressing, a slot have three disjointed states: containing a key, empty, and makred as \texttt{DELETED} (aka tombstone).
+
+We define derived probability mass functions $H_i\colon M\to[0,1]$ for every $i\in M$ as
+\[H_i(m)=\sum_{j\in M\colon p(j,i)=m}=H(j).\]
+A good hash function shall have a near uniform $H_i$ for every $i\in M$.
+\sssc{Search}
+To search a key $k$, let $i=0$, and iteratively,
+\ben
+\item Examine $T[p(h(k),i)]$,
+\bit
+\item if it's empty, $k$ is not in the hash table, and we've done;
+\item if it's $k$, we've found it;
+\item otherwise, increase $i$ by 1.
+\eit
+\een
+\sssc{Insertion}
+To insert a key-value pair $(k,v)$, search $k$, if we found it, do noting (or update something); otherwise, insert it into the first encoutered empty $T[p(h(k),i)]$.
+\sssc{Deletion}
+To delete a key-value pair $(k,v)$, search $k$, if it's not in the hash table, do noting (or update something); otherwise, mark the slot it was at as \texttt{DELETED}.
+\sssc{Time complexity}
+Suppose $P$, $H$, and all $H_i$ are all uniform and probe numbers are considered $O(1)$. The expected time complexity of search, insertion, and deletion are all $O(1)$.
+\ssc{Choices of hash functions}
+
+
+
+
 \end{document}
