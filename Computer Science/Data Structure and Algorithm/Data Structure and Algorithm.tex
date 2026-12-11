@@ -963,16 +963,16 @@ Let the parent of the removed node be $c$. Iteratively do the following steps:
 \sssc{Hash table}
 A hash table, also called dictionary, hash map, or simply map, is an abstract data structure that
 \bit
-\item stores unordered key-value pairs with unique keys in an array $T$ of buckets or slots,
+\item stores unordered key-value pairs with unique keys in an array $T$ of buckets or slots of size $m$,
 \item uses a possibly non-injective hash function $h$ to map keys to integer indices, called hash code, and
 \item supports average $O(1)$ search (aka lookup) of a key and insertion and deletion of a key-value pair given a key.
 \eit
 \sssc{Hash function}
-A hash function is a deterministic function $h$ whose domain is the universe of keys $K$ and codomain is $M=[0,m-1]$ with integer $m$ that maps a key $k\in K$ to its hash code $h(k)\in M$. A non-injective hash function is called imperfect. The number of buckets needed in the array is $m$. Thus, the choice of $m$ is a trade-off between space and time, and an imperfect hash function is typically used.
+A hash function is a deterministic function $h$ whose domain is the universe of keys $K$ and codomain is $M=[0,m-1]$ with integer $m$ that maps a key $k\in K$ to its hash code $h(k)\in M$. A non-injective hash function is called imperfect. The number of buckets needed in the array is $m$. Thus, the choice of $m$ is a trade-off between space and time, and usually $m\ll|K|$.
 
 Suppose a probability mass function of key occurrences $P\colon K\to[0,1]$ has been known. We define a derived probability mass function $H\colon M\to[0,1]$ as
 \[H(m)=\sum_{k\in K\colon h(k)=m}P(k).\]
-A good hash function shall have a near uniform $H$.
+A good hash function shall have a near uniform $H$ and be fast to compute.
 \sssc{Load factor}
 Load factor $\alpha$ is the number of stored elements $n$ divided by the number of buckets $m$.
 \sssc{Collision}
@@ -994,7 +994,7 @@ Instead of storing multiple entries in one bucket, open addressing stores every 
 
 We define derived probability mass functions $H_i\colon M\to[0,1]$ for every $i\in M$ as
 \[H_i(m)=\sum_{j\in M\colon p(j,i)=m}=H(j).\]
-A good hash function shall have a near uniform $H_i$ for every $i\in M$.
+A good hash function shall have a near uniform $H_i$ for every $i\in M$ and be fast to compute.
 \sssc{Search}
 To search a key $k$, let $i=0$, and iteratively,
 \ben
@@ -1006,14 +1006,45 @@ To search a key $k$, let $i=0$, and iteratively,
 \eit
 \een
 \sssc{Insertion}
-To insert a key-value pair $(k,v)$, search $k$, if we found it, do noting (or update something); otherwise, insert it into the first encoutered empty $T[p(h(k),i)]$.
+To insert a key-value pair $(k,v)$, search $k$, if we found it, do noting (or update something); otherwise, insert it into the first encountered empty $T[p(h(k),i)]$.
 \sssc{Deletion}
 To delete a key-value pair $(k,v)$, search $k$, if it's not in the hash table, do noting (or update something); otherwise, mark the slot it was at as \texttt{DELETED}.
 \sssc{Time complexity}
 Suppose $P$, $H$, and all $H_i$ are all uniform and probe numbers are considered $O(1)$. The expected time complexity of search, insertion, and deletion are all $O(1)$.
-\ssc{Choices of hash functions}
+\ssc{Hash functions}
+\sssc{Division method}
+This is the simplest.
+\[h(k)=k\mod m\]
+A prime $m$ is often a good choice.
+\sssc{Multiplication method}
+\[h(k)=\floor{m(kA\mod 1)}\]
+where $A\in(0,1)$. This method can work without requiring a prime $m$. A common choice is
+\[A=\frac{\sqrt{5}-1}{2}\]
+\sssc{Bit mixing}
+This is the one often used in modern implementations. This method uses bitwise operations to mix bits of an integer. For example,
+\begin{lstlisting}[language=C++]
+size_t hash(uint64_t x) {
+    x ^= x >> 30;
+    x *= 0xbf58476d1ce4e5b9ULL;
+    x ^= x >> 27;
+    x *= 0x94d049bb133111ebULL;
+    x ^= x >> 31;
+    return x;
+}
+\end{lstlisting}
+\sssc{Non-integer keys}
+Hash functions are often designed for integers. For a non-integer key $s$,
+\sssc{Polynomial hashing}
+Suppose a key $s$ can be represented with a sequence of $l$ integers $s_0\ldots s_{l-1}$ (e.g., the ASCII code of each character of a string). We convert it into an integer $S(s)$ and then feed into an hash function for integers $h_I$, that is, $h(s)=h_I(S(s))$.
+\[S(s)=\sum_{i=0}^{l-1}s_ip^i\mod M\]
+where $p$ and $M$ are chosen integers.
 
+It can be computed iteratively:
+\[S_0=0\]
+\[S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]\]
+\[S(s)=S_l\]
+\sssc{FNV-1 (Fowler–Noll–Vo-1)}
 
-
+\sssc{FNV-1a (Fowler–Noll–Vo-1a)}
 
 \end{document}
