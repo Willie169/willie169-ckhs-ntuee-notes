@@ -918,25 +918,44 @@ As a BST with level, we conclude that an AA tree is a BST that has the following
 \item Every node of level greater than one has two children.
 \eit
 \sssc{Skew}
-For a node $a$, \texttt{skew}$(a)$ removes a left horizontal link from $a$ to node $b$ by doing a right single rotation on $a,b$ and returns $a$. After skew, a right horizontal link exists from $b$ to $a$. Thus, a skew may create consecutive right horizontal links from $b$ to $a$ to the right child of $a$.
+For a node $a$, \operatorname{skew}$(a)$ removes a left horizontal link from $a$ to node $b$ by doing a right single rotation on $a,b$ and returns $a$. After skew, a right horizontal link exists from $b$ to $a$. Thus, a skew may create consecutive right horizontal links from $b$ to $a$ to the right child of $a$.
 \sssc{Split}
-For a node $a$, \texttt{split}$(a)$ removes two consecutive right horizontal links from $a$ to node $b$ and then to node $c$ by doing a left single rotation on $a,b$, increases the level of $b$ by 1, and returns $b$. After split, the level of $b$ increases by 1, which makes the link from the parent of $b$ to $b$ horizontal. Thus a split may create a left horizontal link or consecutive right horizontal links.
+For a node $a$, \operatorname{split}$(a)$ removes two consecutive right horizontal links from $a$ to node $b$ and then to node $c$ by doing a left single rotation on $a,b$, increases the level of $b$ by 1, and returns $b$. After split, the level of $b$ increases by 1, which makes the link from the parent of $b$ to $b$ horizontal. Thus a split may create a left horizontal link or consecutive right horizontal links.
 \sssc{Bottom-up insertion}
-First insert as with a normal BST and let the level of the new node be 1. Let the new node be $c$. Iteratively do the following step:
+First insert as with a normal BST and let the level of the new node be 1. Let the new node be $c$. Iteratively do the following steps:
 \ben
-\item If $c$ has a left horizontal link, $c=\texttt{skew}(c)$.
-\item If $c$ has consecutive right horizontal links, $c=\texttt{split}(c)$.
+\item If $c$ has a left horizontal link, $c=\operatorname{skew}(c)$.
+\item If $c$ has consecutive right horizontal links, $c=\operatorname{split}(c)$.
 \item If $c$ is the root, we've done; otherwise assign the parent of $c$ to $c$.
 \een
-Alternatively, we may stop at two consecutive levels without split, that is, let integer $b=0$, and then iteratively do the following step:
+Alternatively, we may stop at two consecutive levels without split, that is, let integer $b=0$, and then iteratively do the following steps:
 \ben
-\item If $c$ has a left horizontal link, $c=\texttt{skew}(c)$.
-\item If $c$ has consecutive right horizontal links, $c=\texttt{split}(c)$ and let $b=0$; otherwise, increase $b$ by 1.
+\item If $c$ has a left horizontal link, $c=\operatorname{skew}(c)$.
+\item If $c$ has consecutive right horizontal links, $c=\operatorname{split}(c)$ and let $b=0$; otherwise, increase $b$ by 1.
 \item If $c$ is the root or $b$ is 2, we've done; otherwise assign the parent of $c$ to $c$.
 \een
 The time complexity is $O(\log n)$.
 \sssc{Bottom-up deletion}
-
+First delete as with a normal BST. Inorder predecessor approach may be better due to the asymmetry of AA trees. We define an operation on a node $t$ called rebalance as:
+\ben
+\item If $t$ has a right horizontal link, decrease the level of the right child of $t$ by 1.
+\item Decrease the level of $t$ by 1.
+\item If $t$ has a left horizontal link, $t=\operatorname{skew}(t)$.
+\item If the right child of $t$ has a left horizontal link, then
+\ben
+\item $t.\operatorname{right}=\operatorname{skew}(t.\operatorname{right})$, and,
+\item if the right grandchild of $t$ has a left horizontal link, $t.\operatorname{right}.\operatorname{right}=\operatorname{skew}(t.\operatorname{right}.\operatorname{right})$;
+\een
+\item If $t$ has consecutive right horizontal links, $t=\operatorname{split}(t)$.
+\item If $t.\operatorname{right}$ has consecutive right horizontal links, $t.\operatorname{right}=\operatorname{split}(t.\operatorname{right})$.
+\een
+Let the parent of the removed node be $c$. Iteratively do the following steps:
+\ben
+\item Let integer $s$ be the minimum among the levels of the children of $c$ plus 1, with levels of external nodes taken as 0.
+\item If the level of $c$ is $s$, we've done.
+\item Rebalance $c$.
+\item Assign the parent of $c$ to $c$.
+\een
 
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
