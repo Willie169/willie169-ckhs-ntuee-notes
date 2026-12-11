@@ -977,9 +977,11 @@ A good hash function shall have a near uniform $H$ and be fast to compute.
 Load factor $\alpha$ is the number of stored elements $n$ divided by the number of buckets $m$.
 \sssc{Collision}
 A collision is an occurrence of mapping different keys to the same index. When inserting a key whose index has already be used by a previous key, an approach need to be taken to store that new key-value pair. There are two major approaches to collision resolution: separate chaining and open addressing.
+\sssc{Cluster}
+We call a block of contiguously occupied table entries a cluster.
 \ssc{Separate chaining}
 \sssc{Separate chaining}
-Each slot $T[i]$ stores a collection of entries of the keys of hash code $i$, often in a singly linked list.
+Each slot $T[i]$ stores a collection of entries of the keys of hash code $i$, often in a singly linked list. Its operation is easier but the collections are less memory efficient.
 \sssc{Search}
 To search a key $k$, search $k$ in the collection at $T[h(k)]$.
 \sssc{Insertion}
@@ -990,7 +992,7 @@ To delete a key-value pair $(k,v)$, search $k$, if it's not in the hash table, d
 Suppose $P$ and $H$ are both uniform. The expected time complexity of search, insertion, and deletion are all $O(1+\alpha)$.
 \ssc{Open addressing}
 \sssc{Open addressing}
-Instead of storing multiple entries in one bucket, open addressing stores every entry directly inside the array. When a collision occurs, we search for another available slot according a probing function $p\colon M^2\to M$ that maps a hash code $j\in M$ and a probe number $i\in M$ to a new position $p(j,i)\in M$. For open addressing, a slot have three disjointed states: containing a key, empty, and makred as \texttt{DELETED} (aka tombstone).
+Instead of storing multiple entries in one bucket, open addressing stores every entry directly inside the array. When a collision occurs, we search for another available slot according a probing function $p\colon M^2\to M$ that maps a hash code $j\in M$ and a probe number $i\in M$ to a new position $p(j,i)\in M$. For open addressing, a slot have three disjointed states: containing a key, empty, and marked as \texttt{DELETED} (aka tombstone).
 
 We define derived probability mass functions $H_i\colon M\to[0,1]$ for every $i\in M$ as
 \[H_i(m)=\sum_{j\in M\colon p(j,i)=m}=H(j).\]
@@ -1023,17 +1025,15 @@ where $A\in(0,1)$. This method can work without requiring a prime $m$. A common 
 \sssc{Bit mixing}
 This is the one often used in modern implementations. This method uses bitwise operations to mix bits of an integer. For example,
 \begin{lstlisting}[language=C++]
-size_t hash(uint64_t x) {
-    x ^= x >> 30;
-    x *= 0xbf58476d1ce4e5b9ULL;
-    x ^= x >> 27;
-    x *= 0x94d049bb133111ebULL;
-    x ^= x >> 31;
-    return x;
+uint64_t hash(uint64_t x) {
+  x ^= x >> 30;
+  x *= 0xbf58476d1ce4e5b9ULL;
+  x ^= x >> 27;
+  x *= 0x94d049bb133111ebULL;
+  x ^= x >> 31;
+  return x;
 }
 \end{lstlisting}
-\sssc{Non-integer keys}
-Hash functions are often designed for integers. For a non-integer key $s$,
 \sssc{Polynomial hashing}
 Suppose a key $s$ can be represented with a sequence of $l$ integers $s_0\ldots s_{l-1}$ (e.g., the ASCII code of each character of a string). We convert it into an integer $S(s)$ and then feed into an hash function for integers $h_I$, that is, $h(s)=h_I(S(s))$.
 \[S(s)=\sum_{i=0}^{l-1}s_ip^i\mod M\]
@@ -1044,7 +1044,42 @@ It can be computed iteratively:
 \[S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]\]
 \[S(s)=S_l\]
 \sssc{FNV-1 (Fowler–Noll–Vo-1)}
-
+\begin{lstlisting}[language=C++]
+uint64_t fnv1hash(const char *str) {
+  uint64_t hash = 0xcbf29ce484222325ULL;
+  for (char *s = str; *s != '\0'; ++s) {
+    hash *= 0x100000001b3ULL;
+    hash ^= *s;
+  }
+  return hash;
+}
+\end{lstlisting}
 \sssc{FNV-1a (Fowler–Noll–Vo-1a)}
+\begin{lstlisting}[language=C++]
+uint64_t fnv1ahash(const char *str) {
+  uint64_t hash = 0xcbf29ce484222325ULL;
+  for (char *s = str; *s != '\0'; ++s) {
+    hash ^= *s;
+    hash *= 0x100000001b3ULL;
+  }
+  return hash;
+}
+\end{lstlisting}
+\ssc{Probing function}
+\sssc{Linear probing}
+\[p(h(k),i)=(h(k)+i)\mod m\]
+Linear probing has the disadvantage that once it falls into a cluster, this cluster will definitely grow, which may worsen the performance of insertion in the future.
+\sssc{Quadratic probing}
+\[p(h(k),i)=(h(k)+i^2)\mod m\]
+\sssc{Double hashing}
+\[p(h(k),i)=(h(k)+i*h_2(k))\mod m\]
+where $h_2$ is a second hash function that must never evaluate to 0, e.g.,
+\[h_2(k)=R-(k\mod R)\]
+with $R$ a prime number smaller than $m$.
+\ssc{Rehashing}
+Rehashing is the process of rebuilding a hash table with a different capacity (usually a larger one) and reinserting all existing entries into the new table. This is often done as load factor gets too large.
+
+
+
 
 \end{document}
