@@ -120,8 +120,8 @@ A node contains one or more elements, also called keys or items. For many types 
 \item Path: An ordered set of edges where for $i$th and $(i+1)$th edges, either the child of $i$ is the parent of $i+1$ for all $i$, or the child of $i+1$ is the parent of $i$ for all $i$.
 \end{itemize}
 \sssc{Tree representation}
-A representation of tree where each pair of parent and child is connected with a edge.
-\sssc{Left child, right sibling representation}
+A representation of tree where each pair of parent and child is connected with a edge. This is used unless otherwise specified.
+\sssc{Left child, right sibling (LCRS) representation}
 A representation of tree where each internal node and its leftmost child is connected with a edge, and each sibling that is not the leftmost one is called to the sibling at its left.
 \sssc{Skewed}
 A tree whose every level contains only one node is called skewed.
@@ -971,16 +971,23 @@ A heap is a tree that satisfies the heap property:
 \item Min-heap: Parent is less than or equal to child.
 \eit
 The root of the tree is called top, which is the smallest element in min-heap and the largest element in max-heap.
-\sssc{Priority queue}
-A max priority queue is an ADT storing ordered keys that supports the following operations:
-\bit
-\item push: insert a key, with time complexity $O(\log n)$,
-\item pop: remove the maximum, with time complexity $O(\log n)$, and
-\item top: return the maximum, with time complexity $O(1)$.
-\eit
-A min priority queue is similar.
-\ssc{Binary heap}
+
 We'll use max-heap by default.
+\sssc{Priority queue}
+A max-priority queue is an ADT storing keys with possibly non-unique priorities that supports (all or some of) the following operations:
+\bit
+\item insert / push: insert a key.
+\item peak maximum / top: return the maximum.
+\item delete maximum / extract maximum / pop: remove and return the maximum.
+\item increase key: increase the priority of a key.
+\item decrease key: decrease the priority of a key.
+\item merge / union: merge two max-priority queues.
+\item delete: delete an arbitrary key with known position (i.e., we can access it as a tree node in $O(1)$).
+\eit
+A min-priority queue is similar.
+
+We'll use max-priority queue by default.
+\ssc{Binary heap}
 \sssc{Binary heap}
 A heap that is a complete binary tree.
 \sssc{Array representation}
@@ -990,25 +997,29 @@ For a binary heap stored in an array starting at 0, we store top at index 0, and
 \item its left child is at index $2i+1$
 \item its right child is at index $2i+2$
 \eit
-We'll be using array representation by default and assume the array has $O(1)$ random access and is a stack with bottom at index 0.
-\sssc{Finding maximum}
+We'll be using array representation in a dynamic array by default.
+\sssc{Finding maximum (max-heap) / minimum (min-heap)}
 It's the root. The time complexity is $O(1)$.
-\sssc{Shift-up, bubble-up, or percolate-up}
-Consider a complete binary tree where the heap property is satisfied except possibly at the rightmost leaf $c$. To make the tree a binary heap, we shift up, bubble up, or percolate up, that is, iteratively: if the parent of $c$ is less than or equal to $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+\sssc{Shift-up, bubble-up, percolate-up, or increase (max-heap) / decrease (min-heap) key}
+Consider a max-binary tree where the heap property is satisfied except possibly that a node $c$ might be greater than its parent. To restore heap property, we shift up, bubble up, or percolate up, that is, iteratively: if the parent of $c$ is less than or equal to $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+
+If a leaf is changed, it only needs percolate-up to restore heap property.
 
 The time complexity is $O(\log n)$.
-\sssc{Insert}
-To insert (aka push) a key $x$, append $x$ as a leaf such that the resulting tree is complete and the new node is the rightmost leaf and restore heap property by a percolate-up.
-\sssc{Shift-down, bubble-down, percolate-down}
-Consider a complete binary tree where the heap property is satisfied except possibly at the root $c$. To make the tree a binary heap, we shift down, bubble down, or percolate down, that is, iteratively,
+\sssc{Shift-down, bubble-down, percolate-down, or decrease (max-heap) / increase (min-heap) key}
+Consider a binary tree where the heap property is satisfied except possibly that a node $c$ might be less than its children. To restore heap property, we shift down, bubble down, or percolate down, that is, iteratively,
 \bit
 \item let $l$ be $c$;
 \item if $c$ has a left child and $l$ is less than or equal to the left child of $c$, let $l$ be the left child of $c$;
 \item if $c$ has a right child and $l$ is less than or equal to the right child of $c$, let $l$ be the right child of $c$;
 \item if $l$ is not $c$, swap the keys of $l$ and $c$ and assign $l$ to $c$; otherwise, we've done.
 \eit
+If the root is changed, it only needs percolate-down to restore heap property.
+
 The time complexity is $O(\log n)$.
-\sssc{Delete maximum}
+\sssc{Insert}
+To insert (aka push) a key $x$, append $x$ as a leaf such that the resulting tree is complete and the new node is the rightmost leaf and restore heap property by a percolate-up.
+\sssc{Delete maximum (max-heap) / minimum (min-heap)}
 To delete the maximum key (aka pop), swap the keys of the root and the rightmost leaf and delete the rightmost leaf and restore heap property by a percolate-down.
 \sssc{Marge heaps of same heights where one is perfect}
 Suppose we are given a perfect binary heap $P$ and a binary heap $Q$, both of height $h$. We can take the rightmost element of $Q$ as the new root, $P$ as its left subtree, and $Q$ as its right subtree, and percolate down to obtain a binary heap of height $h+1$.
@@ -1030,13 +1041,30 @@ To obtain the keys of an array-represented max-heap sorted from the smallest to 
 \ben
 \item swap the root and the rightmost element,
 \item decrease the size of the heap by 1, i.e., mark the rightmost leaf as not part of the heap,
-\item precolate down
+\item percolate down
 \een
 until the heap has size 0.
 
 The time complexity is $O(n\log n)$.
-\sssc{Priority queue}
-A max priority queue can be implemented as an array-represented max-heap stored in a dynamic array.
+\sssc{Merge / union}
+Construct a new heap from the elements of the trees.
+
+The time complexity is $O(n)$.
+\sssc{Deletion}
+To delete an arbitrary node from a max-heap, swap it with the rightmost leaf and delete the rightmost leaf and restore heap property by a percolate-up if its greater than its parent and a percolate-down if its less than its parent.
+
+The time complexity is $O(n\log n)$.
+\sssc{As priority queue}
+A max-priority queue can be implemented as an array-represented max-heap stored in a dynamic array. The time complexities are:
+\bit
+\item insert: $O(\log n)$.
+\item peek maximum: $O(1)$.
+\item delete maximum: $O(1)$.
+\item increase key: $O(\log n)$.
+\item decrease key: $O(\log n)$.
+\item merge / union: $O(n)$.
+\item delete: $O(\log n)$
+\eit
 \sssc{An implementation in C++}
 An implementation that mimics the heap functions in \texttt{<algorithm>} in C++ 20, which is a operating on an array-represented max-heap by default with \texttt{push\_heap} inserting the key \texttt{*last} and \texttt{pop\_heap} move the deleted key to \texttt{*last}:
 \lstinputlisting[language=C++]{algorithm-heap.hpp}
@@ -1051,7 +1079,8 @@ By induction, $k=0$:
 Assume it holds for $0,\ldots,k-1$. For $k$:
 \[N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k\]
 \epr
-Instead of storing pointers to all children, each node stores left child and right sibling pointers so that every node has the same structure.
+\sssc{Left child, right sibling (LCRS)}
+Instead of storing pointers to all children and parent pointers, each node stores its left child, right sibling, and parent pointers, so that every node has the same structure. Thus, to iterate over the children of a node, we first go to its left child $c$ and then iteratively assign the right sibling of $c$ to $c$ until $c$ has no right sibling.
 \sssc{Binomial heap}
 A binomial heap, invented by Vuillemin, is a sequence of binomial trees that satisfies the binomial heap property:
 \bit
@@ -1059,23 +1088,78 @@ A binomial heap, invented by Vuillemin, is a sequence of binomial trees that sat
 \item For each integer $k$, there is at most 1 binomial tree of order $k$ in the binomial heap.
 \eit
 A singly linked list is used to store the roots and orders of binomial trees in strictly increasing order of the orders of binomial trees, called root list.
+
+Let the number of trees in a binomial heap be $t$ and the maximum order among the trees be $m$.
 \sssc{Relation of structure and numbers of nodes}
 For binomial heap with $n$ nodes, suppose $(b_l\ldots b_1b_0)_2$ is the binary representation of $n$, that is
 \[n=\sum_{j=0}^lb_j\cdot 2^j,\]
-then for each $j$, the binomial heap has exactly one binomial tree of order $j$ if $b_j=1$ and no binomial tree of order $j$ if $b_j=0$. Thus, the heap has at most $\floor{\log_2n}+1$ trees, and the number of trees in the heap is $O(\log n)$.
+then for each $j$, the binomial heap has exactly one binomial tree of order $j$ if $b_j=1$ and no binomial tree of order $j$ if $b_j=0$. Thus,
+\[t\le m\le\floor{\log_2n}+1=O(\log n)\]
 \sssc{Linking two binomial trees of same order}
 Suppose we have two binomial trees of order $k$, we can marge them into a binomial tree of order $k+1$ by making the root of one the leftmost child of the root of the other.
 \sssc{Merge / union}
 To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, then traverse from the smallest order, whenever two trees have same order $k$, link them to form a tree of $k+1$, until there is at most one tree of each order. This is analogous to binary addition, with linking tree of the same order corresponding to carrying bits.
 
-The time complexity is $O(\log n)$.
+The time complexity is $O(\log n)$ with $n$ the number of nodes in the merged tree.
 \bpr
-Suppose we merge to heaps of $n_1,n_2$ nodes. They have $O(\log n_1)$ and $O(\log n_2)$ trees.
-
-
+Suppose we merge to heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees. Merging root list has time complexity:
+\[T_r(n)=O(t_1+t_2)\]
+Linking trees of equal order has time complexity $O(1)$ per operation and occurs at most
+\[T_l(n)=t_1+t_2\]
+times.
+\[T(n)=T_r(n)+T_l(n)=O(t_1+t_2)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)\]
 \epr
+\sssc{Finding maximum (max-heap) / minimum (min-heap)}
+To find maximum from a max-binomial heap, search in the root list, which at most traverse it in $O(t)$.
 
+The time complexity is $O(\log n)$.
+\sssc{Delete maximum (max-heap) / minimum (min-heap)}
+To delete maximum from a max-binomial heap $H$, search for it, delete it, and now the subtrees of the deleted node form a binomial heap $H'$, merge $H$ and $H'$.
 
+The time complexity is $O(\log n)$.
+\sssc{Shift-up, bubble-up, percolate-up, or increase (max-heap) / decrease (min-heap) key}
+Consider a max-binomial heap where the binomial heap property is satisfied except possibly that a node $c$ in a binomial tree in it might be greater than its parent. To restore binomial heap property, we shift up, bubble up, or percolate up, that is, iteratively: if the parent of $c$ is less than or equal to $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+
+If a leaf is changed, it only needs percolate-up to restore heap property.
+
+The time complexity is $O(\log n)$.
+\sssc{Deletion}
+To delete an arbitrary node $c$ from a max-binomial heap we treat it as $\infty$, i.e., greater than any other keys, and shift up, bubble up, or percolate up it, that is, iteratively: swap the keys of $c$ and its parent and assign the parent of $c$ to $c$ until $c$ is a root of a binomial tree, and then delete maximum.
+
+The time complexity is $O(\log n)$.
+\sssc{Insert}
+A new node is a binomial heap of one tree of order 0, merge it into the heap.
+
+The worst-case time complexity is $O(\log n)$. However, the amortized time complexity is $O(1)$.
+\bpr
+Define a potential function $P$ as the number of trees in the heap. Creating a singleton costs $O(1)$. Each link costs $1$ and decrease the potential by 1. Creating a tree increases the potential by 1. Then, an insertion with $l$ links have actual cost $O(1)+l$ and change potential by $1-l$. Thus the amortized cost is $O(1)$.
+\epr
+\sssc{Shift-down, bubble-down, percolate-down, or decrease (max-heap) / increase (min-heap) key}
+Consider a max-binomial heap where the binomial heap property is satisfied except possibly that a node $c$ in a binomial tree in it might be less than its parent. To restore binomial heap property, we shift down, bubble down, or percolate down, that is, iteratively:
+\bit
+\item let $l$ be $c$;
+\item if $c$ has a left child $z$, iteratively:
+\ben
+\item if $l$ is less than or equal to $z$, let $l$ be $z$,
+\item if $z$ has a right sibling, assign it to $z$;
+\een
+\item if $l$ is not $c$, swap the keys of $l$ and $c$ and assign $l$ to $c$; otherwise, we've done.
+\eit
+
+The time complexity is $O((\log n)^2)$.
+
+If the root of a binomial tree is decreased, however, it is better to delete it and then insert the new key, which has time complexity $O(\log n)$.
+\sssc{As priority queue}
+A max-priority queue can be implemented as a binomial heap. The time complexities are:
+\bit
+\item insert: worst-case $O(\log n)$, amortized $O(1)$.
+\item peek maximum: $O(\log n)$.
+\item delete maximum: $O(\log n)$.
+\item increase key: $O(\log n)$.
+\item decrease key: $O((\log n)^2)$.
+\item merge / union: $O(\log n)$.
+\item delete: $O(\log n)$
+\eit
 
 
 
