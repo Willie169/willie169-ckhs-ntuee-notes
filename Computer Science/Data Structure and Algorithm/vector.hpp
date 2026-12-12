@@ -1,20 +1,21 @@
 #pragma once // vector.hpp
 
-#ifndef _VECTOR_GROW
-#define _VECTOR_GROW 2
+#ifndef _MYSTD_VECTOR_GROW
+#define _MYSTD_VECTOR_GROW 2
 #endif
 
 #include <algorithm>
 #include <compare>
 #include <cstddef>
 #include <cstring>
-#include <functional>
 #include <initializer_list>
 #include <iterator>
 #include <limits>
 #include <memory>
 #include <stdexcept>
 #include <utility>
+
+namespace mystd {
 
 template <class T, class Allocator = std::allocator<T>>
   requires std::is_same_v<T, typename Allocator::value_type>
@@ -69,10 +70,10 @@ private:
         for (; i < count; ++i) {
           if constexpr (UseMove) {
             std::allocator_traits<Allocator>::construct(alloc, new_elems + i,
-                                                        std::move(elems[i]));
+                                                          std::move(elems[i]));
           } else {
             std::allocator_traits<Allocator>::construct(alloc, new_elems + i,
-                                                        elems[i]);
+                                                          elems[i]);
           }
         }
       } catch (...) {
@@ -124,7 +125,7 @@ public:
         try {
           for (; i < count; ++i)
             std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                        value);
+                                                          value);
         } catch (...) {
           for (std::size_t j = 0; j < i; ++j)
             std::allocator_traits<Allocator>::destroy(alloc, elems + j);
@@ -156,7 +157,7 @@ public:
           try {
             for (; first != last; ++first, ++i)
               std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                          *first);
+                                                            *first);
           } catch (...) {
             for (std::size_t j = 0; j < i; ++j)
               std::allocator_traits<Allocator>::destroy(alloc, elems + j);
@@ -183,7 +184,7 @@ public:
         try {
           for (; i < sz; ++i)
             std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                        other.elems[i]);
+                                                          other.elems[i]);
         } catch (...) {
           for (std::size_t j = 0; j < i; ++j)
             std::allocator_traits<Allocator>::destroy(alloc, elems + j);
@@ -232,7 +233,7 @@ public:
           try {
             for (; i < sz; ++i)
               std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                          other.elems[i]);
+                                                            other.elems[i]);
           } catch (...) {
             for (std::size_t j = 0; j < i; ++j)
               std::allocator_traits<Allocator>::destroy(alloc, elems + j);
@@ -245,7 +246,8 @@ public:
           if (std::is_nothrow_move_constructible_v<T> ||
               !std::is_copy_constructible_v<T>) {
             for (std::size_t j = 0; j < sz; ++j)
-              std::allocator_traits<Allocator>::destroy(alloc, other.elems + j);
+              std::allocator_traits<Allocator>::destroy(alloc,
+                                                          other.elems + j);
           }
         }
         other.elems = nullptr;
@@ -265,7 +267,7 @@ public:
         try {
           for (; i < sz; ++i)
             std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                        other.elems[i]);
+                                                          other.elems[i]);
         } catch (...) {
           for (std::size_t j = 0; j < i; ++j)
             std::allocator_traits<Allocator>::destroy(alloc, elems + j);
@@ -337,7 +339,7 @@ public:
               elems[i] = other.elems[i];
             else
               std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                          other.elems[i]);
+                                                            other.elems[i]);
           }
         } catch (...) {
           for (std::size_t j = 0; j < i; ++j)
@@ -357,7 +359,8 @@ public:
     if (this != &other) {
       if constexpr (std::allocator_traits<Allocator>::
                         propagate_on_container_move_assignment::value ||
-                    std::allocator_traits<Allocator>::is_always_equal::value ||
+                    std::allocator_traits<
+                        Allocator>::is_always_equal::value ||
                     (requires {
                       { alloc == other.alloc } -> std::convertible_to<bool>;
                     } && (alloc == other.alloc))) {
@@ -394,7 +397,7 @@ public:
           try {
             for (; i < other.sz; ++i)
               std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                          other.elems[i]);
+                                                            other.elems[i]);
           } catch (...) {
             for (std::size_t j = 0; j < i; ++j)
               std::allocator_traits<Allocator>::destroy(alloc, elems + j);
@@ -457,7 +460,7 @@ public:
             elems[i] = *first;
           else
             std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                        *first);
+                                                          *first);
         }
         if (sz > count)
           for (std::size_t j = count; j < sz; ++j)
@@ -592,13 +595,13 @@ public:
     std::size_t index = pos - elems;
     if (index > sz) {
       if (index >= cap)
-        reserve(std::max(sz ? sz * _VECTOR_GROW : 1, index + 1));
+        reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, index + 1));
       for (std::size_t i = sz; i < index; ++i) {
         std::allocator_traits<Allocator>::construct(alloc, elems + i);
       }
       sz = index;
     } else if (sz >= cap)
-      reserve(sz ? sz * _VECTOR_GROW : 1);
+      reserve(sz ? sz * _MYSTD_VECTOR_GROW : 1);
     if (index < sz) {
       if constexpr (std::is_trivially_copyable_v<T>) {
         std::memmove(elems + index + 1, elems + index,
@@ -606,13 +609,14 @@ public:
         elems[index] = value;
       } else {
         std::allocator_traits<Allocator>::construct(alloc, elems + sz,
-                                                    std::move(elems[sz - 1]));
+                                                      std::move(elems[sz - 1]));
         for (std::size_t i = sz - 1; i > index; --i)
           elems[i] = std::move(elems[i - 1]);
         elems[index] = value;
       }
     } else {
-      std::allocator_traits<Allocator>::construct(alloc, elems + index, value);
+      std::allocator_traits<Allocator>::construct(alloc, elems + index,
+                                                    value);
     }
     ++sz;
     return elems + index;
@@ -622,14 +626,14 @@ public:
     std::size_t index = pos - elems;
     if (index > sz) {
       if (index >= cap)
-        reserve(std::max(sz ? sz * _VECTOR_GROW : 1, index + 1));
+        reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, index + 1));
       for (std::size_t i = sz; i < index; ++i) {
         std::allocator_traits<Allocator>::construct(alloc, elems + i);
       }
       sz = index;
     }
     if (sz >= cap)
-      reserve(sz ? sz * _VECTOR_GROW : 1);
+      reserve(sz ? sz * _MYSTD_VECTOR_GROW : 1);
     if (index < sz) {
       if constexpr (std::is_trivially_copyable_v<T>) {
         std::memmove(elems + index + 1, elems + index,
@@ -637,14 +641,14 @@ public:
         elems[index] = std::move(value);
       } else {
         std::allocator_traits<Allocator>::construct(alloc, elems + sz,
-                                                    std::move(elems[sz - 1]));
+                                                      std::move(elems[sz - 1]));
         for (std::size_t i = sz - 1; i > index; --i)
           elems[i] = std::move(elems[i - 1]);
         elems[index] = std::move(value);
       }
     } else {
       std::allocator_traits<Allocator>::construct(alloc, elems + index,
-                                                  std::move(value));
+                                                    std::move(value));
     }
     ++sz;
     return elems + index;
@@ -657,14 +661,14 @@ public:
     std::size_t index = pos - elems;
     if (index > sz) {
       if (index >= cap)
-        reserve(std::max(sz ? sz * _VECTOR_GROW : 1, index + count));
+        reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, index + count));
       for (std::size_t i = sz; i < index; ++i) {
         std::allocator_traits<Allocator>::construct(alloc, elems + i);
       }
       sz = index;
     }
     if (sz + count > cap)
-      reserve(std::max(sz ? sz * _VECTOR_GROW : 1, sz + count));
+      reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, sz + count));
     if constexpr (std::is_trivially_copyable_v<T>) {
       std::memmove(elems + index + count, elems + index,
                    (sz - index) * sizeof(T));
@@ -681,7 +685,8 @@ public:
         if (i < sz)
           elems[i] = value;
         else
-          std::allocator_traits<Allocator>::construct(alloc, elems + i, value);
+          std::allocator_traits<Allocator>::construct(alloc, elems + i,
+                                                        value);
       }
     }
     sz += count;
@@ -696,10 +701,10 @@ public:
         std::size_t count =
             static_cast<std::size_t>(std::distance(first, last));
         if (index >= cap)
-          reserve(std::max(sz ? sz * _VECTOR_GROW : 1, index + count));
+          reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, index + count));
       } else {
         if (index >= cap)
-          reserve(std::max(sz ? sz * _VECTOR_GROW : 1, index + 1));
+          reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, index + 1));
       }
       for (std::size_t i = sz; i < index; ++i) {
         std::allocator_traits<Allocator>::construct(alloc, elems + i);
@@ -711,7 +716,7 @@ public:
       if (count == 0)
         return const_cast<iterator>(pos);
       if (sz + count > cap)
-        reserve(std::max(sz ? sz * _VECTOR_GROW : 1, sz + count));
+        reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, sz + count));
       if constexpr (std::is_trivially_copyable_v<T>) {
         std::memmove(elems + index + count, elems + index,
                      (sz - index) * sizeof(T));
@@ -733,7 +738,7 @@ public:
             elems[i] = *first;
           else
             std::allocator_traits<Allocator>::construct(alloc, elems + i,
-                                                        *first);
+                                                          *first);
         }
       }
       sz += count;
@@ -754,19 +759,19 @@ public:
     std::size_t index = pos - elems;
     if (index > sz) {
       if (index >= cap)
-        reserve(std::max(sz ? sz * _VECTOR_GROW : 1, index + 1));
+        reserve(std::max(sz ? sz * _MYSTD_VECTOR_GROW : 1, index + 1));
       for (std::size_t i = sz; i < index; ++i) {
         std::allocator_traits<Allocator>::construct(alloc, elems + i);
       }
       sz = index;
     } else if (sz >= cap)
-      reserve(sz ? sz * _VECTOR_GROW : 1);
+      reserve(sz ? sz * _MYSTD_VECTOR_GROW : 1);
     if (index == sz) {
       if constexpr (std::is_trivially_move_constructible_v<T>)
         elems[sz] = T(std::forward<Arg>(arg));
       else
         std::allocator_traits<Allocator>::construct(alloc, elems + sz,
-                                                    std::forward<Arg>(arg));
+                                                      std::forward<Arg>(arg));
     } else {
       if constexpr (std::is_trivially_copyable_v<T>) {
         std::memmove(elems + index + 1, elems + index,
@@ -774,7 +779,7 @@ public:
         elems[index] = T(std::forward<Arg>(arg));
       } else {
         std::allocator_traits<Allocator>::construct(alloc, elems + sz,
-                                                    std::move(elems[sz - 1]));
+                                                      std::move(elems[sz - 1]));
         for (std::size_t i = sz - 1; i > index; --i)
           elems[i] = std::move(elems[i - 1]);
         elems[index] = T(std::forward<Arg>(arg));
@@ -825,7 +830,7 @@ public:
 
   constexpr void push_back(const T &value) {
     if (sz >= cap)
-      reserve(sz ? sz * _VECTOR_GROW : 1);
+      reserve(sz ? sz * _MYSTD_VECTOR_GROW : 1);
     if constexpr (std::is_trivially_copyable_v<T>)
       elems[sz++] = value;
     else {
@@ -836,24 +841,24 @@ public:
 
   constexpr void push_back(T &&value) {
     if (sz >= cap)
-      reserve(sz ? sz * _VECTOR_GROW : 1);
+      reserve(sz ? sz * _MYSTD_VECTOR_GROW : 1);
     if constexpr (std::is_trivially_move_constructible_v<T>)
       elems[sz++] = std::move(value);
     else {
       std::allocator_traits<Allocator>::construct(alloc, elems + sz,
-                                                  std::move(value));
+                                                    std::move(value));
       ++sz;
     }
   }
 
   template <class Arg> constexpr T &emplace_back(Arg &&arg) {
     if (sz >= cap)
-      reserve(sz ? sz * _VECTOR_GROW : 1);
+      reserve(sz ? sz * _MYSTD_VECTOR_GROW : 1);
     if constexpr (std::is_trivially_move_constructible_v<T>)
       elems[sz] = T(std::forward<Arg>(arg));
     else
       std::allocator_traits<Allocator>::construct(alloc, elems + sz,
-                                                  std::forward<Arg>(arg));
+                                                    std::forward<Arg>(arg));
     return elems[sz++];
   }
 
@@ -901,7 +906,8 @@ public:
         std::uninitialized_fill(elems + sz, elems + new_size, value);
       } else {
         for (std::size_t i = sz; i < new_size; ++i)
-          std::allocator_traits<Allocator>::construct(alloc, elems + i, value);
+          std::allocator_traits<Allocator>::construct(alloc, elems + i,
+                                                        value);
       }
       sz = new_size;
     }
@@ -927,14 +933,14 @@ vector(InputIt, InputIt, Allocator = Allocator())
 
 template <class T, class Allocator>
 constexpr void
-swap(std::vector<T, Allocator> &lhs,
-     std::vector<T, Allocator> &rhs) noexcept(noexcept(lhs.swap(rhs))) {
+swap(mystd::vector<T, Allocator> &lhs,
+     mystd::vector<T, Allocator> &rhs) noexcept(noexcept(lhs.swap(rhs))) {
   lhs.swap(rhs);
 }
 
 template <class T, class Allocator, class U>
-constexpr typename std::vector<T, Allocator>::size_type
-erase(std::vector<T, Allocator> &c, const U &value) {
+constexpr typename mystd::vector<T, Allocator>::size_type
+erase(mystd::vector<T, Allocator> &c, const U &value) {
   auto it = std::remove(c.begin(), c.end(), value);
   auto r = c.end() - it;
   c.erase(it, c.end());
@@ -942,17 +948,19 @@ erase(std::vector<T, Allocator> &c, const U &value) {
 }
 
 template <class T, class Allocator, class Pred>
-constexpr typename std::vector<T, Allocator>::size_type
-erase_if(std::vector<T, Allocator> &c, Pred pred) {
+constexpr typename mystd::vector<T, Allocator>::size_type
+erase_if(mystd::vector<T, Allocator> &c, Pred pred) {
   auto it = std::remove_if(c.begin(), c.end(), pred);
   auto r = c.end() - it;
   c.erase(it, c.end());
   return r;
 }
 
+} // namespace mystd
+
 template <class T, class Allocator>
-constexpr bool operator==(const std::vector<T, Allocator> &lhs,
-                          const std::vector<T, Allocator> &rhs) {
+constexpr bool operator==(const mystd::vector<T, Allocator> &lhs,
+                          const mystd::vector<T, Allocator> &rhs) {
   if (lhs.size() != rhs.size())
     return false;
   return std::equal(lhs.begin(), lhs.end(), rhs.begin());
@@ -960,8 +968,8 @@ constexpr bool operator==(const std::vector<T, Allocator> &lhs,
 
 template <class T, class Allocator>
 constexpr std::strong_ordering
-operator<=>(const std::vector<T, Allocator> &lhs,
-            const std::vector<T, Allocator> &rhs) {
+operator<=>(const mystd::vector<T, Allocator> &lhs,
+            const mystd::vector<T, Allocator> &rhs) {
   return std::lexicographical_compare_three_way(
       lhs.begin(), lhs.end(), rhs.begin(), rhs.end(), std::compare_three_way());
 }

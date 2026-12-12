@@ -11,7 +11,6 @@
 #include <utility>
 
 #include "algorithm-heap.hpp"
-#include "swap.hpp"
 #include "vector.hpp"
 
 namespace mystd {
@@ -201,11 +200,11 @@ public:
     c.pop_back();
   }
 
-  void swap(priority_queue &other) noexcept(noexcept(mystd::swap(c, other.c)) &&
-                                            noexcept(mystd::swap(comp,
+  void swap(priority_queue &other) noexcept(noexcept(std::swap(c, other.c)) &&
+                                            noexcept(std::swap(comp,
                                                                  other.comp))) {
-    mystd::swap(c, other.c);
-    mystd::swap(comp, other.comp);
+    std::swap(c, other.c);
+    std::swap(comp, other.comp);
   }
 };
 
