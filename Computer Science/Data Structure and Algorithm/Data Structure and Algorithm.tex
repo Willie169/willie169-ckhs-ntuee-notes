@@ -1043,17 +1043,6 @@ It can be computed iteratively:
 \[S_0=0\]
 \[S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]\]
 \[S(s)=S_l\]
-\sssc{FNV-1 (Fowler–Noll–Vo-1)}
-\begin{lstlisting}[language=C++]
-uint64_t fnv1hash(const char *str) {
-  uint64_t hash = 0xcbf29ce484222325ULL;
-  for (char *s = str; *s != '\0'; ++s) {
-    hash *= 0x100000001b3ULL;
-    hash ^= *s;
-  }
-  return hash;
-}
-\end{lstlisting}
 \sssc{FNV-1a (Fowler–Noll–Vo-1a)}
 \begin{lstlisting}[language=C++]
 uint64_t fnv1ahash(const char *str) {
@@ -1068,16 +1057,48 @@ uint64_t fnv1ahash(const char *str) {
 \ssc{Probing function}
 \sssc{Linear probing}
 \[p(h(k),i)=(h(k)+i)\mod m\]
-Linear probing has the disadvantage that once it falls into a cluster, this cluster will definitely grow, which may worsen the performance of insertion in the future.
+Linear probing has the disadvantage that once it hits a cluster during insertion:
+\bit
+\item The time complexity should be $O(c)$ where $c$ is length of the cluster it hits. Thus, the larger the cluster, the slower the performance.
+\item This cluster will definitely grow by at least 1, which may worsen the performance of insertion in the future.
+\item If another cluster next to it is only separated by one, the two clusters merge. Thus, the cluster size can increase drastically by a single insertion.
+\item The larger the cluster, the more likely it is hit.
+\eit
 \sssc{Quadratic probing}
 \[p(h(k),i)=(h(k)+i^2)\mod m\]
 \sssc{Double hashing}
 \[p(h(k),i)=(h(k)+i*h_2(k))\mod m\]
-where $h_2$ is a second hash function that must never evaluate to 0, e.g.,
+where $h_2$ is a second hash function that must never evaluate to 0.
+
+A common choice of $h_2$ is
 \[h_2(k)=R-(k\mod R)\]
-with $R$ a prime number smaller than $m$.
+If $m$ and $R$ have GCD more than one, we can only examine a portion of the indices. A common solution is using $R$ a prime number smaller than $m$.
 \ssc{Rehashing}
-Rehashing is the process of rebuilding a hash table with a different capacity (usually a larger one) and reinserting all existing entries into the new table. This is often done as load factor gets too large.
+Rehashing is the process of rebuilding a hash table with a different capacity (usually a larger one) and reinserting all existing entries (not including those marked \texttt{DELETED} in open addressing) into the new table. This is often done as load factor gets too large.
+\sct{Heap}
+\ssc{Heap}
+A heap is a tree that satisfies the heap property:
+\bit
+\item Min-heap: Parent is less than or equal to child.
+\item Max-heap: Parent is greater than or equal to child.
+\eit
+The root of the tree is called top, which is the smallest element in min-heap and the largest element in max-heap.
+\ssc{Binary heap}
+\sssc{Binary heap}
+A heap that is a complete binary tree.
+\ssc{Array representation}
+For a binary heap stored in an array starting at 0, we store top at index 0, and for each node at index $i$:
+\bit
+\item its parent is at index $\floor{\frac{i-1}{2}}$
+\item its left child is at index $2i+1$
+\item its right child is at index $2i+2$
+\eit
+\sssc{Priority queue}
+An array-represented binary heap stored in a stack with the top of the binary heap at the top of the stack that supports the following operations:
+\bit
+\item push: insert an element and restore heap property, with time complexity $O(\log n)$, and
+\item pop: remove top, with time complexity $O(\log n)$.
+\eit
 
 
 
