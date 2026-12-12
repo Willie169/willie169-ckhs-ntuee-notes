@@ -1044,21 +1044,37 @@ An implementation that mimics \texttt{std::priority\_queue} in C++ 20:
 \lstinputlisting[language=C++]{priority_queue.hpp}
 \ssc{Binomial heap}
 \sssc{Binomial tree}
-A binomial tree of order $k$, denoted $B_k$, is defined recursively as, $B_0$ has one node, $B_k$ has a root with $k$ subtrees $B_{k-1},\ldots,B_0$. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
+A binomial tree of order or degree $k$, denoted $B_k$, is defined recursively as, $B_0$ has one node, $B_k$ has a root with $k$ subtrees $B_{k-1},\ldots,B_0$ from left to right. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
 \bpr
 By induction, $k=0$:
 \[N_0=1\]
 Assume it holds for $0,\ldots,k-1$. For $k$:
 \[N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k\]
 \epr
+Instead of storing pointers to all children, each node stores left child and right sibling pointers so that every node has the same structure.
 \sssc{Binomial heap}
 A binomial heap, invented by Vuillemin, is a sequence of binomial trees that satisfies the binomial heap property:
 \bit
 \item Each binomial tree is a heap.
 \item For each integer $k$, there is at most 1 binomial tree of order $k$ in the binomial heap.
 \eit
-\sssc{Implementation}
-Each node stores left child and right sibling pointers so that every node has the same structure, and a singly linked list stores the roots in strictly decreasing order of binomial tree order.
+A singly linked list is used to store the roots and orders of binomial trees in strictly increasing order of the orders of binomial trees, called root list.
+\sssc{Relation of structure and numbers of nodes}
+For binomial heap with $n$ nodes, suppose $(b_l\ldots b_1b_0)_2$ is the binary representation of $n$, that is
+\[n=\sum_{j=0}^lb_j\cdot 2^j,\]
+then for each $j$, the binomial heap has exactly one binomial tree of order $j$ if $b_j=1$ and no binomial tree of order $j$ if $b_j=0$. Thus, the heap has at most $\floor{\log_2n}+1$ trees, and the number of trees in the heap is $O(\log n)$.
+\sssc{Linking two binomial trees of same order}
+Suppose we have two binomial trees of order $k$, we can marge them into a binomial tree of order $k+1$ by making the root of one the leftmost child of the root of the other.
+\sssc{Merge / union}
+To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, then traverse from the smallest order, whenever two trees have same order $k$, link them to form a tree of $k+1$, until there is at most one tree of each order. This is analogous to binary addition, with linking tree of the same order corresponding to carrying bits.
+
+The time complexity is $O(\log n)$.
+\bpr
+Suppose we merge to heaps of $n_1,n_2$ nodes. They have $O(\log n_1)$ and $O(\log n_2)$ trees.
+
+
+\epr
+
 
 
 
