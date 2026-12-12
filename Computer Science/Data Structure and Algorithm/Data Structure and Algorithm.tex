@@ -1136,28 +1136,27 @@ The worst-case time complexity is $O(\log n)$. However, the amortized time compl
 Define a potential function $P$ as the number of trees in the heap. Creating a singleton costs $O(1)$. Each link costs $1$ and decrease the potential by 1. Creating a tree increases the potential by 1. Then, an insertion with $l$ links have actual cost $O(1)+l$ and change potential by $1-l$. Thus the amortized cost is $O(1)$.
 \epr
 \sssc{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
-Consider a max-binomial heap where the binomial heap property is satisfied except possibly that a node $c$ in a binomial tree in it might be less than its parent. To restore binomial heap property, we shift down, bubble down, or percolate down, that is, iteratively:
+Consider a min-binomial heap where the binomial heap property is satisfied except possibly that a node $c$ in a binomial tree in it might be greater than its children. To restore binomial heap property, we shift down, bubble down, or percolate down $c$, that is, iteratively:
 \bit
 \item let $l$ be $c$;
 \item if $c$ has a left child $z$, iteratively:
 \ben
-\item if $l$ is less than or equal to $z$, let $l$ be $z$,
-\item if $z$ has a right sibling, assign it to $z$;
+\item if $l$ is greater than or equal to $z$, let $l$ be $z$,
+\item if $z$ has a right sibling, assign it to $z$; otherwise, break the loop;
 \een
 \item if $l$ is not $c$, swap the keys of $l$ and $c$ and assign $l$ to $c$; otherwise, we've done.
 \eit
+The time complexity is $O((\log n)^2)$ since the number of children is $O(\log n)$.
 
-The time complexity is $O((\log n)^2)$.
-
-If the root of a binomial tree is decreased, however, it is better to delete it and then insert the new key, which has time complexity $O(\log n)$.
+If the root of a binomial tree is increased (min-heap) / decreased (max-heap), however, it is better to delete it and then insert the new key, which has time complexity $O(\log n)$.
 \sssc{As priority queue}
-A max-priority queue can be implemented as a binomial heap. The time complexities are:
+A min-priority queue can be implemented as a binomial heap. The time complexities are:
 \bit
 \item insert: worst-case $O(\log n)$, amortized $O(1)$.
-\item peek maximum: $O(\log n)$.
-\item delete maximum: $O(\log n)$.
-\item increase key: $O(\log n)$.
-\item decrease key: $O((\log n)^2)$.
+\item peek minimum: $O(\log n)$.
+\item delete minimum: $O(\log n)$.
+\item decrease key: $O(\log n)$.
+\item increase key: $O((\log n)^2)$.
 \item merge / union: $O(\log n)$.
 \item delete: $O(\log n)$
 \eit
