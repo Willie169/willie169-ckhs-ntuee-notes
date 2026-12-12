@@ -69,6 +69,7 @@ The actual cost is
 \ea\]
 Thus, the amortized cost of pushing back is $O(1)$ and the total cost of $n$ pushing back is $O(n)$.
 \sssc{An implementation in C++}
+An implementation that mimics \texttt{std::vector} in C++ 20 under namespace \texttt{mystd}, which is a dynamic array:
 \lstinputlisting[language=C++]{vector.hpp}
 \ssc{Singly linked list}
 \sssc{Singly linked list}
@@ -91,12 +92,16 @@ This is an implementation of above mentioned dynamic array of fixed-size blocks 
 \sct{Tree}
 \ssc{Tree}
 \sssc{Tree}
-A tree is an abstract data type of a set of nodes. A relationship between two nodes $i,j$ is defined with
+A tree is an abstract data type (ADT) of a set of nodes.
+
+A relationship between two nodes $i,j$ is defined with
 \begin{itemize}
 \item $i$ is called a child of $j$ and
 \item $j$ is called a parent of $i$;
 \end{itemize}
-and it is called that there exists an edge or pointer from $j$ to $i$. A node can have at most one parent. If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
+and it is called that there exists an edge or pointer from $j$ to $i$. A node can have at most one parent. The parent of node $n$ is denoted $n.\operatorname{parent}$.
+
+If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
 
 A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified and thus node is often used interchangeably with its element.
 \sssc{Terminology}
@@ -1083,25 +1088,74 @@ A heap is a tree that satisfies the heap property:
 \item Min-heap: Parent is less than or equal to child.
 \eit
 The root of the tree is called top, which is the smallest element in min-heap and the largest element in max-heap.
-
-We'll use max-heap by default.
 \ssc{Binary heap}
+We'll use max-heap by default.
 \sssc{Binary heap}
 A heap that is a complete binary tree.
-\ssc{Array representation}
+\sssc{Array representation}
 For a binary heap stored in an array starting at 0, we store top at index 0, and for each node at index $i$:
 \bit
 \item its parent is at index $\floor{\frac{i-1}{2}}$
 \item its left child is at index $2i+1$
 \item its right child is at index $2i+2$
 \eit
-\sssc{Priority queue}
-A priority queue is an array representation of binary heap stored in a stack with $O(1)$ random access (often a dynamic array) with bottom of stack as index 0 that supports the following operations:
+We'll be using array representation by default and assume the array has $O(1)$ random access and is a stack with bottom at index 0.
+\sssc{Finding maximum}
+It's the root. The time complexity is $O(1)$.
+\sssc{Shift-up, bubble-up, or percolate-up}
+Consider a complete binary tree where the heap property is satisfied except possibly at the rightmost leaf $c$. To make the tree a binary heap, we shift up, bubble up, or percolate up, that is, iteratively: if the parent of $c$ is less than or equal to $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+
+The time complexity is $O(\log n)$.
+\sssc{Insert}
+To insert (aka push) a key $x$, append $x$ as a leaf such that the resulting tree is complete and the new node is the rightmost leaf and restore heap property by a percolate-up.
+\sssc{Shift-down, bubble-down, percolate-down}
+Consider a complete binary tree where the heap property is satisfied except possibly at the root $c$. To make the tree a binary heap, we shift down, bubble down, or percolate down, that is, iteratively,
 \bit
-\item push: insert a key and restore heap property, with time complexity $O(\log n)$ plus stack push,
-\item pop: remove top, with time complexity $O(\log n)$ plus stack pop, and
-\item top: return top, with time complexity $O(1)$.
+\item let $l$ be $c$;
+\item if $c$ has a left child and $l$ is less than or equal to the left child of $c$, let $l$ be the left child of $c$;
+\item if $c$ has a right child and $l$ is less than or equal to the right child of $c$, let $l$ be the right child of $c$;
+\item if $l$ is not $c$, swap the keys of $l$ and $c$ and assign $l$ to $c$; otherwise, we've done.
 \eit
+The time complexity is $O(\log n)$.
+\sssc{Delete maximum}
+To delete the maximum key (aka pop), swap the keys of the root and the rightmost leaf and delete the rightmost leaf and restore heap property by a percolate-down.
+\sssc{Marge heaps of same heights where one is perfect}
+Suppose we are given a perfect binary heap $P$ and a binary heap $Q$, both of height $h$. We can take the rightmost element of $Q$ as the new root, $P$ as its left subtree, and $Q$ as its right subtree, and percolate down to obtain a binary heap of height $h+1$.
+\sssc{Construction}
+To construct (aka make) a heap from an array of keys of size $n$, since the leaves are already valid binary heap, we recursively merge them until root. In array representation, the rightmost leaf has index $n-1$, whose parent, which is the internal node with the largest index, has index $\floor{\frac{n-1-1}{2}}=\floor{\frac{n}{2}}-1$. Thus, we iteratively percolate down node of index $\floor{\frac{n}{2}}-1$ down to 0.
+
+The time complexity is $O(n)$.
+\bpr
+A complete binary tree containing $n$ nodes has height $\ceil{\log_2(n+1)}$. For each integer $h\in\qty[1,\ceil{\log_2(n+1)}]$, the number $N_h$ of nodes of height $h$ is bounded by
+\[N_h\le 2^{\ceil{\log_2(n+1)}-h}\le\frac{2^{\log_2(n+1)}}{2^{h-1}}=\frac{n+1}{2^{h-1}}\]
+And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the total time complexity is
+\[T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}\]
+\[\sum_{h=1}^{\infty}\frac{h}{2^h}=2\]
+\[T(n)\le 4(n+1)O(1)\]
+\[T(n)=O(n)\]
+\epr
+\sssc{In-place sort}
+To obtain the keys of an array-represented max-heap sorted from the smallest to the largest in place, iteratively,
+\ben
+\item swap the root and the rightmost element,
+\item decrease the size of the heap by 1, i.e., mark the rightmost leaf as not part of the heap,
+\item precolate down
+\een
+until the heap has size 0.
+\sssc{Priority queue}
+A max priority queue is an ADT storing ordered keys that supports the following operations:
+\bit
+\item push: insert a key, with time complexity $O(\log n)$,
+\item pop: remove the maximum, with time complexity $O(\log n)$, and
+\item top: return the maximum, with time complexity $O(1)$.
+\eit
+It is typically implemented as an array-represented max-heap stored in a dynamic array.
+
+A min priority queue is similar.
+\sssc{An implementation in C++}
+An implementation that mimics the heap functions in \texttt{<algorithm>} in C++ 20, which is a operating on an array-represented max-heap by default with \texttt{push\_heap} inserting the key \texttt{*last} and \texttt{pop\_heap} move the deleted key to \texttt{*last}:
+\lstinputlisting[language=C++]{vector.hpp}
+
 
 
 
