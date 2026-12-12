@@ -963,6 +963,106 @@ Let the parent of the removed node be $c$. Iteratively do the following steps:
 \een
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
+\ssc{Heap and priority queue}
+\sssc{Heap}
+A heap is a tree that satisfies the heap property:
+\bit
+\item Max-heap: Parent is greater than or equal to child.
+\item Min-heap: Parent is less than or equal to child.
+\eit
+The root of the tree is called top, which is the smallest element in min-heap and the largest element in max-heap.
+\sssc{Priority queue}
+A max priority queue is an ADT storing ordered keys that supports the following operations:
+\bit
+\item push: insert a key, with time complexity $O(\log n)$,
+\item pop: remove the maximum, with time complexity $O(\log n)$, and
+\item top: return the maximum, with time complexity $O(1)$.
+\eit
+A min priority queue is similar.
+\ssc{Binary heap}
+We'll use max-heap by default.
+\sssc{Binary heap}
+A heap that is a complete binary tree.
+\sssc{Array representation}
+For a binary heap stored in an array starting at 0, we store top at index 0, and for each node at index $i$:
+\bit
+\item its parent is at index $\floor{\frac{i-1}{2}}$
+\item its left child is at index $2i+1$
+\item its right child is at index $2i+2$
+\eit
+We'll be using array representation by default and assume the array has $O(1)$ random access and is a stack with bottom at index 0.
+\sssc{Finding maximum}
+It's the root. The time complexity is $O(1)$.
+\sssc{Shift-up, bubble-up, or percolate-up}
+Consider a complete binary tree where the heap property is satisfied except possibly at the rightmost leaf $c$. To make the tree a binary heap, we shift up, bubble up, or percolate up, that is, iteratively: if the parent of $c$ is less than or equal to $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+
+The time complexity is $O(\log n)$.
+\sssc{Insert}
+To insert (aka push) a key $x$, append $x$ as a leaf such that the resulting tree is complete and the new node is the rightmost leaf and restore heap property by a percolate-up.
+\sssc{Shift-down, bubble-down, percolate-down}
+Consider a complete binary tree where the heap property is satisfied except possibly at the root $c$. To make the tree a binary heap, we shift down, bubble down, or percolate down, that is, iteratively,
+\bit
+\item let $l$ be $c$;
+\item if $c$ has a left child and $l$ is less than or equal to the left child of $c$, let $l$ be the left child of $c$;
+\item if $c$ has a right child and $l$ is less than or equal to the right child of $c$, let $l$ be the right child of $c$;
+\item if $l$ is not $c$, swap the keys of $l$ and $c$ and assign $l$ to $c$; otherwise, we've done.
+\eit
+The time complexity is $O(\log n)$.
+\sssc{Delete maximum}
+To delete the maximum key (aka pop), swap the keys of the root and the rightmost leaf and delete the rightmost leaf and restore heap property by a percolate-down.
+\sssc{Marge heaps of same heights where one is perfect}
+Suppose we are given a perfect binary heap $P$ and a binary heap $Q$, both of height $h$. We can take the rightmost element of $Q$ as the new root, $P$ as its left subtree, and $Q$ as its right subtree, and percolate down to obtain a binary heap of height $h+1$.
+\sssc{Construction}
+To construct (aka make) a heap from an array of keys of size $n$, since the leaves are already valid binary heap, we recursively merge them until root. In array representation, the rightmost leaf has index $n-1$, whose parent, which is the internal node with the largest index, has index $\floor{\frac{n-1-1}{2}}=\floor{\frac{n}{2}}-1$. Thus, we iteratively percolate down node of index $\floor{\frac{n}{2}}-1$ down to 0.
+
+The time complexity is $O(n)$.
+\bpr
+A complete binary tree containing $n$ nodes has height $\ceil{\log_2(n+1)}$. For each integer $h\in\qty[1,\ceil{\log_2(n+1)}]$, the number $N_h$ of nodes of height $h$ is bounded by
+\[N_h\le 2^{\ceil{\log_2(n+1)}-h}\le\frac{2^{\log_2(n+1)}}{2^{h-1}}=\frac{n+1}{2^{h-1}}\]
+And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the total time complexity is
+\[T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}\]
+\[\sum_{h=1}^{\infty}\frac{h}{2^h}=2\]
+\[T(n)\le 4(n+1)O(1)\]
+\[T(n)=O(n)\]
+\epr
+\sssc{In-place sort}
+To obtain the keys of an array-represented max-heap sorted from the smallest to the largest in place, iteratively,
+\ben
+\item swap the root and the rightmost element,
+\item decrease the size of the heap by 1, i.e., mark the rightmost leaf as not part of the heap,
+\item precolate down
+\een
+until the heap has size 0.
+
+The time complexity is $O(n\log n)$.
+\sssc{Priority queue}
+A max priority queue can be implemented as an array-represented max-heap stored in a dynamic array.
+\sssc{An implementation in C++}
+An implementation that mimics the heap functions in \texttt{<algorithm>} in C++ 20, which is a operating on an array-represented max-heap by default with \texttt{push\_heap} inserting the key \texttt{*last} and \texttt{pop\_heap} move the deleted key to \texttt{*last}:
+\lstinputlisting[language=C++]{algorithm-heap.hpp}
+An implementation that mimics \texttt{std::priority\_queue} in C++ 20:
+\lstinputlisting[language=C++]{priority_queue.hpp}
+\ssc{Binomial heap}
+\sssc{Binomial tree}
+A binomial tree of order $k$, denoted $B_k$, is defined recursively as, $B_0$ has one node, $B_k$ has a root with $k$ subtrees $B_{k-1},\ldots,B_0$. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
+\bpr
+By induction, $k=0$:
+\[N_0=1\]
+Assume it holds for $0,\ldots,k-1$. For $k$:
+\[N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k\]
+\epr
+\sssc{Binomial heap}
+A binomial heap, invented by Vuillemin, is a sequence of binomial trees that satisfies the binomial heap property:
+\bit
+\item Each binomial tree is a heap.
+\item For each integer $k$, there is at most 1 binomial tree of order $k$ in the binomial heap.
+\eit
+\sssc{Implementation}
+Each node stores left child and right sibling pointers so that every node has the same structure, and a singly linked list stores the roots in strictly decreasing order of binomial tree order.
+
+
+
+
 \sct{Hash Table}
 \ssc{Hash table}
 \sssc{Hash table}
@@ -1080,88 +1180,6 @@ A common choice of $h_2$ is
 If $m$ and $R$ have GCD more than one, we can only examine a portion of the indices. A common solution is using $R$ a prime number smaller than $m$.
 \ssc{Rehashing}
 Rehashing is the process of rebuilding a hash table with a different capacity (usually a larger one) and reinserting all existing entries (not including those marked \texttt{DELETED} in open addressing) into the new table. This is often done as load factor gets too large.
-\sct{Heap}
-\ssc{Heap}
-A heap is a tree that satisfies the heap property:
-\bit
-\item Max-heap: Parent is greater than or equal to child.
-\item Min-heap: Parent is less than or equal to child.
-\eit
-The root of the tree is called top, which is the smallest element in min-heap and the largest element in max-heap.
-\ssc{Binary heap}
-We'll use max-heap by default.
-\sssc{Binary heap}
-A heap that is a complete binary tree.
-\sssc{Array representation}
-For a binary heap stored in an array starting at 0, we store top at index 0, and for each node at index $i$:
-\bit
-\item its parent is at index $\floor{\frac{i-1}{2}}$
-\item its left child is at index $2i+1$
-\item its right child is at index $2i+2$
-\eit
-We'll be using array representation by default and assume the array has $O(1)$ random access and is a stack with bottom at index 0.
-\sssc{Finding maximum}
-It's the root. The time complexity is $O(1)$.
-\sssc{Shift-up, bubble-up, or percolate-up}
-Consider a complete binary tree where the heap property is satisfied except possibly at the rightmost leaf $c$. To make the tree a binary heap, we shift up, bubble up, or percolate up, that is, iteratively: if the parent of $c$ is less than or equal to $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
-
-The time complexity is $O(\log n)$.
-\sssc{Insert}
-To insert (aka push) a key $x$, append $x$ as a leaf such that the resulting tree is complete and the new node is the rightmost leaf and restore heap property by a percolate-up.
-\sssc{Shift-down, bubble-down, percolate-down}
-Consider a complete binary tree where the heap property is satisfied except possibly at the root $c$. To make the tree a binary heap, we shift down, bubble down, or percolate down, that is, iteratively,
-\bit
-\item let $l$ be $c$;
-\item if $c$ has a left child and $l$ is less than or equal to the left child of $c$, let $l$ be the left child of $c$;
-\item if $c$ has a right child and $l$ is less than or equal to the right child of $c$, let $l$ be the right child of $c$;
-\item if $l$ is not $c$, swap the keys of $l$ and $c$ and assign $l$ to $c$; otherwise, we've done.
-\eit
-The time complexity is $O(\log n)$.
-\sssc{Delete maximum}
-To delete the maximum key (aka pop), swap the keys of the root and the rightmost leaf and delete the rightmost leaf and restore heap property by a percolate-down.
-\sssc{Marge heaps of same heights where one is perfect}
-Suppose we are given a perfect binary heap $P$ and a binary heap $Q$, both of height $h$. We can take the rightmost element of $Q$ as the new root, $P$ as its left subtree, and $Q$ as its right subtree, and percolate down to obtain a binary heap of height $h+1$.
-\sssc{Construction}
-To construct (aka make) a heap from an array of keys of size $n$, since the leaves are already valid binary heap, we recursively merge them until root. In array representation, the rightmost leaf has index $n-1$, whose parent, which is the internal node with the largest index, has index $\floor{\frac{n-1-1}{2}}=\floor{\frac{n}{2}}-1$. Thus, we iteratively percolate down node of index $\floor{\frac{n}{2}}-1$ down to 0.
-
-The time complexity is $O(n)$.
-\bpr
-A complete binary tree containing $n$ nodes has height $\ceil{\log_2(n+1)}$. For each integer $h\in\qty[1,\ceil{\log_2(n+1)}]$, the number $N_h$ of nodes of height $h$ is bounded by
-\[N_h\le 2^{\ceil{\log_2(n+1)}-h}\le\frac{2^{\log_2(n+1)}}{2^{h-1}}=\frac{n+1}{2^{h-1}}\]
-And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the total time complexity is
-\[T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}\]
-\[\sum_{h=1}^{\infty}\frac{h}{2^h}=2\]
-\[T(n)\le 4(n+1)O(1)\]
-\[T(n)=O(n)\]
-\epr
-\sssc{In-place sort}
-To obtain the keys of an array-represented max-heap sorted from the smallest to the largest in place, iteratively,
-\ben
-\item swap the root and the rightmost element,
-\item decrease the size of the heap by 1, i.e., mark the rightmost leaf as not part of the heap,
-\item precolate down
-\een
-until the heap has size 0.
-
-The time complexity is $O(n\log n)$.
-\sssc{Priority queue}
-A max priority queue is an ADT storing ordered keys that supports the following operations:
-\bit
-\item push: insert a key, with time complexity $O(\log n)$,
-\item pop: remove the maximum, with time complexity $O(\log n)$, and
-\item top: return the maximum, with time complexity $O(1)$.
-\eit
-It is typically implemented as an array-represented max-heap stored in a dynamic array.
-
-A min priority queue is similar.
-\sssc{An implementation in C++}
-An implementation that mimics the heap functions in \texttt{<algorithm>} in C++ 20, which is a operating on an array-represented max-heap by default with \texttt{push\_heap} inserting the key \texttt{*last} and \texttt{pop\_heap} move the deleted key to \texttt{*last}:
-\lstinputlisting[language=C++]{algorithm-heap.hpp}
-An implementation that mimics \texttt{std::priority\_queue} in C++ 20:
-\lstinputlisting[language=C++]{priority_queue.hpp}
-
-
-
 
 
 \end{document}
