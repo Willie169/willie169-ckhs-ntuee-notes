@@ -1073,7 +1073,7 @@ An implementation that mimics \texttt{std::priority\_queue} in C++ 20:
 \lstinputlisting[language=C++]{priority_queue.hpp}
 \ssc{Binomial heap}
 \sssc{Binomial tree}
-A binomial tree of order or degree $k$, denoted $B_k$, is defined recursively as, $B_0$ has exactly one node, $B_k$ has a root that has $k$ subtrees $B_{k-1},\ldots,B_0$ from left to right. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
+A binomial tree of order or degree $k$, denoted $B_k$, is defined recursively as, $B_0$ is singleton, $B_k$ has a root that has $k$ subtrees $B_{k-1},\ldots,B_0$ from left to right. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
 \bpr
 By induction, $k=0$:
 \[N_0=1\]
@@ -1164,6 +1164,25 @@ A min-priority queue can be implemented as a binomial heap. The time complexitie
 \sssc{Fibonacci heap}
 Invented by Michael L. Fredman and Robert E. Tarjan, Fibonacci heap is a priority queue data structure consisting of a collection of heap-ordered trees with amortized $O(1)$ insert, merge, and decrease key (min-heap), which is better than binary and binomial heaps. It's useful in algorithms such as Dijkstra's algorithm and Prim's algorithm.
 
+A node stores:
+\bit
+\item key.
+\item parent.
+\item child: any child of it.
+\item left and right: circular doubly linked list of siblings.
+\item mark: whether the node has lost a child since it became a child of its current parent.
+\eit
+A Fibonacci heap contains a collection of binary trees satisfying min-heap / max-heap property. The roots of them is in a circular doubly linked list using left and right pointers. A pointer to the minimum (min-heap) / maximum (max-heap) root among them is also stored.
+\sssc{Finding minimum (min-heap) / maximum (max-heap)}
+Simply return the node pointed by the minimum pointer. The time complexity is $O(1)$.
+\sssc{Insert}
+Create a singleton of it, add it to the root list, and update the minimum pointer if necessary.
+\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+\sssc{Merge / union}
+\sssc{Decrease (min-heap) / increase (max-heap) -key}
+\sssc{Increase (min-heap) / decrease (max-heap) -key}
+\sssc{Deletion}
+\sssc{As priority queue}
 
 
 
