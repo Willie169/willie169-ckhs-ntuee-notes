@@ -1003,13 +1003,13 @@ For a binary heap stored in an array starting at 0, we store top at index 0, and
 \sssc{Finding minimum (min-heap) / maximum (max-heap)}
 It's the root. The time complexity is $O(1)$.
 \sssc{Shift-up, bubble-up, percolate-up, or decrease (min-heap) / increase (max-heap) -key}
-Consider a min-binary tree where the heap property is satisfied except possibly that a node $c$ might be less than its parent. To restore heap property, we shift up, bubble up, or percolate up $c$, that is, iteratively: if $c$ is less than or equal to the parent of $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+Decreasing a node $c$ in a min-heap might make it less than its parent. We shift up, bubble up, or percolate up $c$, that is, iteratively: if $c$ is less than or equal to the parent of $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
 
 The time complexity is $O(\log n)$.
 
 If a leaf is changed, only decreasing (min-heap) / increasing (max-heap) may break heap property and thus only percolate-up is needed.
 \sssc{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
-Consider a min-binary tree where the heap property is satisfied except possibly that a node $c$ might be greater than its children. To restore heap property, we shift down, bubble down, or percolate down $c$, that is, iteratively,
+Increasing a node $c$ in a min-heap might make it greater than its children. We shift down, bubble down, or percolate down $c$, that is, iteratively,
 \bit
 \item let $l$ be $c$;
 \item if $c$ has a left child and $l$ is greater than or equal to the left child of $c$, let $l$ be the left child of $c$;
@@ -1067,7 +1067,7 @@ A min-priority queue can be implemented as an array-represented min-heap stored 
 \item decrease key: $O(\log n)$.
 \item increase key: $O(\log n)$.
 \item merge / union: $O(n)$.
-\item delete: $O(\log n)$
+\item delete: $O(\log n)$.
 \eit
 \sssc{An implementation in C++}
 An implementation that mimics the heap functions in \texttt{<algorithm>} in C++ 20, which is a operating on an array-represented max-heap by default with \texttt{push\_heap} inserting the key \texttt{*last} and \texttt{pop\_heap} move the deleted key to \texttt{*last}:
@@ -1122,13 +1122,13 @@ Search for it, delete it, and now the subtrees of the deleted node form a binomi
 
 The time complexity is $O(\log n)$.
 \sssc{Shift-up, bubble-up, percolate-up, or decrease (min-heap) / increase (max-heap) -key}
-Consider a min-binomial heap where the binomial heap property is satisfied except possibly that a node $c$ in a binomial tree in it might be less than its parent. To restore binomial heap property, we shift up, bubble up, or percolate up $c$, that is, iteratively: if $c$ is less than or equal to the parent of $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
+Decreasing a node $c$ in a min-heap might make it less than its parent. We shift up, bubble up, or percolate up $c$, that is, iteratively: if $c$ is less than or equal to the parent of $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
 
 The time complexity is $O(\log n)$.
 
 If a leaf is changed, only decreasing (min-heap) / increasing (max-heap) may break binomial heap property and thus only percolate-up is needed.
 \sssc{Deletion}
-We treat the node $c$ to be deleted as $-\infty$, i.e., less than any other keys, and shift up, bubble up, or percolate up $c$, that is, iteratively: swap the keys of $c$ and its parent and assign the parent of $c$ to $c$ until $c$ is a root of a binomial tree, and then delete minimum.
+We treat the node $c$ to be deleted as $-\infty$, i.e., less than any other keys, and do the same as decrease-key, and then delete minimum.
 
 The time complexity is $O(\log n)$.
 \sssc{Insert}
@@ -1139,7 +1139,7 @@ The worst-case time complexity is $O(\log n)$. However, the amortized time compl
 Define a potential function $P$ as the number of trees in the heap. Creating a singleton costs $O(1)$. Each link costs $1$ and decrease the potential by 1. Creating a tree increases the potential by 1. Then, an insertion with $l$ links have actual cost $O(1)+l$ and change potential by $1-l$. Thus the amortized cost is $O(1)$.
 \epr
 \sssc{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
-Consider a min-binomial heap where the binomial heap property is satisfied except possibly that a node $c$ in a binomial tree in it might be greater than its children. To restore binomial heap property, we shift down, bubble down, or percolate down $c$, that is, iteratively:
+Increasing a node $c$ in a min-heap might make it greater than its children. We shift down, bubble down, or percolate down $c$, that is, iteratively:
 \bit
 \item let $l$ be $c$;
 \item if $c$ has a left child $z$, iteratively:
@@ -1161,7 +1161,7 @@ A min-priority queue can be implemented as a binomial heap. The time complexitie
 \item decrease key: $O(\log n)$.
 \item increase key: $O((\log n)^2)$.
 \item merge / union: $O(\log n)$.
-\item delete: $O(\log n)$
+\item delete: $O(\log n)$.
 \eit
 \ssc{Fibonacci heap}
 \sssc{Fibonacci heap}
@@ -1174,7 +1174,7 @@ A node stores:
 \item child: any child of it.
 \item degree: the number of children.
 \item left and right: circular doubly linked list of siblings.
-\item mark: a boolean value of whether the node has lost a child since it became a child of its current parent (1, black, or marked), or not (0, gray, or unmarked).
+\item mark: a boolean value of whether a non-root node has lost a child since it became a child of its current parent (1, black, or marked), or not (0, gray, or unmarked). The marks of roots don't matter.
 \eit
 A Fibonacci heap contains a collection of binary trees satisfying min-heap / max-heap property and stores:
 \bit
@@ -1188,29 +1188,54 @@ Let the number of trees in a Fibonacci heap be $t$, the maximum degree among the
 \sssc{Potential function}
 The potential function of a Fibonacci heap is:
 \[P=t+2m\]
+\sssc{Add a node to root list}
+To add a node $a$ to root list,
+\ben
+\item add it to the left of the minimum $m$ by:
+\[a.\operatorname{right}=m\]
+\[a.\operatorname{left}=m.\operatorname{left}\]
+\[a.\operatorname{left}.\operatorname{right}=a\]
+\[m.\operatorname{left}=a\]
+\item compare it with the current minimum and update the minimum pointer to point to it if it is the lesser.
+\een
 \sssc{Add a node as a child}
 To add a node $a$ as a child of another node $b$, we:
 \ben
+\item make $a$ unmarked;
 \item assign $a.\operatorname{parent}=b$,
+\item increase the degree of $b$ by 1;
 \item if $b$ has no child, assign $b.\operatorname{child}=a$ and we've done,
-\item assign:
+\item add it to the left of the pointed child by:
 \[b.\operatorname{child}.\operatorname{right}.\operatorname{left}=a\]
 \[a.\operatorname{right}=b.\operatorname{child}.\operatorname{right}\]
 \[b.\operatorname{child}.\operatorname{right}=a\]
 \[a.\operatorname{left}=b.\operatorname{child}\]
 \een
+\sssc{Cut off the link between a child and its parent}
+To cut off the link between a child $a$ and its parent $b$,
+\ben
+\item make $a$ unmarked;
+\item assign null pointer to $a.\operatorname{parent}$;
+\item decrease the degree of $b$ by 1;
+\item if $a.\operatorname{right}$ is null, assign null pointer to $b.\operatorname{child}$, $a.\operatorname{left}$, and $a.\operatorname{right}$, and we've done;
+\item if $b.\operatorname{child}$ is $a$, assign $a.\operatorname{right}$ to $b.\operatorname{child}$;
+\item assign:
+\[a.\operatorname{left}.\operatorname{right}=a.\operatorname{right}\]
+\[a.\operatorname{right}.\operatorname{left}=a.\operatorname{left}\]
+\item assign null pointer to $a.\operatorname{left}$ and $a.\operatorname{right}$.
+\een
 \sssc{Finding minimum (min-heap) / maximum (max-heap)}
 Simply return the node pointed by the minimum pointer. The time complexity is $O(1)$.
 \sssc{Insert}
-Create a singleton of it, add it to the root list to the left of the minimum pointer, and update the minimum pointer if the inserted node is less than current minimum.
+Construct a node containing the new key and add the node to the root list.
 
-The time complexity is worst-case $O(1)$ and amortized $O(1)$.
+The time complexity is $O(1)$.
 \sssc{Merge / union}
 Merge their root lists end-to-end and point the minimum pointer to the lesser between the minimum of the two.
 
-The time complexity is worst-case $O(1)$ and amortized $O(1)$.
-\sssc{Delete minimum (min-heap) / maximum (max-heap)}
-Delete the minimum pointed by the minimum pointer, concatenate the children list of it into the root list, and consolidate trees so that no two roots have same degree:
+The time complexity is $O(1)$.
+\sssc{Consolidation}
+Consolidation is an operation to make no two roots have same degree in the heap. To consolidate, we:
 \ben
 \item Create a dynamic array $A$.
 \item Traverse through the root list until it's empty, for each root $c$ in the list, remove $c$ from the root list, and iteratively,
@@ -1221,12 +1246,28 @@ Delete the minimum pointed by the minimum pointer, concatenate the children list
 \een
 \item Create a new root list by linking nodes in $A$ one by one and point the minimum pointer to the minimum during the process.
 \een
+We'll analyze time complexity later.
+\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+Delete the minimum pointed by the minimum pointer, concatenate the children list of it into the root list, and consolidate.
 
-
-
-
-
-
+We'll analyze time complexity later.
+\sssc{Decrease (min-heap) / increase (max-heap) -key}
+Decreasing a node $c$ in a min-heap might make it less than its parent.
+\bit
+\item If $c$ is root, compare it with the minimum and update the minimum pointer if $c$ is the lesser, and we've done.
+\item Else if $c$ is not less than its parent, we've done.
+\item Otherwise, let $p$ be the parent of $c$, and iteratively do the following steps, called cascading cuts:
+\ben
+\item cut off the link between $c$ and $p$,
+\item add $c$ to the root list;
+\item if $p$ has no parent, break the loop;
+\item if $p$ is unmarked, mark it and break the loop; otherwise, assign $p$ to $c$.
+\een
+\eit
+The time complexity is worst-case $O(n)$ and amortized $O(1)$.
+\bpr
+Let the number of cascading cuts be $c$. Actual cost is $c=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since each cascading cut except the first cut unmarks a node and the last cascading cut potentially mark a node. Thus the potential change is less than $c+2(-c+2)=4-c$. Thus the amortized cost is $\le c+4-c=4=O(1)$.
+\epr
 \sssc{Relation of structure and numbers of nodes}
 \[t=O(n)\]
 \bpr
@@ -1279,36 +1320,67 @@ n&\ge S(D)\\
  &=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{D+2}-\qty(\frac{1-\sqrt{5}}{2})^{D+2})\\
  &\ge\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{D+2}-\qty(\frac{\sqrt{5}-1}{2})^{D+2})\\
  &=\frac{1}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^{D+2}\qty(1-\qty(\frac{(\sqrt{5}-1)^2}{4})^{D+2})\\
- &\ge\frac{1-\qty(\frac{(\sqrt{5}-1)^2}{4})^2}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^{D+2}\\
+ &\ge\frac{1}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^{D+2}\qty(1-\qty(\frac{(\sqrt{5}-1)^2}{4})^2)\\
+ &=\frac{1}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^2\qty(1-\qty(\frac{\sqrt{5}-1}{2})^4)\qty(\frac{1+\sqrt{5}}{2})^D\\
+ &=\frac{1}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^2\qty(1-\frac{\sqrt{5}-1}{2})\qty(1+\frac{\sqrt{5}-1}{2})\qty(1+\qty(\frac{\sqrt{5}-1}{2})^2)\qty(\frac{1+\sqrt{5}}{2})^D\\
+ &=\frac{1}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^3\frac{3-\sqrt{5}}{2}\qty(1+\frac{3-\sqrt{5}}{2})\qty(\frac{1+\sqrt{5}}{2})^D\\
+ &=\qty(\frac{1+\sqrt{5}}{2})^3\frac{3-\sqrt{5}}{2}\frac{\sqrt{5}-1}{2}\qty(\frac{1+\sqrt{5}}{2})^D\\
+ &=\qty(\frac{1+\sqrt{5}}{2})^3\qty(\sqrt{5}-2)\qty(\frac{1+\sqrt{5}}{2})^D\\
+ &=\frac{3+\sqrt{5}}{2}\frac{3-\sqrt{5}}{2}\qty(\frac{1+\sqrt{5}}{2})^D\\
+ &=\qty(\frac{1+\sqrt{5}}{2})^D
 \ea\]
-\[\frac{\sqrt{5}}{1-\qty(\frac{(\sqrt{5}-1)^2}{4})^2}n\ge\qty(\frac{1+\sqrt{5}}{2})^{D+2}\]
-\[D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}(\frac{\sqrt{5}}{1-\qty(\frac{(\sqrt{5}-1)^2}{4})^2})\log_{\frac{1+\sqrt{5}}{2}}n-2}\]
+\[D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)\]
 \epr
-
-
-
-\sssc{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
-The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
+\sssc{The time complexity of consolidation}
+The time complexity of consolidation is worst-case $O(n)$ and amortized $O(\log n)$.
 \bpr
 Actual cost:
 \bit
-\item List concatenation costs $O(1)$.
-\item Each link decrease $t$ by 1, thus at most $t-1$ links occur, thus consolidation costs $O(t)$.
+\item Each link decrease $t$ by 1, so at most $t-1=O(t)$ links occur.
 \item The final $A$ has size $O(D)$
 \eit
 Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$.
 
-Amortized cost: The potential change is $D-t+O(1)$, let the actual cost be $t+O(D)$, the amortized cost is $O(D)=O(\log n)$.
+Amortized cost: The potential change is $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
 \epr
-
-\sssc{Decrease (min-heap) / increase (max-heap) -key}
-\sssc{Increase (min-heap) / decrease (max-heap) -key}
+\sssc{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
+The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
+\bpr
+Same as consolidation.
+\epr
 \sssc{Deletion}
+We treat the node $c$ to be deleted as $-\infty$, i.e., less than any other keys, and do the same as decrease-key, and then delete minimum.
+
+The time complexity is worst-case $O(n)$ and amortized $O(\log n)$.
+\sssc{Increase (min-heap) / decrease (max-heap) -key}
+Let the node to be increased be $c$.
+\ben
+\item Increase $c$;
+\item concatenate the children list of $c$ into the root list;
+\item consolidate;
+\item let $p$ be the parent of $c$, and iteratively do the following steps, called cascading cuts:
+\ben
+\item cut off the link between $c$ and $p$,
+\item add $c$ to the root list;
+\item if $p$ has no parent, break the loop;
+\item if $p$ is unmarked, mark it and break the loop; otherwise, assign $p$ to $c$.
+\een
+\een
+The time complexity is worst-case $O(n)$ and amortized $O(\log n)$.
+\bpr
+Consolidation plus decrease-key.
+\epr
 \sssc{As priority queue}
-
-
-
-
+A min-priority queue can be implemented as a Fibonacci heap. The time complexities are:
+\bit
+\item insert: $O(1)$.
+\item find minimum: $O(1)$.
+\item delete minimum: worst-case $O(n)$ and amortized $O(\log n)$.
+\item decrease key: worst-case $O(n)$ and amortized $O(1)$.
+\item increase key: worst-case $O(n)$ and amortized $O(\log n)$.
+\item merge / union: $O(1)$.
+\item delete: worst-case $O(n)$ and amortized $O(\log n)$.
+\eit
 \sct{Hash Table}
 \ssc{Hash table}
 \sssc{Hash table}
@@ -1426,6 +1498,4 @@ A common choice of $h_2$ is
 If $m$ and $R$ have GCD more than one, we can only examine a portion of the indices. A common solution is using $R$ a prime number smaller than $m$.
 \ssc{Rehashing}
 Rehashing is the process of rebuilding a hash table with a different capacity (usually a larger one) and reinserting all existing entries (not including those marked \texttt{DELETED} in open addressing) into the new table. This is often done as load factor gets too large.
-
-
 \end{document}
