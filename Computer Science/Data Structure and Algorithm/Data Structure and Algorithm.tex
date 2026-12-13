@@ -1297,7 +1297,12 @@ The time complexity is worst-case $O(n)$ and amortized $O(1)$.
 \bpr
 If no cuts occur, actual cost is $O(1)$, potential change is 0, and amortized cost is $O(1)$.
 
-Otherwise, let the number of cascading cuts be $c$. Actual cost is $c=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since each cascading cut except the first cut unmarks a node and the last cascading cut potentially mark a node. Thus the potential change is at most $c+2(-c+2)=4-c$, and the amortized cost is $c+4-c=4=O(1)$.
+Otherwise, let the number of cascading cuts be $c$. Actual cost is $O(c)=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since
+\bit
+\item each cascading cut except the first cut unmarks a node, and
+\item the last cascading cut potentially mark a node.
+\eit
+Thus the potential change is at most $c+2(-c+2)=4-c$. Let the actual cost be $c+O(1)$, the amortized cost is $c+O(1)+4-c=O(1)$.
 \epr
 \sssc{Relation of structure and numbers of nodes}
 \[t=O(n)\]
@@ -1309,7 +1314,7 @@ Let $S(d)$ denote the minimum number of nodes in the subtree rooted at a node of
 \[S(d)=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{d+2}-\qty(\frac{1-\sqrt{5}}{2})^{d+2})=F_{d+2},\quad d\in\bbN_0\]
 where $F_n$ is the Fibonacci sequence.
 \bpr
-Suppose a node $x$ in a Fibonacci heap has degree $d$ and children $y_1,\ldots,y_d$ indexed in order of the (latest) time they were attached to $x$ from the earliest to the latest.
+Suppose a node $x$ has degree $d$ and children $y_1,\ldots,y_d$ indexed in order of the (latest) time they were attached to $x$ from the earliest to the latest.
 
 Recall that we only link roots of equal degree. Thus, when $y_i$ is attached to $x$, its degree is $i-1$. Also recall that a non-root node becomes marked when it loses one child and gets cut from its parent when it loses another. Thus, the degree of $y_i$ can at most decrease by 1 from $i-1$, that is, at least $i-2$. Thus, the current degree of $y_i$ is at least $\max(0,i-2)$ for each $i$. Thus,
 \[S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\]
@@ -1372,7 +1377,7 @@ Actual cost:
 \eit
 Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$.
 
-Amortized cost: The potential change is $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
+Amortized cost: The potential change is at most $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
 \epr
 \sssc{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
 The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
