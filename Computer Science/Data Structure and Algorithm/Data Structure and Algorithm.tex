@@ -118,6 +118,7 @@ A node contains one or more elements, also called keys or items. For many types 
 \item The number of elements in a tree is denoted $n$.
 \item External/exterior/NIL/null leaf/node/sentinel, or sentinel leaf/node: For types of trees whose number of children for a node is constrained as a number, an external node is defined as an empty subtree introduced to fill the position of missing children to fulfill that number. An external node is not considered to be a node and is counted as child, and an edge to an external node is considered an edge, called null pointer.
 \item Path: An ordered set of edges where for $i$th and $(i+1)$th edges, either the child of $i$ is the parent of $i+1$ for all $i$, or the child of $i+1$ is the parent of $i$ for all $i$.
+\item Degree: The degree of a node is the number of children of it.
 \end{itemize}
 \sssc{Tree representation}
 A representation of tree where each pair of parent and child is connected with a edge. This is used unless otherwise specified.
@@ -345,7 +346,8 @@ Let the minimum number of nodes in an AVL tree of height $h$ be $N_h$. Since the
 \[N_0=0\]
 \[N_1=1\]
 \[N_h=N_{h-1}+N_{h-2}+1,\quad h-1\in\bbN\]
-\[N_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1,\quad h\in\bbN_0\]
+\[N_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+2}-\qty(\frac{1-\sqrt{5}}{2})^{h+2})-1=F_{h+2}-1,\quad h\in\bbN_0\]
+where $F_n$ is the Fibonacci sequence.
 \bpr
 Use characteristic equation:
 \[x^2-x-1=0\]
@@ -432,7 +434,8 @@ The number $B_h$ of distinct shapes of AVL trees with height $h$ and minimum num
 \[B_0=1\]
 \[B_1=1\]
 \[B_h=2B_{h-1}B_{h-2},\quad h-1\in\bbN\]
-\[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1},\quad h\in\bbN_0\]
+\[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1}=2^{F_{h+1}-1},\quad h\in\bbN_0\]
+where $F_n$ is the Fibonacci sequence.
 \bpr
 To minimize the number of nodes, the two subtrees of root must be the AVL tree with height $h-1,h-2$ and minimum number of nodes, which have $B_{h-1},B_{h-2}$ distinct shapes respectively. There are two possible arrangements:
 \begin{itemize}
@@ -1090,12 +1093,12 @@ A binomial heap, invented by Vuillemin, is a sequence of binomial trees that sat
 \eit
 A singly linked list is used to store the roots and orders of binomial trees in strictly increasing order of the orders of binomial trees, called root list.
 
-Let the number of trees in a binomial heap be $t$ and the maximum order among the trees be $m$.
+Let the number of trees in a binomial heap be $t$ and the maximum order among the trees be $D$.
 \sssc{Relation of structure and numbers of nodes}
 For binomial heap with $n$ nodes, suppose $(b_l\ldots b_1b_0)_2$ is the binary representation of $n$, that is
 \[n=\sum_{j=0}^lb_j\cdot 2^j,\]
 then for each $j$, the binomial heap has exactly one binomial tree of order $j$ if $b_j=1$ and no binomial tree of order $j$ if $b_j=0$. Thus,
-\[t\le m\le\floor{\log_2n}+1=O(\log n)\]
+\[t\le D\le\floor{\log_2n}+1=O(\log n)\]
 \sssc{Linking two binomial trees of same order}
 Suppose we have two binomial trees of order $k$, we can marge them into a binomial tree of order $k+1$ by making the root of one the leftmost child of the root of the other.
 \sssc{Merge / union}
@@ -1169,16 +1172,124 @@ A node stores:
 \item key.
 \item parent.
 \item child: any child of it.
+\item degree: the number of children.
 \item left and right: circular doubly linked list of siblings.
-\item mark: whether the node has lost a child since it became a child of its current parent.
+\item mark: a boolean value of whether the node has lost a child since it became a child of its current parent (1, black, or marked), or not (0, gray, or unmarked).
 \eit
-A Fibonacci heap contains a collection of binary trees satisfying min-heap / max-heap property. The roots of them is in a circular doubly linked list using left and right pointers. A pointer to the minimum (min-heap) / maximum (max-heap) root among them is also stored.
+A Fibonacci heap contains a collection of binary trees satisfying min-heap / max-heap property and stores:
+\bit
+\item The roots of the trees in a circular doubly linked list using left and right pointers, called root list.
+\item A pointer to the minimum (min-heap) / maximum (max-heap) root.
+\eit
+
+Additionally, we constrain that after a deletion of minimum (min-heap) / maximum (max-heap), at most one root of each degree remains.
+
+Let the number of trees in a Fibonacci heap be $t$, the maximum degree among the trees be $D$, and the number of marked node is denoted $m$.
+\sssc{Potential function}
+The potential function of a Fibonacci heap is:
+\[P=t+2m\]
+\sssc{Add a node as a child}
+To add a node $a$ as a child of another node $b$, we:
+\ben
+\item assign $a.\operatorname{parent}=b$,
+\item if $b$ has no child, assign $b.\operatorname{child}=a$ and we've done,
+\item assign:
+\[b.\operatorname{child}.\operatorname{right}.\operatorname{left}=a\]
+\[a.\operatorname{right}=b.\operatorname{child}.\operatorname{right}\]
+\[b.\operatorname{child}.\operatorname{right}=a\]
+\[a.\operatorname{left}=b.\operatorname{child}\]
+\een
 \sssc{Finding minimum (min-heap) / maximum (max-heap)}
 Simply return the node pointed by the minimum pointer. The time complexity is $O(1)$.
 \sssc{Insert}
-Create a singleton of it, add it to the root list, and update the minimum pointer if necessary.
-\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+Create a singleton of it, add it to the root list to the left of the minimum pointer, and update the minimum pointer if the inserted node is less than current minimum.
+
+The time complexity is worst-case $O(1)$ and amortized $O(1)$.
 \sssc{Merge / union}
+Merge their root lists end-to-end and point the minimum pointer to the lesser between the minimum of the two.
+
+The time complexity is worst-case $O(1)$ and amortized $O(1)$.
+\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+Delete the minimum pointed by the minimum pointer, concatenate the children list of it into the root list, and consolidate trees so that no two roots have same degree:
+\ben
+\item Create a dynamic array $A$.
+\item Traverse through the root list until it's empty, for each root $c$ in the list, remove $c$ from the root list, and iteratively,
+\ben
+\item if the size of $A$ is less than $c.\operatorname{degree}+1$, resize $A$ to at least $c.\operatorname{degree}+1$ with null pointers (in implementation, grow to a factor $>1$ times of it, for example, to achieve amortized $O(1)$ insertion to the dynamic array), let $A[c.\operatorname{degree}]=c$, and break the loop;
+\item if $A[c.\operatorname{degree}]$ is null pointer, let $A[c.\operatorname{degree}]=c$ and break the loop;\item if the key of $c$ is less than or equal to the key of $A[c.\operatorname{degree}]$, add the latter as a child of the former; otherwise, add the former as a child of the latter and assign the latter to $c$. This step is called linking.
+\item increase $c.\operatorname{degree}$ by one,
+\een
+\item Create a new root list by linking nodes in $A$ one by one and point the minimum pointer to the minimum during the process.
+\een
+
+
+
+
+
+
+\sssc{Relation of structure and numbers of nodes}
+\[t=O(n)\]
+\bpr
+Obviously.
+\epr
+Let $S(d)$ denote the minimum number of nodes in the subtree rooted at a node of degree $d$.
+\[S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\]
+\[S(d)=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{d+2}-\qty(\frac{1-\sqrt{5}}{2})^{d+2})=F_{d+2},\quad d\in\bbN_0\]
+where $F_n$ is the Fibonacci sequence.
+\bpr
+Suppose a node $x$ in a Fibonacci heap has degree $d$ and children $y_1,\ldots,y_d$ indexed in order of the (latest) time they were attached to $x$ from the earliest to the latest.
+
+Recall that we only link roots of equal degree. Thus, when $y_i$ is attached to $x$, its degree is $i-1$. Also recall that a non-root node becomes marked when it loses one child and gets cut from its parent if when it loses another. Thus, the degree of $y_i$ can at most decrease by 1 from $i-1$, that is, at least $y-2$. Thus, the current degree of $y_i$ is at least $\max(0,i-2)$ for each $i$. Thus,
+\[S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\]
+Solve $S$:
+\[S(0)=1\]
+\[S(1)=2\]
+\[S(d)=2+\sum_{i=0}^{d-2}S(i)\]
+\[S(d-1)=2+\sum_{i=0}^{d-3}S(i)\]
+\[S(d)-S(d-1)=S(d-2)\]
+Use characteristic equation:
+\[x^2-x-1=0\]
+Let
+\[\varphi=\frac{1+\sqrt{5}}{2}\]
+Note that
+\[\frac{3+\sqrt{5}}{2}=\varphi^2=\varphi+1\]
+\[2+\sqrt{5}=\varphi^3=2\varphi+1\]
+\[\frac{1-\sqrt{5}}{2}=-\frac{1}{\varphi}=1-\varphi\]
+\[x=\frac{1\pm\sqrt{5}}{2}=\varphi,-\frac{1}{\varphi}\]
+\[S(d)=a\varphi^d+b\qty(-\frac{1}{\varphi})^d+c\]
+\[S(0)=a+b+c=1\]
+\[S(1)=a\varphi-\frac{b}{\varphi}+c=2\]
+\[S(2)=a\varphi^2+\frac{b}{\varphi^2}+c=1+2=3\]
+\[S(2)=a\qty(\varphi+1)-b\qty(\frac{1}{\varphi}-1)+c=3\]
+\[S(2)-S(1)=a+b=3-2=1\]
+\[c=S(0)-(a+b)=1-1=0\]
+\[S(1)-c=a\varphi-\frac{1-a}{\varphi}=2\]
+\[a\qty(\varphi^2+1)=2\varphi+1\]
+\[a=\frac{2\varphi+1}{\varphi+2}=\frac{\varphi^3}{\varphi+2}\]
+\[b=1-a=\frac{1-\varphi}{\varphi+2}=\frac{1}{\varphi\qty(\varphi+2)}\]
+\[S(d)=\frac{1}{\varphi+2}\qty(\varphi^{d+3}+\qty(-\frac{1}{\varphi})^{d+1})\]
+\[\frac{1}{\varphi+2}=\frac{2}{5+\sqrt{5}}=\frac{1}{\sqrt{5}\varphi}\]
+\[S(d)=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{d+2}-\qty(\frac{1-\sqrt{5}}{2})^{d+2})\]
+\epr
+\[D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)\]
+\bpr
+
+\epr
+
+\sssc{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
+The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
+\bpr
+Actual cost:
+\bit
+\item List concatenation costs $O(1)$.
+\item Each link decrease $t$ by 1, thus at most $t-1$ links occur, thus consolidation costs $O(t)$.
+\item The final $A$ has size $O(D)$
+\eit
+Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$.
+
+Amortized cost: The potential change is $D-t+O(1)$, let the actual cost be $t+O(D)$, the amortized cost is $O(D)=O(\log n)$.
+\epr
+
 \sssc{Decrease (min-heap) / increase (max-heap) -key}
 \sssc{Increase (min-heap) / decrease (max-heap) -key}
 \sssc{Deletion}
