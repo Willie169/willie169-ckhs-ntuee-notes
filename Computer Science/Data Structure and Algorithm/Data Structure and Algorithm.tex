@@ -1211,7 +1211,7 @@ A Fibonacci heap contains a collection of binary trees satisfying min-heap / max
 
 Additionally, we constrain that after a deletion of minimum (min-heap) / maximum (max-heap), at most one root of each degree remains.
 
-Let the number of trees in a Fibonacci heap be $t$, the maximum degree among the trees be $D$, and the number of marked node is denoted $m$.
+Let the number of trees in a Fibonacci heap be $t$, the maximum degree among the trees be $D$, and the number of marked non-root node is denoted $m$.
 \sssc{Potential function}
 The potential function of a Fibonacci heap is:
 \[P=t+2m\]
@@ -1258,7 +1258,7 @@ Construct a node containing the new key and add the node to the root list.
 
 The time complexity is $O(1)$.
 \sssc{Merge / union}
-Merge their root lists end-to-end and point the minimum pointer to the lesser between the minimum of the two.
+Concatenate their root lists and point the minimum pointer to the lesser between the minimum of the two.
 
 The time complexity is $O(1)$.
 \sssc{Consolidation}
@@ -1295,7 +1295,9 @@ Decreasing a node $c$ in a min-heap might make it less than its parent.
 \eit
 The time complexity is worst-case $O(n)$ and amortized $O(1)$.
 \bpr
-Let the number of cascading cuts be $c$. Actual cost is $c=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since each cascading cut except the first cut unmarks a node and the last cascading cut potentially mark a node. Thus the potential change is less than $c+2(-c+2)=4-c$. Thus the amortized cost is $\le c+4-c=4=O(1)$.
+If no cuts occur, actual cost is $O(1)$, potential change is 0, and amortized cost is $O(1)$.
+
+Otherwise, let the number of cascading cuts be $c$. Actual cost is $c=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since each cascading cut except the first cut unmarks a node and the last cascading cut potentially mark a node. Thus the potential change is at most $c+2(-c+2)=4-c$, and the amortized cost is $c+4-c=4=O(1)$.
 \epr
 \sssc{Relation of structure and numbers of nodes}
 \[t=O(n)\]
@@ -1366,7 +1368,7 @@ The time complexity of consolidation is worst-case $O(n)$ and amortized $O(\log 
 Actual cost:
 \bit
 \item Each link decrease $t$ by 1, so at most $t-1=O(t)$ links occur.
-\item The final $A$ has size $O(D)$
+\item The final $A$ has size $O(D)$.
 \eit
 Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$.
 
