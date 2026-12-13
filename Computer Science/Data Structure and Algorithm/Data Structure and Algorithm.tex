@@ -1101,17 +1101,24 @@ then for each $j$, the binomial heap has exactly one binomial tree of order $j$ 
 \[t\le D\le\floor{\log_2n}+1=O(\log n)\]
 \sssc{Linking two binomial trees of same order}
 Suppose we have two binomial trees of order $k$, we can marge them into a binomial tree of order $k+1$ by making the root of one the leftmost child of the root of the other.
-\sssc{Merge / union}
-To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, then traverse the merged root list: Whenever two trees have same order $k$, link them to form a tree of $k+1$, until there is at most one tree of each order. This is analogous to binary addition, with linking tree of the same order corresponding to carrying bits.
+\sssc{Consolidate}
+Consolidation restore the property that for each integer $k$, there is at most 1 binomial tree of order $k$ in the binomial heap, by traversing through the root list: Whenever two trees have same order $k$, link them to form a tree of $k+1$, until there is at most one tree of each order. This is analogous to binary addition, with linking tree of the same order corresponding to carrying bits.
 
-The time complexity is $O(\log n)$ with $n$ the number of nodes in the merged tree.
+The time complexity is $O(\log n)$.
 \bpr
-Suppose we merge to heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees. Merging root list has time complexity:
-\[T_r(n)=O(t_1+t_2)\]
-Linking trees of equal order has time complexity $O(1)$ per operation and occurs at most
-\[T_l(n)=t_1+t_2\]
-times.
-\[T(n)=T_r(n)+T_l(n)=O(t_1+t_2)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)\]
+Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t=O(\log n)$.
+\epr
+\sssc{Merge / union}
+To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, then consolidate.
+
+The time complexity is $O(\log n_1+\log n_2)=O(\log n)$ with $n_1,n_2$ the number of nodes in the trees to be merged and $n=n_1+n_2$.
+\bpr
+Suppose we merge two heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees.
+\bit
+\item Merging root list has time complexity $O(t_1+t_2)$.
+\item Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t_1+t_2$.
+\eit
+\[T(n)=O(t_1+t_2)+(t_1+t_2)O(1)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)\]
 \epr
 \sssc{Finding minimum (min-heap) / maximum (max-heap)}
 Search in the root list, which at most traverse it in $O(t)$.
@@ -1152,6 +1159,26 @@ Increasing a node $c$ in a min-heap might make it greater than its children. We 
 The time complexity is $O((\log n)^2)$ since the number of children is $O(\log n)$.
 
 If the root of a binomial tree is increased (min-heap) / decreased (max-heap), however, it is better to delete it and then insert the new key, which has time complexity $O(\log n)$.
+\sssc{Insert multiple keys}
+To insert $m$ keys to a min-binomial heap $H$ of $n$ nodes:
+\ben
+\item Construct $m$ singletons of the $m$ keys to be inserted and link them together in root list to form a heap $H'$.
+\item Consolidate $H'$.
+\item Merge $H'$ into $H$.
+\een
+The time complexity is $O(m+\log n)$.
+\bpr
+Let $H'$ after construction of it and $H$ before insertion have $t_1,t_2$ trees.
+\[t_1\le\floor{\log_2m}+1=O(\log m)\]
+\[t_2\le\floor{\log_2n}+1=O(\log n)\]
+\bit
+\item Traversal of $m$ nodes costs $O(m)$.
+\item During construction of $H'$, we reduce the number of tree from $m$ to at most $t_1$. Therefore, the number of linkings occurred is $O(m)$. Each linking of trees of equal order costs $O(1)$, so constructing $H'$ costs $O(m)$.
+\item Merging root list has time complexity $O(t_1+t_2)$.
+\item Each linking of trees of equal order costs $O(1)$. And the number of linkings during merging is at most $t_1+t_2$.
+\eit
+\[T(n)=O(m)+O(t_1+t_2)+(t_1+t_2)O(1)=O(m+\log m+\log n)=O(m+\log n)\]
+\epr
 \sssc{As priority queue}
 A min-priority queue can be implemented as a binomial heap. The time complexities are:
 \bit
@@ -1241,8 +1268,10 @@ Consolidation is an operation to make no two roots have same degree in the heap.
 \item Traverse through the root list until it's empty, for each root $c$ in the list, remove $c$ from the root list, and iteratively,
 \ben
 \item if the size of $A$ is less than $c.\operatorname{degree}+1$, resize $A$ to at least $c.\operatorname{degree}+1$ with null pointers (in implementation, grow to a factor $>1$ times of it, for example, to achieve amortized $O(1)$ insertion to the dynamic array), let $A[c.\operatorname{degree}]=c$, and break the loop;
-\item if $A[c.\operatorname{degree}]$ is null pointer, let $A[c.\operatorname{degree}]=c$ and break the loop;\item if the key of $c$ is less than or equal to the key of $A[c.\operatorname{degree}]$, add the latter as a child of the former; otherwise, add the former as a child of the latter and assign the latter to $c$. This step is called linking.
-\item increase $c.\operatorname{degree}$ by one,
+\item if $A[c.\operatorname{degree}]$ is null pointer, let $A[c.\operatorname{degree}]=c$ and break the loop;
+\item if the key of $c$ is less than or equal to the key of $A[c.\operatorname{degree}]$, add the latter as a child of the former; otherwise, add the former as a child of the latter and assign the latter to $c$, called linking;
+\item assign null pointer to $A[c.\operatorname{degree}]$;
+\item increase $c.\operatorname{degree}$ by one;
 \een
 \item Create a new root list by linking nodes in $A$ one by one and point the minimum pointer to the minimum during the process.
 \een
