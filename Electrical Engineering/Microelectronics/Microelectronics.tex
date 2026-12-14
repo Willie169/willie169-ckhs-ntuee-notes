@@ -1698,7 +1698,7 @@ Add a resistance $R_S$/$R_E$ connecting S/E to ground called source/emitter (deg
 \[I_D=\frac{V_S}{R_S}=\frac{V_G-V_{GS}}{R_S}\]
 \item For NPN:
 \[I_E=\frac{V_E}{R_E}=\frac{V_{BB}-V_{BE}}{R_E+\frac{R_B}{\beta+1}}\]
-\[I_C=I_E\alpha=\frac{\qty(V_{BB}-V_{BE})\beta}{R_E(\beta+1)+R_B}\]
+\[I_C=\frac{\qty(V_{BB}-V_{BE})\beta}{R_E(\beta+1)+R_B}\]
 \bpr
 \[I_B=\frac{V_{BB}-V_B}{R_B}\]
 \[I_E=I_B(\beta+1)=\frac{V_E}{R_E}=\frac{V_{BB}-V_{BE}-V_E}{\frac{R_B}{\beta+1}}\]
@@ -1707,7 +1707,7 @@ Add a resistance $R_S$/$R_E$ connecting S/E to ground called source/emitter (deg
 \[I_E=\frac{V_{BB}-V_{BE}}{R_E+\frac{R_B}{\beta+1}}\]
 \epr
 \end{itemize}
-The resistance $R_S$/$R_E$ provides negative feedback, which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_G$/$V_{BB}$ and $R_S$/$R_E+\frac{R_B}{\beta+1}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
+The resistance $R_S$/$R_E$ provides negative feedback, which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_G$/$V_{BB}$ and $R_S$/$\frac{R_E(\beta+1)+R_B}{\beta}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 
 Graphical analysis: For NMOS on $I_D$-$V_{GS}$ graph and NPN on $I_C$-$V_{BE}$ graph:
 \begin{longtable}[c]{|c|c|c|}
@@ -1718,21 +1718,31 @@ NMOS with source resistance & $I_D=\frac{V_G-V_{GS}}{R_S}$ & $-\frac{1}{R_S}$ \\
 NPN without emitter resistance & $I_C=\frac{\beta\qty(V_{BB}-V_{BE})}{R_B}$ & $-\frac{\beta}{R_B}$ \\\hline
 NPN with emitter resistance & $I_C=\frac{\beta\qty(V_{BB}-V_{BE})}{R_E(\beta+1)+R_B}$ & $-\frac{\beta}{R_E(\beta+1)+R_B}$ \\\hline
 \end{longtable}
-Compared to without source/emitter resistance, the variability of $I_D$/$I_C$ across different $k_n,V_T$/$I_S$ is much smaller, and decreases as $R_S$/$R_E$ increases. For BJT, we also have to consider $\beta$, which will be discussed later.
-\sssc{Rule of thumb for BJT}
+Compared to without source/emitter resistance, the variability of $I_D$/$I_C$ across different $k_n,V_T$/$I_S$ is much smaller, and decreases as $R_S$/$R_E$ increases.
+
+Rule of thumb for BJT:
 \bit
 \item As choose $V_{BB}\gg V_{BE}$, for a given value of the supply voltage, the higher the value we use for $V_{BB}$, the lower will be $V_{CC}-V_B$, i.e., the sum of voltage across $R_C$ and $V_{CB}$, which both are wanted to be large for high voltage gain and large allowable signal swing at output. As a rule of thumb, we design for $V_{BB}$ about $\frac{1}{3}V_{CC}$, $V_{CE}$ about $\frac{1}{3}V_{CC}$, and $I_CR_C$ about $\frac{1}{3}V_{CC}$.
 \item As we choose $R_E\gg\frac{R_B}{\beta+1}$ by designing $R_B$ lower, it makes $I_E$ insensitive to variation; however, it also means that a higher current is needed from the power supply and results in a lowering of input resistance. As a rule of thumb, we design so that the currents through $R_{B1},R_{B2}$ are in the range of 0.1 to 1 time $I_E$.
 \eit
 \sssc{Biasing by a drain-to-gate/collector-to-base feedback resistor}
-Connect drain and gate with a feedback resistance $R_G$ and connect source to ground. It forces $V_G=V_D$.
-\[V_{GS}=V_{DS}=V_{DD}-R_DI_D\]
+Connect a drain-to-gate/collector-to-base feedback resistor $R_G$/$R_B$ and connect source/emitter to ground.
+\bit
+\item For NMOS: It forces $V_G=V_D$.
+\[V_{GS}=V_{DS}=V_{DD}-I_DR_D\]
+\[I_D=\frac{V_{DD}-V_{GS}}{R_D}\]
 In ideal model, $R_G$ can be any finite value and even 0, but in practice a large $R_G$, usually in the M Ohm range, is used.
-
-The feedback connection provides negative feedback, which stabilize the bias current $I_D$: As $I_D$ increases, $V_{GS}$ will have to decrease because $V_{DD}$ is constant, which in turn results in a decrease in $I_D$.
+\item For NPNL It forces $V_C=V_B+I_BR_B$, where $I_B$ is small.
+\[V_{BE}=V_{CC}-I_ER_C-I_BR_B=V_{CC}-I_E\qty(R_C+\frac{R_B}{\beta+1}=V_{CC}-I_C\frac{R_C(\beta+1)+R_B}{\beta}\]
+\[I_E=\frac{V_{CC}-V_{BE}}{R_C+\frac{R_B}{\beta+1}}\]
+\[I_C=\frac{\beta\qty(V_{CC}-V_{BE})}{R_C(\beta+1)+R_B}\]
+\[V_{CE}=V_{CC}-I_ER_C=V_{CC}-I_C\frac{R_C(\beta+1)}{\beta}\]
+To make $I_E$ insensitive to variation of $\beta$, we need to select $R_C\gg\frac{R_B}{\beta+1}$.
+\eit
+The feedback connection provides negative feedback which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_{DD}$/$V_{CC}$ and $R_D$/$\frac{R_C(\beta+1)+R_B}{\beta}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 \sssc{Biasing NMOS by constant drain current}
 Connect the source terminal to a constant current source that enforces $I_D$, possibly through any finite resistance that the ac configuration wants. This way, $I_D$ can't be changed.
-\ssc{Single-MOSFET amplifiers}
+\ssc{Single-transistor amplifiers}  % TODO
 \sssc{General}
 In the definition of each configurations, signals are AC signal and ground means AC ground. Biasing are dealt separately, independent from what type of amplifier it is.
 
