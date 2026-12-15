@@ -1436,6 +1436,10 @@ where $i_C$ is the collector current at that $v_{BE}$ in the ideal case without 
 \[i_C=I_Se^{\frac{v_{BE}}{V_T}}\]
 And
 \[i_{C,\text{Early}}=i_C+\frac{v_{CE}}{r_O}\]
+The emitter current consdering the effect $i_{E,\text{Early}}$ is
+\[i_{E,\text{Early}}=i_{C,\text{Early}}+i_B=i_E+\frac{v_{CE}}{r_O}\]
+where $i_E$ is the emitter current at that $v_{BE}$ in the ideal case without Early effect
+\[i_E=i_C+i_B\]
 \sssc{Large-signal equivalent circuit model of active mode with Early effect - VCCS-$D_B$}
 A VCCS connecting C and E enforcing
 \[i_C=I_Se^{\frac{v_{BE}}{V_T}}\]
@@ -1444,7 +1448,8 @@ in parallel with a resistance $r_O$, together in series connection with a forwar
 Thus,
 \[i_{C,\text{Early}}=i_C+\frac{v_{CE}}{r_O}\]
 \[i_B=I_{SB}e^{\frac{v_{BE}}{V_T}}=\frac{I_S}{\beta}e^{\frac{v_{BE}}{V_T}}\]
-\[i_E=i_{C,\text{Early}}+i_B=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_E=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_{E,\text{Early}}=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
 \sssc{Large-signal equivalent circuit model of active mode with Early effect - CCCS-$D_B$}
 A CCCS connecting C and E enforcing
 \[i_C=\beta i_B\]
@@ -1453,8 +1458,8 @@ in parallel with a resistance $r_O$, together in series connection with a forwar
 Thus,
 \[i_B=I_{SB}e^{\frac{v_{BE}}{V_T}}=\frac{I_S}{\beta}e^{\frac{v_{BE}}{V_T}}\]
 \[i_C=\beta i_B=I_Se^{\frac{v_{BE}}{V_T}}\]
-\[i_{C,\text{Early}}=i_C+\frac{v_{CE}}{r_O}\]
-\[i_E=i_{C,\text{Early}}+i_B=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_E=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
+\[i_{E,\text{Early}}=\frac{I_S}{\alpha}e^{\frac{v_{BE}}{V_T}}+\frac{v_{CE}}{r_O}\]
 \sssc{Saturation region/mode}
 Saturation region is the region that
 \[v_{BE}>V_{th,BE},v_{BC}>V_{th,BC}\]
@@ -1751,16 +1756,16 @@ When we say a terminal $K$ is connected to ac ground through a resistance $R_k$,
 There are three basic configurations of single-MOSFET amplifier, common-source (CS), common-gate (CG), and common-drain (CD) (aka source follower) and three basic configurations of single-BJT amplifier, common-emitter (CE), common-base (CB), and common-collector (CC) (aka emitter follower). Each of these configurations is obtained by connecting one of the device terminals to AC ground. Thus creating a two-port network with the AC-grounded terminal being common to the input and output ports.
 \sssc{Common-source (CS) amplifier}
 Connect the source terminal to ground, apply input voltage signal $v_i$ between the gate terminal and ground, connect the drain terminal and ground through a drain resistance $R_d$, and take the output voltage signal $v_o$ between the drain terminal and ground.
-\[R_i=\infty\]
 \[v_s=0\]
-\[v_d=v_o\]
 \[v_g=v_{gs}=v_i\]
+\[v_d=v_o\]
+\[R_i=\infty\]
 \[i_d=g_mv_i\]
 \begin{itemize}
 \item Ideal:
 \[v_o=-i_dR_d=-g_mR_dv_i\]
 \[A_{vo}=-g_mR_d=-\frac{R_d}{\frac{1}{g_m}}\]
-$A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total resistance on source $\frac{1}{g_m}$. 
+$A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total resistance on source $\frac{1}{g_m}$.
 \[R_o=R_d\]
 \item Channel-length modulation with finite output resistance $r_O$:
 \[v_o=-i_d(R_d\parallel r_O)=-g_m(R_d\parallel r_O)v_i\]
@@ -1771,23 +1776,62 @@ $A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total res
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
 
 The common-source amplifier has inverting gain and is the most widely used and is often with a number of stages in cascade. It has a moderate to high output resistance (k to 10k Ohm order of magnitude). It has a high open-circuit voltage gain and limited bandwidth.
+\sssc{Common-source (CS) amplifier with a source resistance}
+Replace the connection between source and ground of CS amplifier with a source resistance $R_s$.
+\[v_g=v_i\]
+\[v_d=v_o\]
+\[R_i=\infty\]
+\begin{itemize}
+\iten Ideal:
+\[v_s=\frac{R_s}{\frac{1}{g_m}+R_s}v_s=\frac{g_mR_s}{1+g_mR_s}v_i\]
+\[v_{gs}=\frac{\frac{1}{g_m}}{\frac{1}{g_m}+R_s}v_i=\frac{1}{1+g_mR_s}v_i\]
+\[i_d=\frac{g_m}{1+g_mR_s}v_i\]
+\[v_o=-i_dR_d=-\frac{g_mR_d}{1+g_mR_s}v_i\]
+\[A_{vo}=-\frac{g_mR_d}{1+g_mR_s}=-\frac{R_d}{\frac{1}{g_m}+R_s}\]
+$A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total resistance on source $\frac{1}{g_m}+R_s$.
+\[R_o=R_d\]
+\iten Channel-length modulation with finite output resistance $r_O$:
+\[v_s=\frac{g_mr_OR_s}{r_O+R_s+R_d+g_mr_OR_s}v_i\]
+\[v_o=-\frac{g_mr_OR_d}{r_O+R_s+R_d+g_mr_OR_s}v_i\]
+\[A_{vo}=-\frac{g_mr_OR_d}{r_O+R_s+R_d+g_mr_OR_s}\]
+\[v_{gs}=\frac{r_O+R_s+R_d}{r_O+R_s+R_d+g_mr_OR_s}v_i\]
+\[i_d=\frac{g_m(r_O+R_s+R_d)}{r_O+R_s+R_d+g_mr_OR_s}v_i\]
+\[i_{d,\text{CLM}}=\frac{g_mr_O}{r_O+R_s+R_d+g_mr_OR_s}v_i\]
+\bpr
+\[i_{d,\text{CLM}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}+g_m(v_i-v_s)=\frac{v_s}{R_s}=-\frac{v_o}{R_d}\]
+\[v_o=-\frac{R_d}{R_s}v_s\]
+\[-\frac{v_s}{r_O}\qty(1+\frac{R_d}{R_s})+g_m\qty(v_i-v_s)=\frac{v_s}{R_s}\]
+\[v_s\qty(\frac{1}{r_O}+\frac{R_d}{r_OR_s}+\frac{1}{R_s}+g_m)=g_mv_i\]
+\[v_s=\frac{g_mr_OR_s}{r_O+R_s+R_d+g_mr_OR_s}v_i\]
+\epr
+\[R_o=R_d\parallel (r_O+R_s+g_mr_OR_s)\]
+\bpr
+Set $v_i=0$ and apply a test voltage at $v_o$.
+\[v_{gs}=-v_s\]
+\[i_{d,\text{CLM}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}-g_mv_s=\frac{v_s}{R_s}\]
+\[v_s\qty(\frac{1}{r_O}+\frac{1}{R_s}+g_m)=\frac{v_o}{r_O}\]
+\[v_s=\frac{R_s}{r_O+R_s+g_mr_OR_s}v_o\]
+\[i_{d,\text{CLM}}=\frac{1}{r_O+R_s+g_mr_OR_s}v_o\]
+\[R_o=R_d\parallel\frac{v_o}{i_{d,\text{CLM}}}=R_d\parallel(r_O+R_s+g_mr_OR_s)\]
+\epr
+\end{itemize}
+When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
 \sssc{Common-emitter (CE) amplifier}
 Connect the emitter terminal to ground, apply input voltage signal $v_i$ between the base terminal and ground, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
+\[v_e=0\]
+\[v_b=v_{be}=v_i\]
+\[v_c=v_o\]
 \[R_i=r_{\pi}\]
 \bpr
 \[i_b=\frac{i_e}{\beta+1}\]
 \[v_i=r_ei_e\]
 \[\frac{v_i}{i_b}=(\beta+1)r_e=r_{\pi}\]
 \epr
-\[v_e=0\]
-\[v_c=v_o\]
-\[v_b=v_{be}=v_i\]
 \[i_c=g_mv_i\]
 \begin{itemize}
 \item Ideal:
 \[v_o=-i_cR_c=-g_mR_cv_i\]
 \[A_{vo}=-g_mR_c=-\frac{R_c}{\frac{1}{g_m}}\]
-$A_{vo}$ is the negation of total resistance on collector $R_c$ divided by total resistance on emitter $\frac{1}{g_m}$. 
 \[R_o=R_c\]
 \item Early effect with finite output resistance $r_O$:
 \[v_o=-i_c(R_c\parallel r_O)=-g_m(R_c\parallel r_O)v_i\]
@@ -1796,75 +1840,34 @@ $A_{vo}$ is the negation of total resistance on collector $R_c$ divided by total
 \[R_o=R_c\parallel r_O\]
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
-\sssc{Common-source (CS) amplifier with a source resistance}
-Replace the connection between source and ground of CS amplifier with a source resistance $R_s$.
-\[R_i=\infty\]
-\[v_d=v_o\]
-\[v_g=v_i\]
-\begin{itemize}
-\iten Ideal:
-\[v_{gs}=\frac{\frac{1}{g_m}}{\frac{1}{g_m}+R_s}v_i=\frac{1}{1+g_mR_s}v_i\]
-\[i_d=\frac{g_m}{1+g_mR_s}v_i\]
-\[v_s=i_dR_s=\frac{g_mR_s}{1+g_mR_s}v_i\]
-\[v_o=-i_dR_d=-\frac{g_mR_d}{1+g_mR_s}v_i\]
-\[A_{vo}=-\frac{g_mR_d}{1+g_mR_s}=-\frac{R_d}{\frac{1}{g_m}+R_S}\]
-$A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total resistance on source $\frac{1}{g_m}+R_S$. 
-\[R_o=R_d\]
-\iten Channel-length modulation with finite output resistance $r_O$:
-\[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[v_o=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[A_{vo}=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}\]
-\[v_{gs}=\frac{r_O+R_S+R_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[i_d=\frac{g_m(r_O+R_S+R_d)}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[i_{d.clm}=\frac{g_mr_O}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\bpr
-\[v_{gs}=v_i-v_s\]
-\[i_{d.clm}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}+g_m(v_i-v_s)=\frac{v_s}{R_S}=-\frac{v_o}{R_d}\]
-\[v_o=-\frac{R_d}{R_S}v_s\]
-\[-\frac{v_s}{r_O}\qty(1+\frac{R_d}{R_S})+g_m\qty(v_i-v_s)=\frac{v_s}{R_S}\]
-\[v_s\qty(\frac{1}{r_O}+\frac{R_d}{r_OR_S}+\frac{1}{R_S}+g_m)=g_mv_i\]
-\[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\epr
-\[R_o=R_d\parallel (r_O+R_S+g_mr_OR_S)\]
-\bpr
-Set $v_i=0$ and apply a test voltage at $v_o$.
-\[v_{gs}=-v_s\]
-\[i_{d,\text{CLM}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}-g_mv_s=\frac{v_s}{R_S}\]
-\[v_s\qty(\frac{1}{r_O}+\frac{1}{R_S}+g_m)=\frac{v_o}{r_O}\]
-\[v_s=\frac{R_S}{r_O+R_S+g_mr_OR_S}v_o\]
-\[i_{d,\text{CLM}}=\frac{1}{r_O+R_S+g_mr_OR_S}v_o\]
-\[R_o=R_d\parallel\frac{v_o}{i_{d,\text{CLM}}}=R_d\parallel(r_O+R_S+g_mr_OR_S)\]
-\epr
-\end{itemize}
-When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
 \sssc{Common-emitter (CE) amplifier with a emitter resistance}
 Replace the connection between emitter and ground of CE amplifier with an emitter resistance $R_e$.
+\[v_b=v_i\]
+\[v_c=v_o\]
 \[R_i=r_{\pi}+(\beta+1)R_e\]
 \bpr
-
+\[i_b=\frac{i_e}{\beta+1}\]
+\[v_i=(r_e+R_e)i_e\]
+\[\frac{v_i}{i_b}=(\beta+1)(r_e+R_e)=r_{\pi}+(\beta+1)R_e\]
 \epr
-\[v_d=v_o\]
-\[v_g=v_i\]
 \begin{itemize}
 \iten Ideal:
-\[v_{gs}=\frac{\frac{1}{g_m}}{\frac{1}{g_m}+R_s}v_i=\frac{1}{1+g_mR_s}v_i\]
-\[i_d=\frac{g_m}{1+g_mR_s}v_i\]
-\[v_s=i_dR_s=\frac{g_mR_s}{1+g_mR_s}v_i\]
-\[v_o=-i_dR_d=-\frac{g_mR_d}{1+g_mR_s}v_i\]
-\[A_{vo}=-\frac{g_mR_d}{1+g_mR_s}=-\frac{R_d}{\frac{1}{g_m}+R_S}\]
-$A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total resistance on source $\frac{1}{g_m}+R_S$. 
-\[R_o=R_d\]
-\iten Channel-length modulation with finite output resistance $r_O$:
-\[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[v_o=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[A_{vo}=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}\]
-\[v_{gs}=\frac{r_O+R_S+R_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[i_d=\frac{g_m(r_O+R_S+R_d)}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\[i_{d.clm}=\frac{g_mr_O}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\[v_e=\frac{R_e}{r_e+R_e}v_i\]
+\[v_{be}=\frac{r_e}{r_e+R_e}v_i\]
+\[i_c=\frac{g_mr_e}{r_e+R_e}v_i=\frac{\alpha}{r_e+R_e}v_i\]
+\[v_o=-i_cR_c=-\frac{\alpha R_c}{r_e+R_e}v_i\]
+\[A_{vo}=-\frac{\alpha R_c}{r_e+R_e}\]
+\[R_o=R_c\]
+\item Early effect with finite output resistance $r_O$:
+% \[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+% \[v_o=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+% \[A_{vo}=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}\]
+% \[v_{gs}=\frac{r_O+R_S+R_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+% \[i_d=\frac{g_m(r_O+R_S+R_d)}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+% \[i_{d,\text{CLM}}=\frac{g_mr_O}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
 \bpr
-\[v_{gs}=v_i-v_s\]
-\[i_{d.clm}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}+g_m(v_i-v_s)=\frac{v_s}{R_S}=-\frac{v_o}{R_d}\]
-\[v_o=-\frac{R_d}{R_S}v_s\]
+\[i_{c,\text{Early}}=\frac{v_{ce}}{r_O}+\frac{v_{be}}{r_e}=\frac{v_o-v_e}{r_O}+g_m(v_b-v_e)=\frac{v_e}{R_e}=-\frac{v_o}{R_c}\]
+\[v_o=-\frac{R_c}{R_e}v_e\]
 \[-\frac{v_s}{r_O}\qty(1+\frac{R_d}{R_S})+g_m\qty(v_i-v_s)=\frac{v_s}{R_S}\]
 \[v_s\qty(\frac{1}{r_O}+\frac{R_d}{r_OR_S}+\frac{1}{R_S}+g_m)=g_mv_i\]
 \[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
