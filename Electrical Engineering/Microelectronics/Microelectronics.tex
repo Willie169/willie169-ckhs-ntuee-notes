@@ -184,6 +184,13 @@ In Laplace domain, for an amplifier with input impedance $Z_i$, the power input 
 \[P_i=\frac{V_i^{\pht{i}2}}{Z_i}\]
 For an amplifier with gain $A$, input impedance $Z_i$, and output impedance $Z_o$ driving a load impedance $Z_L$, the power gain (Laplace domain) is:
 \[G_P=\frac{P_L}{P_i}=A_L^{\pht{L}2}\frac{Z_i}{Z_L}=\frac{Z_iZ_L}{\qty(Z_o+Z_L)^2}\]
+\sssc{Miller effect}
+Suppose an impedance $Z$ and a voltage amplifier amplifier with gain $A_v$ are in parallel between input $v_i$ and output $v_o$. Use Laplace domain, the current through $Z$ from $v_i$ to $v_o$ is
+\[I_Z=\frac{V_i-V_o}{Z}=\frac{V_i}{Z}(1-A_v)\]
+Thus the equivalent input impedance is
+\[Z_i=\frac{Z}{1-A_v}\]
+When $Z$ is a capacitor $C$, the equivalent capacitance is called Miller capacitance
+\[C_M=C(1-A_v)\]
 \sct{Operational Amplifier}
 \ssc{Operational Amplifier (op amp or op-amp)}
 \sssc{Definition}
@@ -1650,6 +1657,8 @@ It is still equivalent if we replace the VCCS/CCCS with a CCCS enforcing
 When a resistance is connected between E and ground, T-equivalent circuit model is often preferred.
 \sssc{MOSFET and BJT comparison}
 NPN BJT and NMOS, and PNP BJT and PMOS, have the same small-signal model with the correspondence B and G, C and D, and E and S except that the resistance that is $\frac{1}{g_m}$ in MOS is $r_e$ in BJT, and current into B is nonzero while current into G is.
+\sssc{Internal capacitive effect}
+An NPN has two important intrinsic junction capacitance: base-emitter junction capacitance $C_{\pi}$ and base-collector junction capacitance $C_{\mu}$.
 \sct{Transistor amplifier}
 \ssc{Biasing transistor}
 \sssc{Voltage gain and allowable signal swing}
@@ -1747,12 +1756,12 @@ To make $I_E$ insensitive to variation of $\beta$, we need to select $R_C\gg\fra
 The feedback connection provides negative feedback which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_{DD}$/$V_{CC}$ and $R_D$/$\frac{R_C(\beta+1)+R_B}{\beta}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 \sssc{Biasing NMOS by constant drain current}
 Connect the source terminal to a constant current source that enforces $I_D$, possibly through any finite resistance that the ac configuration wants. This way, $I_D$ can't be changed.
-\ssc{Single-transistor amplifiers}
+\ssc{Transistor amplifiers}
 \sssc{General}
 In the definition of each configurations, signals are AC signal and ground means AC ground. Biasing are dealt separately, independent from what type of amplifier it is.
 
 When we say a terminal $K$ is connected to ac ground through a resistance $R_k$, the resistance is also (part of) the dc resistance between terminal $K$ and dc reference node (i.e. dc ground or dc supply) where $K$ is connected to in the bias circuit. Suppose we want dc resistance between terminal $K$ and dc reference node $R_K$ and ac resistance $R_k$. If $R_k=R_K$, which is usually the case for convenience, we connect terminal $K$ to dc reference node through resistance $R_k=R_K$. If $R_k<R_K$, we connect terminal $K$ to a node A through $R_k$, and connect $A$ to a dc reference node through a bypass capacitor, forming an ac ground at $A$, and connect $A$ to dc reference node through resistance $R_K-R_k$.
-\sssc{Three basic configurations of Single-transistor amplifier}
+\sssc{Three basic configurations of single-transistor amplifier}
 There are three basic configurations of single-MOSFET amplifier, common-source (CS), common-gate (CG), and common-drain (CD) (aka source follower) and three basic configurations of single-BJT amplifier, common-emitter (CE), common-base (CB), and common-collector (CC) (aka emitter follower). Each of these configurations is obtained by connecting one of the device terminals to AC ground. Thus creating a two-port network with the AC-grounded terminal being common to the input and output ports.
 \sssc{Common-source (CS) amplifier}
 Connect the source terminal to ground, apply input voltage signal $v_i$ between the gate terminal and ground, connect the drain terminal and ground through a drain resistance $R_d$, and take the output voltage signal $v_o$ between the drain terminal and ground.
@@ -1831,7 +1840,7 @@ Connect the emitter terminal to ground, apply input voltage signal $v_i$ between
 \begin{itemize}
 \item Ideal:
 \[v_o=-i_cR_c=-g_mR_cv_i\]
-\[A_{vo}=-g_mR_c=-\frac{R_c}{\frac{1}{g_m}}\]
+\[A_{vo}=-g_mR_c\]
 \[R_o=R_c\]
 \item Early effect with finite output resistance $r_O$:
 \[v_o=-i_c(R_c\parallel r_O)=-g_m(R_c\parallel r_O)v_i\]
@@ -1844,46 +1853,31 @@ When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ t
 Replace the connection between emitter and ground of CE amplifier with an emitter resistance $R_e$.
 \[v_b=v_i\]
 \[v_c=v_o\]
-\[R_i=r_{\pi}+(\beta+1)R_e\]
+\[R_i=r_{\pi}+(\beta+1)R_e=r_{\pi}\qty(1+\frac{R_e}{r_e})\]
 \bpr
 \[i_b=\frac{i_e}{\beta+1}\]
 \[v_i=(r_e+R_e)i_e\]
 \[\frac{v_i}{i_b}=(\beta+1)(r_e+R_e)=r_{\pi}+(\beta+1)R_e\]
 \epr
-\begin{itemize}
-\iten Ideal:
+The input resistance looking into the base is $\beta+1$ times the total resistance on emitter because the base current is $\frac{1}{\beta+1}$ times the emitter current, called resistance-reflection rule.
+
+Ideal:
 \[v_e=\frac{R_e}{r_e+R_e}v_i\]
 \[v_{be}=\frac{r_e}{r_e+R_e}v_i\]
-\[i_c=\frac{g_mr_e}{r_e+R_e}v_i=\frac{\alpha}{r_e+R_e}v_i\]
-\[v_o=-i_cR_c=-\frac{\alpha R_c}{r_e+R_e}v_i\]
-\[A_{vo}=-\frac{\alpha R_c}{r_e+R_e}\]
+\[i_c=\frac{g_mr_e}{r_e+R_e}v_i\]
+\[v_o=-i_cR_c=-\frac{g_mr_eR_c}{r_e+R_e}v_i\]
+\[A_{vo}=-\frac{g_mr_eR_c}{r_e+R_e}=-\frac{g_mR_c}{1+\frac{R_e}{r_e}}\]
 \[R_o=R_c\]
-\item Early effect with finite output resistance $r_O$:
-% \[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-% \[v_o=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-% \[A_{vo}=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}\]
-% \[v_{gs}=\frac{r_O+R_S+R_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-% \[i_d=\frac{g_m(r_O+R_S+R_d)}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-% \[i_{d,\text{CLM}}=\frac{g_mr_O}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\bpr
-\[i_{c,\text{Early}}=\frac{v_{ce}}{r_O}+\frac{v_{be}}{r_e}=\frac{v_o-v_e}{r_O}+g_m(v_b-v_e)=\frac{v_e}{R_e}=-\frac{v_o}{R_c}\]
-\[v_o=-\frac{R_c}{R_e}v_e\]
-\[-\frac{v_s}{r_O}\qty(1+\frac{R_d}{R_S})+g_m\qty(v_i-v_s)=\frac{v_s}{R_S}\]
-\[v_s\qty(\frac{1}{r_O}+\frac{R_d}{r_OR_S}+\frac{1}{R_S}+g_m)=g_mv_i\]
-\[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
-\epr
-\[R_o=R_d\parallel (r_O+R_S+g_mr_OR_S)\]
-\bpr
-Set $v_i=0$ and apply a test voltage at $v_o$.
-\[v_{gs}=-v_s\]
-\[i_{d,\text{CLM}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}-g_mv_s=\frac{v_s}{R_S}\]
-\[v_s\qty(\frac{1}{r_O}+\frac{1}{R_S}+g_m)=\frac{v_o}{r_O}\]
-\[v_s=\frac{R_S}{r_O+R_S+g_mr_OR_S}v_o\]
-\[i_{d,\text{CLM}}=\frac{1}{r_O+R_S+g_mr_OR_S}v_o\]
-\[R_o=R_d\parallel\frac{v_o}{i_{d,\text{CLM}}}=R_d\parallel(r_O+R_S+g_mr_OR_S)\]
-\epr
+When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
+
+Compared to without emitter resistance,
+\begin{itemize}
+\item The gain is less sensitive to the value of $\beta$.
+\item The input resistance increases by the factor $1+\frac{R_e}{r_e}$, which allows a better allowable swing at input by the same factor, while $A_{vo}$ reduces by the same factor. Taking $\alpha\approx1$, $1+\frac{R_e}{r_e}=1+g_mR_e$.
+\item Consider the Miller effect of base-collector junction capacitance $C_{\mu}$:
+\[C_{M,\mu}=C_{\mu}(1-A_{vo})\]
+This is also reduced, improving the high-frequency response.
 \end{itemize}
-When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
 \sssc{Common-gate (CG) amplifier}
 Connect the gate terminal to ground, apply input voltage signal $v_i$ at the source terminal, connect the drain terminal and ground through a drain resistance $R_d$, and take the output voltage signal $v_o$ between the drain terminal and ground.
 \[v_g=0\]
@@ -1919,6 +1913,8 @@ The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of th
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain.
 
 The CG amplifier has noninverting gain and very low input resistance that can cause the input signal to be severely attenuated and thus might not be a good voltage amplifier and has a good high-frequency performance.
+\sssc{Common-base (CB) amplifier}
+TODO
 \sssc{Common-drain (CD) amplifier or source follower}
 Connect the drain terminal to ground, apply input voltage signal $v_i$ between the gate terminal and ground, connect the source terminal and ground through the load resistance $R_L$, and take the output voltage signal $v_o$ between the source terminal and ground.
 \[v_g=v_i\]
