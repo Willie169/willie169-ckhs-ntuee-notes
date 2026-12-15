@@ -1770,10 +1770,15 @@ $A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total res
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
 
-The common-source has inverting gain and is the most widely used and is often with a number of stages in cascade. It has a moderate to high output resistance (k to 10k Ohm order of magnitude). It has a high open-circuit voltage gain and limited bandwidth.
+The common-source amplifier has inverting gain and is the most widely used and is often with a number of stages in cascade. It has a moderate to high output resistance (k to 10k Ohm order of magnitude). It has a high open-circuit voltage gain and limited bandwidth.
 \sssc{Common-emitter (CE) amplifier}
 Connect the emitter terminal to ground, apply input voltage signal $v_i$ between the base terminal and ground, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
 \[R_i=r_{\pi}\]
+\bpr
+\[i_b=\frac{i_e}{\beta+1}\]
+\[v_i=r_ei_e\]
+\[\frac{v_i}{i_b}=(\beta+1)r_e=r_{\pi}\]
+\epr
 \[v_e=0\]
 \[v_c=v_o\]
 \[v_b=v_{be}=v_i\]
@@ -1785,20 +1790,59 @@ Connect the emitter terminal to ground, apply input voltage signal $v_i$ between
 $A_{vo}$ is the negation of total resistance on collector $R_c$ divided by total resistance on emitter $\frac{1}{g_m}$. 
 \[R_o=R_c\]
 \item Early effect with finite output resistance $r_O$:
-\[v_o=-i_d(R_d\parallel r_O)=-g_m(R_d\parallel r_O)v_i\]
-\[A_{vo}=-g_m(R_d\parallel r_O)\]
-\[i_{d,\text{CLM}}=\frac{r_O}{R_d+r_O}i_d=\frac{g_mr_O}{R_d+r_O}v_i\]
-\[R_o=R_d\parallel r_O\]
+\[v_o=-i_c(R_c\parallel r_O)=-g_m(R_c\parallel r_O)v_i\]
+\[A_{vo}=-g_m(R_c\parallel r_O)\]
+\[i_{c,\text{Early}}=\frac{r_O}{R_c+r_O}i_c=\frac{g_mr_O}{R_c+r_O}v_i\]
+\[R_o=R_c\parallel r_O\]
+\end{itemize}
+When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
+\sssc{Common-source (CS) amplifier with a source resistance}
+Replace the connection between source and ground of CS amplifier with a source resistance $R_s$.
+\[R_i=\infty\]
+\[v_d=v_o\]
+\[v_g=v_i\]
+\begin{itemize}
+\iten Ideal:
+\[v_{gs}=\frac{\frac{1}{g_m}}{\frac{1}{g_m}+R_s}v_i=\frac{1}{1+g_mR_s}v_i\]
+\[i_d=\frac{g_m}{1+g_mR_s}v_i\]
+\[v_s=i_dR_s=\frac{g_mR_s}{1+g_mR_s}v_i\]
+\[v_o=-i_dR_d=-\frac{g_mR_d}{1+g_mR_s}v_i\]
+\[A_{vo}=-\frac{g_mR_d}{1+g_mR_s}=-\frac{R_d}{\frac{1}{g_m}+R_S}\]
+$A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total resistance on source $\frac{1}{g_m}+R_S$. 
+\[R_o=R_d\]
+\iten Channel-length modulation with finite output resistance $r_O$:
+\[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\[v_o=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\[A_{vo}=-\frac{g_mr_OR_d}{r_O+R_S+R_d+g_mr_OR_S}\]
+\[v_{gs}=\frac{r_O+R_S+R_d}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\[i_d=\frac{g_m(r_O+R_S+R_d)}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\[i_{d.clm}=\frac{g_mr_O}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\bpr
+\[v_{gs}=v_i-v_s\]
+\[i_{d.clm}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}+g_m(v_i-v_s)=\frac{v_s}{R_S}=-\frac{v_o}{R_d}\]
+\[v_o=-\frac{R_d}{R_S}v_s\]
+\[-\frac{v_s}{r_O}\qty(1+\frac{R_d}{R_S})+g_m\qty(v_i-v_s)=\frac{v_s}{R_S}\]
+\[v_s\qty(\frac{1}{r_O}+\frac{R_d}{r_OR_S}+\frac{1}{R_S}+g_m)=g_mv_i\]
+\[v_s=\frac{g_mr_OR_S}{r_O+R_S+R_d+g_mr_OR_S}v_i\]
+\epr
+\[R_o=R_d\parallel (r_O+R_S+g_mr_OR_S)\]
+\bpr
+Set $v_i=0$ and apply a test voltage at $v_o$.
+\[v_{gs}=-v_s\]
+\[i_{d,\text{CLM}}=\frac{v_{ds}}{r_O}+g_mv_{gs}=\frac{v_o-v_s}{r_O}-g_mv_s=\frac{v_s}{R_S}\]
+\[v_s\qty(\frac{1}{r_O}+\frac{1}{R_S}+g_m)=\frac{v_o}{r_O}\]
+\[v_s=\frac{R_S}{r_O+R_S+g_mr_OR_S}v_o\]
+\[i_{d,\text{CLM}}=\frac{1}{r_O+R_S+g_mr_OR_S}v_o\]
+\[R_o=R_d\parallel\frac{v_o}{i_{d,\text{CLM}}}=R_d\parallel(r_O+R_S+g_mr_OR_S)\]
+\epr
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
+\sssc{Common-emitter (CE) amplifier with a emitter resistance}
+Replace the connection between emitter and ground of CE amplifier with an emitter resistance $R_e$.
+\[R_i=r_{\pi}+(\beta+1)R_e\]
+\bpr
 
-The common-source has inverting gain and is the most widely used and is often with a number of stages in cascade. It has a moderate to high output resistance (k to 10k Ohm order of magnitude). It has a high open-circuit voltage gain and limited bandwidth.
-
-
-
-\sssc{Common-source (CS) amplifier with a source resistance}
-Replace the connection between source and ground of CS amplifier with a resistance $R_s$.
-\[R_i=\infty\]
+\epr
 \[v_d=v_o\]
 \[v_g=v_i\]
 \begin{itemize}
