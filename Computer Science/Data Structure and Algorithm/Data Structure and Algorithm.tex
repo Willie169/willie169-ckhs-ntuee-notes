@@ -1094,6 +1094,8 @@ A binomial heap, invented by Vuillemin, is a sequence of binomial trees that sat
 \eit
 A singly linked list is used to store the roots and orders of binomial trees in strictly increasing order of the orders of binomial trees, called root list.
 
+There is another variant with a minimum pointer. We'll discuss the variant without it throughout the operations and discuss the variant with it last.
+
 Let the number of trees in a binomial heap be $t$ and the maximum order among the trees be $D$.
 \sssc{Relation of structure and numbers of nodes}
 For binomial heap with $n$ nodes, suppose $(b_l\ldots b_1b_0)_2$ is the binary representation of $n$, that is
@@ -1191,6 +1193,11 @@ A min-priority queue can be implemented as a binomial heap. The time complexitie
 \item merge / union: $O(\log n)$.
 \item delete: $O(\log n)$.
 \eit
+\sssc{Binomial heap with minimum pointer}
+We may add a minimum pointer pointing to the minimum, which is a root, and update it to point to the minimum when necessary. This makes find minimum $O(1)$ while the time complexities of all other operations unchanged.
+\bpr
+For insertion, merge, and decrease-key, update costs $O(1)$. For delete minimum, increase key, and delete, update costs $O(\log n)$.
+\epr
 \ssc{Fibonacci heap}
 \sssc{Fibonacci heap}
 Invented by Michael L. Fredman and Robert E. Tarjan, Fibonacci heap is a priority queue data structure consisting of a collection of heap-ordered trees with amortized $O(1)$ insert, merge, and decrease key (min-heap), which is better than binary and binomial heaps. It's useful in algorithms such as Dijkstra's algorithm and Prim's algorithm.
@@ -1419,6 +1426,28 @@ A min-priority queue can be implemented as a Fibonacci heap. The time complexiti
 \item delete: worst-case $O(n)$ and amortized $O(\log n)$.
 \eit
 \ssc{Dijkstra's algorithm}
+\sssc{Algorithm}
+Dijkstra's algorithm is a greedy graph algorithm that finds the shortest paths from a given single source vertex to every other vertex in a connected weighted directed or undirected graph, provided that all edge weights are non-negative. Let the graph be $G=(V,E)$ with weights $w(e)\ge0$ for every edge $e\in E$, and the source vertex be $s$. We want to find the shortest path
+\[\delta(s,v)=\min_{P\colon s\to v}\sum_{e\in P}w(e)\]
+for every $v\in V$.
+
+We maintain $d[v]$ for every $v\in V$ storing the currently known shortest distance from $s\to v$ with $O(1)$ access given $v$, and utilize a min-priority queue $pq$ of vertices with priorities the distance of it when pushed.
+
+Initially, set $d[s]=0$ and for every $v\ne s$, $d[v]=\infty$, and push $s$ to $pq$ with priority 0. And then iteratively until $pq$ is empty do:
+\ben
+\item pop $pq$ and assign to vertex $u$ and priority $du$;
+\item if $du\ne d[u]$, continue the loop;
+\item iterate over every edge $e$ from $u$ to adjacent vertex $v$: if $d[v]>d[u]+w(e)$, assign $d[u]+w(e)$ to $d[v]$ and push $v$ to $pq$ with priority $d[v]$.
+\een
+Now, $d[v]$ is the shortest distance from $s$ to $v$ for every $v\in V$.
+\sssc{Space complexity}
+The extra space used by $pq$ is $O(|V|+|E|)$.
+\bpr
+With lazy deletion, every successful relaxation inserts a new entry into the priority queue. There can be up to $O(|E|)$ successful relaxations, so the queue can contain $O(|V|+|E|)$ entries.
+\epr
+\sssc{Time complexities with different heap}
+The time complexity is $O((|V|+|E|)\log|V|)$ for binary heap and binomial heap (with or without minimum pointer)
+
 
 \sct{Hash Table}
 \ssc{Hash table}
