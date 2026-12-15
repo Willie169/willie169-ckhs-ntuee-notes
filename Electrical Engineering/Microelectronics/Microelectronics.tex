@@ -1742,13 +1742,13 @@ To make $I_E$ insensitive to variation of $\beta$, we need to select $R_C\gg\fra
 The feedback connection provides negative feedback which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_{DD}$/$V_{CC}$ and $R_D$/$\frac{R_C(\beta+1)+R_B}{\beta}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 \sssc{Biasing NMOS by constant drain current}
 Connect the source terminal to a constant current source that enforces $I_D$, possibly through any finite resistance that the ac configuration wants. This way, $I_D$ can't be changed.
-\ssc{Single-transistor amplifiers}  % TODO
+\ssc{Single-transistor amplifiers}
 \sssc{General}
 In the definition of each configurations, signals are AC signal and ground means AC ground. Biasing are dealt separately, independent from what type of amplifier it is.
 
-When we say a terminal $K$ of MOSFET is connected to ac ground through a resistance $R_k$, the resistance is also (part of) the dc resistance between terminal $K$ and dc reference node (i.e. dc ground or dc supply) where $K$ is connected to in the bias circuit. Suppose we want dc resistance between terminal $K$ and dc reference node $R_K$ and ac resistance $R_k$. If $R_k=R_K$, which is usually the case for convenience, we connect terminal $K$ to dc reference node through resistance $R_k=R_K$. If $R_k<R_K$, we connect terminal $K$ to a node A through $R_k$, and connect $A$ to a dc reference node through a bypass capacitor, forming an ac ground at $A$, and connect $A$ to dc reference node through resistance $R_K-R_k$.
-\sssc{Three basic configurations of single-MOSFET amplifier}
-There are three basic configurations of single-MOSFET amplifier, common-source (CS), common-gate (CG), and common-drain (CD). Each of these configurations is obtained by connecting one of the device terminals to AC ground. Thus creating a two-port network with the AC-grounded terminal being common to the input and output ports.
+When we say a terminal $K$ is connected to ac ground through a resistance $R_k$, the resistance is also (part of) the dc resistance between terminal $K$ and dc reference node (i.e. dc ground or dc supply) where $K$ is connected to in the bias circuit. Suppose we want dc resistance between terminal $K$ and dc reference node $R_K$ and ac resistance $R_k$. If $R_k=R_K$, which is usually the case for convenience, we connect terminal $K$ to dc reference node through resistance $R_k=R_K$. If $R_k<R_K$, we connect terminal $K$ to a node A through $R_k$, and connect $A$ to a dc reference node through a bypass capacitor, forming an ac ground at $A$, and connect $A$ to dc reference node through resistance $R_K-R_k$.
+\sssc{Three basic configurations of Single-transistor amplifier}
+There are three basic configurations of single-MOSFET amplifier, common-source (CS), common-gate (CG), and common-drain (CD) (aka source follower) and three basic configurations of single-BJT amplifier, common-emitter (CE), common-base (CB), and common-collector (CC) (aka emitter follower). Each of these configurations is obtained by connecting one of the device terminals to AC ground. Thus creating a two-port network with the AC-grounded terminal being common to the input and output ports.
 \sssc{Common-source (CS) amplifier}
 Connect the source terminal to ground, apply input voltage signal $v_i$ between the gate terminal and ground, connect the drain terminal and ground through a drain resistance $R_d$, and take the output voltage signal $v_o$ between the drain terminal and ground.
 \[R_i=\infty\]
@@ -1771,6 +1771,31 @@ $A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total res
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
 
 The common-source has inverting gain and is the most widely used and is often with a number of stages in cascade. It has a moderate to high output resistance (k to 10k Ohm order of magnitude). It has a high open-circuit voltage gain and limited bandwidth.
+\sssc{Common-emitter (CE) amplifier}
+Connect the emitter terminal to ground, apply input voltage signal $v_i$ between the base terminal and ground, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
+\[R_i=r_{\pi}\]
+\[v_e=0\]
+\[v_c=v_o\]
+\[v_b=v_{be}=v_i\]
+\[i_c=g_mv_i\]
+\begin{itemize}
+\item Ideal:
+\[v_o=-i_cR_c=-g_mR_cv_i\]
+\[A_{vo}=-g_mR_c=-\frac{R_c}{\frac{1}{g_m}}\]
+$A_{vo}$ is the negation of total resistance on collector $R_c$ divided by total resistance on emitter $\frac{1}{g_m}$. 
+\[R_o=R_c\]
+\item Early effect with finite output resistance $r_O$:
+\[v_o=-i_d(R_d\parallel r_O)=-g_m(R_d\parallel r_O)v_i\]
+\[A_{vo}=-g_m(R_d\parallel r_O)\]
+\[i_{d,\text{CLM}}=\frac{r_O}{R_d+r_O}i_d=\frac{g_mr_O}{R_d+r_O}v_i\]
+\[R_o=R_d\parallel r_O\]
+\end{itemize}
+When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
+
+The common-source has inverting gain and is the most widely used and is often with a number of stages in cascade. It has a moderate to high output resistance (k to 10k Ohm order of magnitude). It has a high open-circuit voltage gain and limited bandwidth.
+
+
+
 \sssc{Common-source (CS) amplifier with a source resistance}
 Replace the connection between source and ground of CS amplifier with a resistance $R_s$.
 \[R_i=\infty\]
