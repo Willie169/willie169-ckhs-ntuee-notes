@@ -1756,7 +1756,7 @@ To make $I_E$ insensitive to variation of $\beta$, we need to select $R_C\gg\fra
 The feedback connection provides negative feedback which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_{DD}$/$V_{CC}$ and $R_D$/$\frac{R_C(\beta+1)+R_B}{\beta}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 \sssc{Biasing NMOS by constant drain current}
 Connect the source terminal to a constant current source that enforces $I_D$, possibly through any finite resistance that the ac configuration wants. This way, $I_D$ can't be changed.
-\ssc{Transistor amplifiers}
+\ssc{Basic transistor amplifiers}
 \sssc{General}
 In the definition of each configurations, signals are AC signal and ground means AC ground. Biasing are dealt separately, independent from what type of amplifier it is.
 
@@ -1779,7 +1779,7 @@ $A_{vo}$ is the negation of total resistance on drain $R_d$ divided by total res
 \item Channel-length modulation with finite output resistance $r_O$:
 \[v_o=-i_d(R_d\parallel r_O)=-g_m(R_d\parallel r_O)v_i\]
 \[A_{vo}=-g_m(R_d\parallel r_O)\]
-\[i_{d,\text{CLM}}=\frac{r_O}{R_d+r_O}i_d=\frac{g_mr_O}{R_d+r_O}v_i\]
+\[i_{d,\text{CLM}}=i_d+\frac{v_o}{r_O}=\frac{g_mr_O}{R_d+r_O}v_i\]
 \[R_o=R_d\parallel r_O\]
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
@@ -1844,6 +1844,8 @@ Connect the emitter terminal to ground, apply input voltage signal $v_i$ between
 \[\frac{v_i}{i_b}=(\beta+1)r_e=r_{\pi}\]
 \epr
 \[i_c=g_mv_i\]
+\[i_b=\frac{v_i}{r_{\pi}}\]
+\[i_e=\frac{v_i}{r_e}\]
 \begin{itemize}
 \item Ideal:
 \[v_o=-i_cR_c=-g_mR_cv_i\]
@@ -1852,7 +1854,8 @@ Connect the emitter terminal to ground, apply input voltage signal $v_i$ between
 \item Early effect with finite output resistance $r_O$:
 \[v_o=-i_c(R_c\parallel r_O)=-g_m(R_c\parallel r_O)v_i\]
 \[A_{vo}=-g_m(R_c\parallel r_O)\]
-\[i_{c,\text{Early}}=\frac{r_O}{R_c+r_O}i_c=\frac{g_mr_O}{R_c+r_O}v_i\]
+\[i_{c,\text{Early}}=i_c+\frac{v_o}{r_O}=\frac{g_mr_O}{R_c+r_O}v_i\]
+\[i_{e,\text{Early}}=i_e+\frac{v_o}{r_O}=\qty(\frac{1}{\beta}+\frac{r_O}{R_c+r_O})g_mv_i\]
 \[R_o=R_c\parallel r_O\]
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
@@ -1872,6 +1875,8 @@ Ideal:
 \[v_e=\frac{R_e}{r_e+R_e}v_i\]
 \[v_{be}=\frac{r_e}{r_e+R_e}v_i\]
 \[i_c=\frac{g_mr_e}{r_e+R_e}v_i\]
+\[i_b=\frac{1}{(\beta+1)(r_e+R_e)}v_i\]
+\[i_e=\frac{1}{r_e+R_e}v_i\]
 \[v_o=-i_cR_c=-\frac{g_mr_eR_c}{r_e+R_e}v_i\]
 \[A_{vo}=-\frac{g_mr_eR_c}{r_e+R_e}=-\frac{g_mR_c}{1+\frac{R_e}{r_e}}\]
 \[R_o=R_c\]
@@ -1930,6 +1935,8 @@ Connect the base terminal to ground, apply input voltage signal $v_i$ at the emi
 \[v_c=v_o\]
 \[v_{be}=-v_i\]
 \[i_c=-g_mv_i\]
+\[i_b=-\frac{v_i}{r_{\pi}}\]
+\[i_e=-\frac{v_i}{r_e}\]
 Ideal:
 \[v_o=-i_cR_c=g_mR_cv_i\]
 \[A_{vo}=g_mR_c\]
@@ -1956,14 +1963,14 @@ $v_o$ can be obtained from the voltage divider.
 \[\lim_{R_L\to\infty}i_d=0\]
 \[\lim_{R_L\to\infty}R_o=\frac{1}{g_m}\]
 \itm Channel-length modulation with finite output resistance $r_O$:
-\[v_o=\frac{R_L\parallel r_O}{\frac{1}{g_m}+(R_L\parallel r_O)}v_i\]
-\[A_{vo}=\frac{R_L\parallel r_O}{\frac{1}{g_m}+(R_L\parallel r_O)}\]
-\[i_d=\frac{v_o}{R_L\parallel r_O}=\frac1{\frac{1}{g_m}+(R_L\parallel r_O)}v_i\]
+\[v_o=\frac{R_L\parallel r_O}{\frac{1}{g_m}+R_L\parallel r_O}v_i\]
+\[A_{vo}=\frac{R_L\parallel r_O}{\frac{1}{g_m}+R_L\parallel r_O}\]
+\[i_d=\frac{v_o}{R_L\parallel r_O}=\frac1{\frac{1}{g_m}+R_L\parallel r_O}v_i\]
 \[i_{d,\text{CLM}}=\frac{v_o}{R_L}=\frac{g_mr_O}{(1+g_m)R_L+r_O}v_i\]
 \[R_o=\frac{1}{g_m}\parallel R_L\parallel r_O\]
 \[\lim_{R_L\to\infty}v_o=\frac{r_O}{\frac{1}{g_m}+r_O}v_i\]
 \[\lim_{R_L\to\infty}A_{vo}=\frac{r_O}{\frac{1}{g_m}+r_O}\]
-\[\lim_{R_L\to\infty}i_d=0\]
+\[\lim_{R_L\to\infty}i_d=\frac1{\frac{1}{g_m}+r_O}v_i\]
 \[\lim_{R_L\to\infty}i_{d,\text{CLM}}=0\]
 \[\lim_{R_L\to\infty}R_o=\frac{1}{g_m}\parallel r_O\]
 \end{itemize}
@@ -1981,30 +1988,42 @@ Connect the collector terminal to ground, apply input voltage signal $v_i$ betwe
 \[i_b=\frac{i_e}{\beta+1}\]
 \[R_i=\frac{v_i}{i_b}=(\beta+1)(r_e+R_L)\]
 \epr
+\[\lim_{R_L\to\infty}R_i=\infty\]
 $v_o$ can be obtained from the voltage divider.
 \begin{itemize}
 \itm Ideal:
-\[v_o=\frac{R_L}{r_O+R_L}v_i\]
-\[A_{vo}=\frac{R_L}{\frac{1}{g_m}+R_L}\]
-\[i_d=\frac{v_o}{R_L}=\frac{1}{\frac{1}{g_m}+R_L}v_i\]
-\[R_o=\frac{1}{g_m}\parallel R_L\]
+\[v_o=\frac{R_L}{r_e+R_L}v_i\]
+\[A_{vo}=\frac{R_L}{r_e+R_L}\]
+\[i_c=g_m(v_i-v_o)=\frac{g_mr_e}{r_e+R_L}v_i\]
+\[i_b=\frac{1}{(\beta+1)(r_e+R_L)}v_i\]
+\[i_e=\frac{1}{r_e+R_L}v_i\]
+\[R_o=r_e\parallel R_L\]
 \[\lim_{R_L\to\infty}v_o=v_i\]
 \[\lim_{R_L\to\infty}A_{vo}=1\]
-\[\lim_{R_L\to\infty}i_d=0\]
-\[\lim_{R_L\to\infty}R_o=\frac{1}{g_m}\]
-\itm Channel-length modulation with finite output resistance $r_O$:
-\[v_o=\frac{R_L\parallel r_O}{\frac{1}{g_m}+(R_L\parallel r_O)}v_i\]
-\[A_{vo}=\frac{R_L\parallel r_O}{\frac{1}{g_m}+(R_L\parallel r_O)}\]
-\[i_d=\frac{v_o}{R_L\parallel r_O}=\frac1{\frac{1}{g_m}+(R_L\parallel r_O)}v_i\]
-\[i_{d,\text{CLM}}=\frac{v_o}{R_L}=\frac{g_mr_O}{(1+g_m)R_L+r_O}v_i\]
-\[R_o=\frac{1}{g_m}\parallel R_L\parallel r_O\]
-\[\lim_{R_L\to\infty}v_o=\frac{r_O}{\frac{1}{g_m}+r_O}v_i\]
-\[\lim_{R_L\to\infty}A_{vo}=\frac{r_O}{\frac{1}{g_m}+r_O}\]
-\[\lim_{R_L\to\infty}i_d=0\]
-\[\lim_{R_L\to\infty}i_{d,\text{CLM}}=0\]
-\[\lim_{R_L\to\infty}R_o=\frac{1}{g_m}\parallel r_O\]
+\[\lim_{R_L\to\infty}i_c=0\]
+\[\lim_{R_L\to\infty}i_b=0\]
+\[\lim_{R_L\to\infty}i_e=0\]
+\[\lim_{R_L\to\infty}R_o=r_e\]
+\item Early effect with finite output resistance $r_O$:
+\[v_o=\frac{R_L\parallel r_O}{r_e+R_L\parallel r_O}v_i\]
+\[A_{vo}=\frac{R_L\parallel r_O}{r_e+R_L\parallel r_O}\]
+\[i_c=g_m(v_i-v_o)=\frac{g_mr_e}{r_e+R_L\parallel r_O}v_i\]
+\[i_b=\frac{1}{(\beta+1)(r_e+R_L\parallel r_O)}v_i\]
+\[i_e=\frac{1}{r_e+R_L\parallel r_O}v_i\]
+\[i_{c,\text{Early}}=i_c+\frac{v_o}{r_O}=\frac{g_mr_e+\frac{R_L}{R_L+r_O}}{r_e+R_L\parallel r_O}v_i\]
+\[i_{e,\text{Early}}=i_e+\frac{v_o}{r_O}=\frac{1+\frac{R_L}{R_L+r_O}}{r_e+R_L\parallel r_O}v_i\]
+\[R_o=r_e\parallel R_L\parallel r_O\]
+\[\lim_{R_L\to\infty}v_o=\frac{r_O}{r_e+r_O}v_i\]
+\[\lim_{R_L\to\infty}A_{vo}=\frac{r_O}{r_e+r_O}\]
+\[\lim_{R_L\to\infty}i_c=\frac{g_mr_e}{r_e+r_O}v_i\]
+\[\lim_{R_L\to\infty}i_b=\frac{1}{(\beta+1)(r_e+r_O)}v_i\]
+\[\lim_{R_L\to\infty}i_e=\frac{1}{r_e+r_O}v_i\]
+\[\lim_{R_L\to\infty}i_{c,\text{Early}}=\frac{g_mr_e}{r_e+r_O}v_i\]
+\[\lim_{R_L\to\infty}i_{e,\text{Early}}=\frac{1}{r_e+r_O}v_i\]
+\[\lim_{R_L\to\infty}R_o=r_e\parallel r_O\]
 \end{itemize}
-Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged. Since $\frac{1}{g_m}$ is usually small, $A_{vo}$ can be close to 1.
+\sssc{Darlington configuration}
+Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
 \sssc{Frequency response}
 A transistor amplifier's gain falls off at low frequency due to coupling capacitors and falls off at high frequency due to the internal capacitive effect of transistor. Typically, there is a finite band over which the gain is almost constant and a lower and a higher 3-dB frequencies $f_L$ and $f_H$, Usually, $f_L\ll f_H$, thus the (3-dB) bandwidth is approximately $f_H$.
 \end{document}
