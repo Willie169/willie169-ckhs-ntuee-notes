@@ -1193,7 +1193,7 @@ A technology was developed that permits the fabrication of both NMOS and PMOS tr
 \sssc{MOSFET amplifier}
 To operate MOSFET as an amplifier, it should be in the saturation region, and it's a transconductance amplifier by itself.
 \sssc{Voltage amplifier}
-To have a voltage output, ground source, flow current $i_D$ through a resistor $R_D$ between drain and a supply voltage $V_{DD}$, and take $v_{GS}$ as input and $v_{DS}$ as output, where for open circuit:
+To have a voltage output, ground source, flow current $i_D$ through a drain resistor $R_D$ between drain and a supply voltage $V_{DD}$, and take $v_{GS}$ as input and $v_{DS}$ as output, where for open circuit:
 \begin{itemize}
 \item Ideal:
 \[i_D=\frac{V_{DD}-v_{DS}}{R_D}=\frac{1}{2}k_n\qty(v_{GS}-V_t)^2\]
@@ -1531,7 +1531,7 @@ NPN symbol has arrow pointing out at emitter, while PNP symbol has arrow pointin
 \sssc{BJT amplifier}
 To operate BJT as an amplifier, it should be in the active region, and it's a current or transconductance amplifier by itself.
 \sssc{Voltage amplifier}
-To have a voltage output, ground emitter, flow current $i_C$ through a resistor $R_C$ between collector and a supply voltage $V_{CC}$, and take $v_{BE}$ as input and $v_{CE}$ as output, where for open circuit:
+To have a voltage output, ground emitter, flow current $i_C$ through a collector resistor $R_C$ between collector and a supply voltage $V_{CC}$, and take $v_{BE}$ as input and $v_{CE}$ as output, where for open circuit:
 \begin{itemize}
 \item Ideal:
 \[i_C=\frac{V_{CC}-v_{CE}}{R_C}=I_Se^{\frac{v_{BE}}{V_T}}\]
@@ -1914,7 +1914,36 @@ When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ t
 
 The CG amplifier has noninverting gain and very low input resistance that can cause the input signal to be severely attenuated and thus might not be a good voltage amplifier and has a good high-frequency performance.
 \sssc{Common-base (CB) amplifier}
+Connect the base terminal to ground, apply input voltage signal $v_i$ at the emitter terminal, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
+\[v_b=0\]
+\[v_e=v_i\]
+\[v_c=v_o\]
+\[v_{be}=-v_i\]
+\[i_c=-g_mv_i\]
+\begin{itemize}
+\itm Ideal:
+\[v_o=-i_cR_c=g_mR_cv_i\]
+\[A_{vo}=g_mR_c\]
+\[R_i=r_e\]
+\[R_o=R_c\]
+\item Early effect with finite output resistance $r_O$:
 TODO
+\[v_o=-i_{d,\text{CLM}}R_d=\frac{(1+g_mr_O)R_d}{r_O+R_d}v_i\]
+\[A_{vo}=\frac{(1+g_mr_O)R_d}{r_O+R_d}\]
+\[i_{d,\text{CLM}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
+\[R_i=\frac{r_O+R_d}{1+g_mr_O}\]
+\bpr
+\[i_{d,\text{CLM}}=g_mv_{gs}+\frac{v_o-v_i}{r_O}=-g_mv_i+\frac{v_o-v_i}{r_O}=-\frac{v_o}{R_d}\]
+\[v_o\qty(\frac{1}{R_d}+\frac1{r_O})=v_i\qty(g_m+\frac{1}{r_O})\]
+\[v_o=\frac{(1+g_mr_O)R_d}{r_O+R_d}v_i\]
+\[i_{d,\text{CLM}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
+\[R_i=\frac{v_i}{-i_{d,\text{CLM}}}=\frac{r_O+R_d}{1+g_mr_O}\]
+\epr
+\[R_o=R_d\parallel r_O\]
+\end{itemize}
+When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
+
+The CG amplifier has noninverting gain and very low input resistance that can cause the input signal to be severely attenuated and thus might not be a good voltage amplifier and has a good high-frequency performance.
 \sssc{Common-drain (CD) amplifier or source follower}
 Connect the drain terminal to ground, apply input voltage signal $v_i$ between the gate terminal and ground, connect the source terminal and ground through the load resistance $R_L$, and take the output voltage signal $v_o$ between the source terminal and ground.
 \[v_g=v_i\]
@@ -1949,6 +1978,4 @@ Since $R_i=\infty$, overall gain considering source resistance of the input is u
 If connect $v_i$ directly to $v_o$, source resistance in $v_i$ will cause a severe attenuation of the signal. Thus we need an amplifier with near unity voltage gain and very large input resistance and low output resistance. This is where CD amplifier suits. It's used as unity-gain voltage buffer and output stage in a multistage amplifier.
 \sssc{Frequency response}
 A transistor amplifier's gain falls off at low frequency due to coupling capacitors and falls off at high frequency due to the internal capacitive effect of transistor. Typically, there is a finite band over which the gain is almost constant and a lower and a higher 3-dB frequencies $f_L$ and $f_H$, Usually, $f_L\ll f_H$, thus the (3-dB) bandwidth is approximately $f_H$.
-
-
 \end{document}
