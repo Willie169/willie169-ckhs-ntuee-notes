@@ -2037,30 +2037,26 @@ Darlington configuration is an enhancement of the emitter follower and contains 
 \item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
 \item To lower dissipated power, low power-supply voltages are used.
 \eit
-\sssc{Current-steering circuit}
-A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
 \ssc{MOS current mirror}
 \sssc{MOS current mirror}
-Two NMOS transistors $Q_1,Q_2$ in saturation mode with same $k'_n$ and $V_t$ without channel-length modulation are used to mirror a reference current $I_R$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_R$ to the drain terminal of $Q_1$ ($I_R$ directed into the drain terminal), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal O. Denote the variables of $Q_1,Q_2$ with subscripts $1,2$ if differ.
+An input NMOS transistor $Q$ and one (or more with same connections) output transistors $Q_2$ all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Denote the variables of $Q$ with no subscript and $Q_2$ with subscripts $_2$. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q$ ($I_{\tx{REF}}=I_D$), connect the drain and gate terminals of $Q$, connect the gate terminals of $Q,Q_2$, connect the source terminals of both $Q,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal. The transistors are assumed to have the same $k'_n$ if not otherwise specified.
 \sssc{DC analysis}
-The output current $I_O$ directed into O is
-\[I_O=\frac{\flatfrac{W_2}{L_2}}{\flatfrac{W_1}{L_1}}I_R\]
-This can be used as a constant current source.
+Output current:
+\[I_{D2}=\frac{k_{n2}}{k_n}I_{\tx{REF}}\]
+This can be used as a constant current source. When it's positive, it's called current sink.
 \bpr
-\[I_{D1}=I_R=\frac{1}{2}k'_n\frac{W_1}{L_1}(V_{GS}-V_t)^2\]
-\[I_{D2}=I_O=\frac{1}{2}k'_n\frac{W_2}{L_2}(V_{GS}-V_t)^2\]
+\[I_D=I_{\tx{REF}}=\frac{1}{2}k_n(V_{GS}-V_t)^2\]
+\[I_{D2}=\frac{1}{2}k_{n2}(V_{GS}-V_t)^2\]
 \epr
-To make sure $Q_2$ operate in saturation mode, $V_O\ge V_{GS}-V_t$ is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
-
-There can be multiple transistors all connected the same as $Q_2$ to have multiple outputs.
+To make sure $Q_2$ operate in saturation mode,
+\[V_{DS2}\ge V_{GS}-V_t\]
+is required. The minimum $V_{DS2}$ required for its proper operation is denoted $V_{CS\tx{min}}$.
 
 Channel-length modulation can have a significant effect:
-\[r_{O2}=\frac{V_{A2}}{I_O}\]
+\[r_{O2}=\frac{V_{A2}}{I_{D2}}\]
 We take the approximation:
-\[I_{O,\tx{CLM}}\approx I_O+\frac{V_O-V_{GS}}{r_{O2}}=I_O\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
-We typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
-\sssc{MOS current-steering circuit}
-A current-steering circuit
+\[I_{D2,\tx{CLM}}\approx I_{D2}+\frac{V_O-V_{GS}}{r_{O2}}=I_{D2}\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
+Thus, we typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
 
 
 \end{document}
