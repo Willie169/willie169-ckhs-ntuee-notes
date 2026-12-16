@@ -1343,7 +1343,7 @@ When a resistance is connected between S and ground, T-equivalent circuit model 
 \item For a given bias point, $g_m$ is proportional to $k_n$, which is proportional to $\frac{W}{L}$ for a given $k'_n$.
 \item For a given MOSFET, $g_m$ is proportional to $V_{OV}$. Thus, we can increase $g_m$ by biasing the device at a large $V_{GS}$. However, this reduces the allowable signal swing at the drain.
 \item For a given MOSFET, $g_m$ is proportional to the square root of the bias current.
-\item For a given $k'_n$ and bias current $I_D$, $g_m$ is proportional to $\sqrt{\frac{W}{L}}$. For a typical MOSFET, $k'_n$ is 500 \textmu{}A/V$^2$ and $I_D=0.2$ mA, at which $\sqrt{2k_n'I_D}$ is about 0.45 mA/V.
+\item For a given $k'_n$ and bias current $I_D$, $g_m$ is proportional to $\sqrt{\frac{W}{L}}$. For a typical MOSFET, $k'_n$ is 500 \textmu{}A/V$^2$ and $I_D=0.2$ mA, at which $\sqrt{2k'_nI_D}$ is about 0.45 mA/V.
 \end{itemize}
 \sct{Bipolar Junction Transistor (BJT)}
 \ssc{Bipolar Junction Transistor (BJT)}
@@ -1663,7 +1663,7 @@ When a resistance is connected between E and ground, T-equivalent circuit model 
 NPN BJT and NMOS, and PNP BJT and PMOS, have the same small-signal model with the correspondence B and G, C and D, and E and S except that the resistance that is $\frac{1}{g_m}$ in MOS is $r_e$ in BJT, and current into B is nonzero while current into G is.
 \sssc{Internal capacitive effect}
 An NPN has two important intrinsic junction capacitance: base-emitter junction capacitance $C_{\pi}$ and base-collector junction capacitance $C_{\mu}$.
-\sct{Transistor amplifier}
+\sct{Transistor amplifiers}
 \ssc{Biasing transistor}
 \sssc{Voltage gain and allowable signal swing}
 \bit
@@ -2026,7 +2026,36 @@ $v_o$ can be obtained from the voltage divider.
 \[\lim_{R_L\to\infty}i_{e,\text{Early}}=\frac{1}{r_e+r_O}v_i\]
 \[\lim_{R_L\to\infty}R_o=r_e\parallel r_O\]
 \end{itemize}
-\ssc{TODO}
 \sssc{Darlington configuration}
 Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
+\ssc{IC design philosophy}
+\bit
+\item Chip area is a major concern.
+\item Due to chip-area considerations, transistors are preferred to resistors. Thus, constant current sources implemented with transistors are often used to replace resistors.
+\item IC designer has the freedom to specify transistor dimensions, i.e., $W,L$ of MOSFET and area of BEJ and BCJ of BJT. Dimensions of 10-nm order of magnitude can be made. Arrays of transistors can be made to have relative precise ratios of ratios.
+\item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
+\item To lower dissipated power, low power-supply voltages are used.
+\eit
+\ssc{MOS current mirror}
+\sssc{MOS current mirror}
+Two NMOS transistors $Q_1,Q_2$ in saturation mode with same $k'_n$ and $V_t$ without channel-length modulation are used to mirror a reference current $I_R$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_R$ to the drain terminal of $Q_1$ ($I_R$ directed into the drain terminal), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal O. Denote the variables of $Q_1,Q_2$ with subscripts $1,2$ if differ.
+\sssc{DC analysis}
+The output current $I_O$ directed into O is
+\[I_O=\frac{\flatfrac{W_2}{L_2}}{\flatfrac{W_1}{L_1}}I_R\]
+This can be used as a constant current source.
+\bpr
+\[I_{D1}=I_R=\frac{1}{2}k'_n\frac{W_1}{L_1}(V_{GS}-V_t)^2\]
+\[I_{D2}=I_O=\frac{1}{2}k'_n\frac{W_2}{L_2}(V_{GS}-V_t)^2\]
+\epr
+To make sure $Q_2$ operate in saturation mode, $V_O\ge V_{GS}-V_t$ is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
+
+Channel-length modulation can have a significant effect:
+\[r_{O2}=\frac{V_{A2}}{I_O}\]
+We take the approximation:
+\[I_{O,\tx{CLM}}\approx I_O+\frac{V_O-V_{GS}}{r_{O2}}=I_O\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
+We typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
+\sssc{MOS current-steering circuit}
+A current-steering circuit
+
+
 \end{document}
