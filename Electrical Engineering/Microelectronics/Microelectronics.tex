@@ -7,21 +7,19 @@
 \titletocdoc
 \ch{Microelectronics}
 \sct{Signal and Amplifier}
-\ssc{Signal}
+\ssc{Signals, dc analysis, and small-signal analysis}
 \sssc{Signal}
 A signal is a function that conveys information about a phenomenon. Signal processing is usually most conveniently performed by electronic systems on voltage or current signals, especially the former. Only voltage and current signals are studied here.
 \sssc{Signal source}
 A signal source is typically represented in the Thévenin form, a voltage source in a series connection with a resistance, or the Norton form, a current source in a parallel connection with a resistance.
-\sssc{Cascade}
-Output of a component as the input of another.
 \sssc{Transducer}
 A transducer is a device that convert a signal to a voltage or current signal or vice versa.
 \sssc{Signal processing}
 Signal processing includes analog signal processing (ASP), analog-to-digital converter (ADC), digital signal processor (DSP), digital-to-analog converter (DAC), amplifier, etc.
-\sssc{Gain-bandwidth product (GBW, GBWP, GBP, or GB)}
-For an amplifier with a finite band over which the gain is almost constant, the product of the gain magnitude and the (3-dB) bandwidth, called gain-bandwidth product (GBW, GBWP, GBP, or GB), is a figure of merit for the amplifier that is often specified in the data sheet.
 \sssc{Differential and common-mode signal}
 For two input signals, the differential signal is the difference between them, and the common-mode signal (DC signal) is the algebraic average of them.
+\sssc{Cascade}
+Output of a component as the input of another.
 \sssc{Operating point, operation point, Q-point, quiescent point, or bias point}
 The steady-state dc signals that an electronic component processing time-varying signals is set to operate around is called bias point $Q$. Voltage and current at the bias point is called bias or dc (voltage and current) and can be denoted for bias point $Q$ by adding a subscript $Q$. A bias circuit is a portion of the device's circuit that supplies this steady current or voltage. A component in the bias circuit is called biasing. The total signal is the bias signal plus a time-varying signal.
 \sssc{Time-varying signal or ac signal}
@@ -36,8 +34,6 @@ The time-varying signal is the total signal minus the dc signal at the bias poin
 Their relation is
 \[i_C(t)=i_c(t)+I_C\]
 \[i_c(t)=I_c\sin(\omega t+\varphi)\]
-\sssc{Coupling capacitor}
-To prevent the dc component of signal source, amplifier bias point, and the dc component of load circuit from disturbing each other, we add a capacitor $C_{C1}$ between input signal and AC input terminal of the amplifier and a capacitor $C_{C2}$ between load and AC output terminal of the amplifier. The capacitors must be large enough to approximate a short circuit at all signal frequencies of interest and are called coupling capacitor. And the amplifier is called capacitively coupled amplifier.
 \sssc{Procedure of solving for the small-signal response of a device at a bias point}
 \begin{itemize}
 \item Eliminate the signal source and determine the dc bias point.
@@ -171,8 +167,6 @@ The DC power delivered is the sum of power from the positive and negative power 
 Suppose input and output signals have power $P_I$ and $P_L$.
 \[P_{DC}+P_I=P_L+P_{\tx{dissipated}}\]
 where $P_{\tx{dissipated}}$ is the power dissipated.
-\sssc{Classification based on frequency response}
-A band-pass amplifier is also called tuned amplifier. A low-pass amplifier is also called DC amplifier. A amplifier directly coupled with a coupling capacitor, called capacitively coupled, is called AC amplifier.
 \sssc{Power gain}
 In Laplace domain, for an amplifier with gain $A=\frac{V_o}{V_i}$ and output impedance $Z_o$ driving a load impedance $Z_L$, the output voltage appears across the load $V_L$ is:
 \[V_L=V_o\frac{Z_L}{Z_o+Z_L},\]
@@ -184,6 +178,15 @@ In Laplace domain, for an amplifier with input impedance $Z_i$, the power input 
 \[P_i=\frac{V_i^{\pht{i}2}}{Z_i}\]
 For an amplifier with gain $A$, input impedance $Z_i$, and output impedance $Z_o$ driving a load impedance $Z_L$, the power gain (Laplace domain) is:
 \[G_P=\frac{P_L}{P_i}=A_L^{\pht{L}2}\frac{Z_i}{Z_L}=\frac{Z_iZ_L}{\qty(Z_o+Z_L)^2}\]
+\ssc{Frequency response}
+\sssc{Coupling capacitor}
+To prevent the dc component of signal source, device bias point, and the dc component of load circuit from disturbing each other, we add a capacitor $C_{C1}$ between input signal and AC input terminal of the device and a capacitor $C_{C2}$ between load and AC output terminal of the device. The capacitors must be large enough to approximate a short circuit at all signal frequencies of interest and are called coupling capacitor. And the device is called capacitively coupled device.
+\sssc{Gain-bandwidth product (GBW, GBWP, GBP, or GB)}
+For an amplifier with a finite band over which the gain is almost constant, the product of the gain magnitude and the (3-dB) bandwidth, called gain-bandwidth product (GBW, GBWP, GBP, or GB), is a figure of merit for the amplifier that is often specified in the data sheet.
+\sssc{Frequency response}
+Typically, an amplifier's gain falls off at low frequency due to coupling capacitors and falls off at high frequency due to the internal capacitive effect. Typically, there is a finite band over which the gain is almost constant and a lower and a higher 3-dB frequencies $f_L$ and $f_H$, Usually, $f_L\ll f_H$, thus the (3-dB) bandwidth is approximately $f_H$.
+\sssc{Classification based on frequency response}
+A band-pass amplifier is also called tuned amplifier. A low-pass amplifier is also called DC amplifier. A amplifier directly coupled with a coupling capacitor, called capacitively coupled, is called AC amplifier.
 \sssc{Miller effect}
 Suppose an impedance $Z$ and a voltage amplifier amplifier with gain $A_v$ are in parallel between input $v_i$ and output $v_o$. Use Laplace domain, the current through $Z$ from $v_i$ to $v_o$ is
 \[I_Z=\frac{V_i-V_o}{Z}=\frac{V_i}{Z}(1-A_v)\]
@@ -1756,7 +1759,7 @@ To make $I_E$ insensitive to variation of $\beta$, we need to select $R_C\gg\fra
 The feedback connection provides negative feedback which stabilize the bias current $I_D$/$I_C$: As $I_D$/$I_C$ increases, $V_{GS}$/$V_{BE}$ will have to decrease because $V_{DD}$/$V_{CC}$ and $R_D$/$\frac{R_C(\beta+1)+R_B}{\beta}$ are constants, which in turn results in a decrease in $I_D$/$I_C$.
 \sssc{Biasing NMOS by constant drain current}
 Connect the source terminal to a constant current source that enforces $I_D$, possibly through any finite resistance that the ac configuration wants. This way, $I_D$ can't be changed.
-\ssc{Basic transistor amplifiers}
+\ssc{Single-transistor amplifiers}
 \sssc{General}
 In the definition of each configurations, signals are AC signal and ground means AC ground. Biasing are dealt separately, independent from what type of amplifier it is.
 
@@ -2022,8 +2025,9 @@ $v_o$ can be obtained from the voltage divider.
 \[\lim_{R_L\to\infty}i_{e,\text{Early}}=\frac{1}{r_e+r_O}v_i\]
 \[\lim_{R_L\to\infty}R_o=r_e\parallel r_O\]
 \end{itemize}
+
+
+
 \sssc{Darlington configuration}
 Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
-\sssc{Frequency response}
-A transistor amplifier's gain falls off at low frequency due to coupling capacitors and falls off at high frequency due to the internal capacitive effect of transistor. Typically, there is a finite band over which the gain is almost constant and a lower and a higher 3-dB frequencies $f_L$ and $f_H$, Usually, $f_L\ll f_H$, thus the (3-dB) bandwidth is approximately $f_H$.
 \end{document}
