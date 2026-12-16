@@ -2028,6 +2028,35 @@ $v_o$ can be obtained from the voltage divider.
 \end{itemize}
 \sssc{Darlington configuration}
 Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
+\ssc{MOS current mirror}
+\sssc{MOS current mirror}
+An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$. The transistors are assumed to have the same $k'_n$ if not otherwise specified.
+\sssc{DC analysis}
+Output current:
+\[I_O=I_{D2}=\frac{k_{n2}}{k_{n1}}I_{\tx{REF}}\]
+This can be used as a constant current source. When it's positive, it's called current sink.
+\bpr
+\[I_{D1}=I_{\tx{REF}}=\frac{1}{2}k_{n1}(V_{GS}-V_t)^2\]
+\[I_{D2}=I_O=\frac{1}{2}k_{n2}(V_{GS}-V_t)^2\]
+\epr
+To make sure $Q_2$ operate in saturation mode,
+\[V_O=V_{D2S}\ge V_{GS}-V_t\]
+is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
+
+Channel-length modulation can have a significant effect:
+\[r_{O2}=\frac{V_{A2}}{I_{D2}}\]
+We take the approximation:
+\[I_{O,\tx{CLM}}\approx I_O+\frac{V_O-V_{GS}}{r_{O2}}=I_O\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
+Thus, we typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
+\sssc{Small-signal analysis}
+Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$ from ground to D$_1$, resistance $\frac{1}{g_{m1}}$, from D$_1$ to ground, $r_{O1}$ (if with channel-length modulation) from D$_1$ to ground, VCCS from D$_2$ to ground enforcing $i_{d2}=g_{m2}v_{gs}$, and $r_{O2}$ (if with channel-length modulation) from D$_2$ to ground. Thus
+\[R_i=\frac{1}{g_{m1}}\parallel r_{O1}\]
+\[v_{gs}=\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
+\[i_o=i_{d2}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
+\[R_o=r_{O2}\]
+\[v_o=i_or_{O2}=g_{m2}r_{O2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
+Short-circuit current gain is:
+\[A_{is}=\frac{i_o}{i_i}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})=\frac{g_{m2}}{g_{m1}}{1+\frac{1}{g_{m1}r_{O1}}}\]
 \ssc{IC design philosophy}
 \sssc{IC design philosophy}
 \bit
@@ -2037,26 +2066,6 @@ Darlington configuration is an enhancement of the emitter follower and contains 
 \item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
 \item To lower dissipated power, low power-supply voltages are used.
 \eit
-\ssc{MOS current mirror}
-\sssc{MOS current mirror}
-An input NMOS transistor $Q$ and one (or more with same connections) output transistors $Q_2$ all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Denote the variables of $Q$ with no subscript and $Q_2$ with subscripts $_2$. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q$ ($I_{\tx{REF}}=I_D$), connect the drain and gate terminals of $Q$, connect the gate terminals of $Q,Q_2$, connect the source terminals of both $Q,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal. The transistors are assumed to have the same $k'_n$ if not otherwise specified.
-\sssc{DC analysis}
-Output current:
-\[I_{D2}=\frac{k_{n2}}{k_n}I_{\tx{REF}}\]
-This can be used as a constant current source. When it's positive, it's called current sink.
-\bpr
-\[I_D=I_{\tx{REF}}=\frac{1}{2}k_n(V_{GS}-V_t)^2\]
-\[I_{D2}=\frac{1}{2}k_{n2}(V_{GS}-V_t)^2\]
-\epr
-To make sure $Q_2$ operate in saturation mode,
-\[V_{DS2}\ge V_{GS}-V_t\]
-is required. The minimum $V_{DS2}$ required for its proper operation is denoted $V_{CS\tx{min}}$.
-
-Channel-length modulation can have a significant effect:
-\[r_{O2}=\frac{V_{A2}}{I_{D2}}\]
-We take the approximation:
-\[I_{D2,\tx{CLM}}\approx I_{D2}+\frac{V_O-V_{GS}}{r_{O2}}=I_{D2}\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
-Thus, we typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
 
 
 \end{document}
