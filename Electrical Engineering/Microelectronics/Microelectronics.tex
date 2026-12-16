@@ -2029,6 +2029,7 @@ $v_o$ can be obtained from the voltage divider.
 \sssc{Darlington configuration}
 Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
 \ssc{IC design philosophy}
+\sssc{IC design philosophy}
 \bit
 \item Chip area is a major concern.
 \item Due to chip-area considerations, transistors are preferred to resistors. Thus, constant current sources implemented with transistors are often used to replace resistors.
@@ -2036,6 +2037,8 @@ Darlington configuration is an enhancement of the emitter follower and contains 
 \item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
 \item To lower dissipated power, low power-supply voltages are used.
 \eit
+\sssc{Current-steering circuit}
+A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
 \ssc{MOS current mirror}
 \sssc{MOS current mirror}
 Two NMOS transistors $Q_1,Q_2$ in saturation mode with same $k'_n$ and $V_t$ without channel-length modulation are used to mirror a reference current $I_R$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_R$ to the drain terminal of $Q_1$ ($I_R$ directed into the drain terminal), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal O. Denote the variables of $Q_1,Q_2$ with subscripts $1,2$ if differ.
@@ -2048,6 +2051,8 @@ This can be used as a constant current source.
 \[I_{D2}=I_O=\frac{1}{2}k'_n\frac{W_2}{L_2}(V_{GS}-V_t)^2\]
 \epr
 To make sure $Q_2$ operate in saturation mode, $V_O\ge V_{GS}-V_t$ is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
+
+There can be multiple transistors all connected the same as $Q_2$ to have multiple outputs.
 
 Channel-length modulation can have a significant effect:
 \[r_{O2}=\frac{V_{A2}}{I_O}\]
