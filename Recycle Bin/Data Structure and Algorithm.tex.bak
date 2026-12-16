@@ -53,3 +53,36 @@ and assign $c$ to $z$ and continue the loop;
 \item assign $c$ to $z$.
 \end{enumerate}
 The time complexity is $O(\log n)$.
+
+
+
+
+\ssc{Dijkstra's algorithm}
+\sssc{Algorithm}
+Dijkstra's algorithm is a greedy graph algorithm that finds the shortest paths from a given single source vertex to every other vertex in a connected weighted directed or undirected graph, provided that all edge weights are non-negative. Let the graph be $\calG=(\calV,\calE)$ with weights $w(e)\ge0$ for every edge $e\in\calE$, $V=|\calV|$, $E=|\calE|$, and the source vertex be $s$. We want to find the shortest path
+\[\delta(s,v)=\min_{P\colon s\to v}\sum_{e\in P}w(e)\]
+for every $v\in\calV$.
+
+We maintain $d[v]$ for every $v\in\calV$ storing the currently known shortest distance from $s\to v$ with $O(1)$ access given $v$, and utilize a min-priority queue $pq$ of vertices with priorities the distance of it when pushed.
+
+Initially, set $d[s]=0$ and for every $v\ne s$, $d[v]=\infty$, and push $s$ to $pq$ with priority 0. And then iteratively until $pq$ is empty do:
+\ben
+\item pop $pq$ and assign to vertex $u$ and priority $du$;
+\item iterate over every edge $e$ from $u$ to adjacent vertex $v$: if $d[v]>d[u]+w(e)$, assign $d[u]+w(e)$ to $d[v]$ and decrease key $v$ in $pq$ to priority $d[v]$.
+\een
+Now, $d[v]$ is the shortest distance from $s$ to $v$ for every $v\in\calV$.
+
+Lazy implementation: if the priority queue doesn't support decrease key, iteratively until $pq$ is empty do:
+\ben
+\item pop $pq$ and assign to vertex $u$ and priority $du$;
+\item if $du\ne d[u]$, continue the loop;
+\item iterate over every edge $e$ from $u$ to adjacent vertex $v$: if $d[v]>d[u]+w(e)$, assign $d[u]+w(e)$ to $d[v]$ and push $v$ to $pq$ with priority $d[v]$.
+\een
+Now, $d[v]$ is the shortest distance from $s$ to $v$ for every $v\in\calV$.
+\sssc{Time complexities with different heaps}
+The time complexity is $O((V+E)\log V)$ for binary heap and binomial heap (with or without minimum pointer), and $O(V\log V+E)$ for Fibonacci heap.
+\bpr
+TODO
+\epr
+\sssc{Space complexity}
+TODO: normal and lazy
