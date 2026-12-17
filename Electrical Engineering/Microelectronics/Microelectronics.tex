@@ -1791,6 +1791,15 @@ $A_v$ is the negation of total resistance on drain $R_d$ divided by total resist
 \[R_o=R_d\parallel r_O\]
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
+
+The CS amplifier has:
+\bit
+\item inverting gain,
+\item high magnitude of open-circuit voltage gain,
+\item a moderate to high output resistance (k to 10k Ohm order of magnitude), and
+\item limited bandwidth,
+\eit
+and is one of the most widely used amplifier and often used with a number of stages in cascade.
 \sssc{Common-source (CS) amplifier with a source resistance}
 Replace the connection between source and ground of CS amplifier with a source resistance $R_s$.
 \[v_g=v_i\]
@@ -1831,15 +1840,6 @@ Set $v_i=0$ and apply a test voltage at $v_o$.
 \epr
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain. Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged.
-\sssc{Properties of common-source (CS) amplifier}
-The common-source amplifier (with or without source resistance) has:
-\bit
-\item inverting gain,
-\item high magnitude of open-circuit voltage gain,
-\item a moderate to high output resistance (k to 10k Ohm order of magnitude), and
-\item limited bandwidth,
-\eit
-and is one of the most widely used amplifier and often used with a number of stages in cascade.
 \sssc{Common-emitter (CE) amplifier}
 Connect the emitter terminal to ground, apply input voltage signal $v_i$ between the base terminal and ground, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
 \[v_e=0\]
@@ -1889,7 +1889,7 @@ Ideal:
 \[A_v=-\frac{g_mr_eR_c}{r_e+R_e}=-\frac{g_mR_c}{1+\frac{R_e}{r_e}}\]
 \[R_o=R_c\]
 When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
-\sssc{Properties of common-emitter (CE) amplifier with emitter resistance}
+
 Let
 \[\gamma=1+\frac{R_e}{r_e}\]
 which, when taking $\alpha\approx1$, is
@@ -1934,13 +1934,30 @@ The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of th
 \[R_i=\frac{v_i}{-i_{d,\text{CLM}}}=\frac{r_O+R_d}{1+g_mr_O}\]
 \epr
 \[R_o=R_d\parallel r_O\]
+If we take the approximation $g_mr_O\gg1$,
+\[R_i=\frac{r_O+R_d}{1+g_mr_O}\approx\frac{r_O+R_d}{g_mr_O}=\frac{1}{g_m}+\frac{R_d}{g_mr_O}\]
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain.
 
+We additionally consider short-circuit current gain $A_i$ when input into source is instead current signal $i_i$, source is additionally connected to ground through a resistance $R_s$, and $R_d=0$. Assume channel-length modulation with finite output resistance $r_O$. Input resistance is the same as voltage amplifier above.
+\[i_i-i_o=\frac{v_i}{R_s}\]
+\[i_o=-i_{d,\tx{CLM}}=\qty(g_m+\frac{1}{r_O})v_i\]
+\[i_i=\qty(g_m+\frac{1}{r_O}+\frac{1}{R_s})v_i\]
+\[A_i=\frac{1+\frac{1}{g_mr_O}}{1+\frac{1}{g_mr_O}+\frac{1}{g_mR_s}}\]
+\[R_o=g_mr_OR_s+r_O+R_s\]
+\bpr
+\[v_s=-i_oR_s\]
+\[i_o=g_mv_s+\frac{v_s-v_o}{r_O}=-g_mR_si_o-\frac{R_s}{r_O}i_o-\frac{v_o}{r_O}\]
+\[R_o=\frac{v_o}{-i_o}=\qty(1+g_mR_s+\frac{R_s}{r_O})r_O=g_mr_OR_s+r_O+R_s\]
+\epr
+If we take the approximation $g_mr_O\gg1,g_mR_s\gg1$,
+\[A_i=1\]
+\[R_o=g_mr_OR_s\]
 Body effect: In CG amplifier, body can't be connected to source, $i_d$ becomes
 \[i_d=g_mv_{gs}+g_{mb}v_{bs}\]
 We instead connect body to gate, making:
 \[i_d=(g_m+g_{mb})v_{gs}=g_m(1+\chi)v_{gs}\]
+The CG amplifier has noninverting gain and very low input resistance, which can cause the input signal to be severely attenuated and thus might not be a good voltage amplifier. However, it has a very good high-frequency performance because $1-A_v$ is small and Miller effect is suppressed, a high output resistance, and near unity current gain, and thus is a good current buffer.
 \sssc{Common-base (CB) amplifier}
 Connect the base terminal to ground, apply input voltage signal $v_i$ at the emitter terminal, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
 \[v_b=0\]
@@ -1956,8 +1973,6 @@ Ideal:
 \[R_i=r_e\]
 \[R_o=R_c\]
 When a load resistance $R_L$ is applied, replace $R_c$ with $R_c\parallel R_L$ to obtain closed-loop gain.
-\sssc{Properties of common-gate (CG) and common-base (CB) amplifiers}
-The CG and CB amplifiers have noninverting gain and very low input resistance that can cause the input signal to be severely attenuated and thus might not be a good voltage amplifier. However, they have a very good high-frequency performance because $1-A_v$ is small and Miller effect is suppressed.
 \sssc{Common-drain (CD) amplifier or source follower}
 Connect the drain terminal to ground, apply input voltage signal $v_i$ between the gate terminal and ground, connect the source terminal to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the source terminal and ground.
 \[v_g=v_i\]
