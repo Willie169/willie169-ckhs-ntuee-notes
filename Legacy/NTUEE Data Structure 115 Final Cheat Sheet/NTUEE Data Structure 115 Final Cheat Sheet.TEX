@@ -30,9 +30,13 @@ breakatwhitespace=false
 \temdoc
 \fontsize{5pt}{6pt}\selectfont
 \begin{multicols}{7}
-\sct{Tree}
-\ssc{Tree}
-\sssc{Tree}
+
+\tb{Tree}
+
+\tb{Tree}
+
+\tb{Tree}
+
 A tree is an abstract data type (ADT) of a set of nodes.
 
 A relationship between two nodes $i,j$ is defined with
@@ -45,7 +49,9 @@ and it is called that there exists an edge or pointer from $j$ to $i$. A node ca
 If not empty, a tree is recursively defined as a distinguished node $r$ called root and zero or more nonempty trees called subtrees, where the root of each substree is a child of $r$.
 
 A node contains one or more elements, also called keys or items. For many types of tree, however, a node contains exactly one element. This is assumed unless otherwise specified and thus node is often used interchangeably with its element.
-\sssc{Terminology}
+
+\tb{Terminology}
+
 \begin{itemize}
 \item Siblings: Nodes sharing the same parent are called siblings. Children of a node are defined with a left-to-right indices. The children whose indices differ by 1 are called adjacent.
 \item Leaf: A node with no children is called a leaf.
@@ -61,49 +67,81 @@ A node contains one or more elements, also called keys or items. For many types 
 \item Path: An ordered set of edges where for $i$th and $(i+1)$th edges, either the child of $i$ is the parent of $i+1$ for all $i$, or the child of $i+1$ is the parent of $i$ for all $i$.
 \item Degree: The degree of a node is the number of children of it.
 \end{itemize}
-\sssc{Tree representation}
+
+\tb{Tree representation}
+
 A representation of tree where each pair of parent and child is connected with a edge. This is used unless otherwise specified.
-\sssc{Left child, right sibling (LCRS) representation}
+
+\tb{Left child, right sibling (LCRS) representation}
+
 A representation of tree where each internal node and its leftmost child is connected with a edge, and each sibling that is not the leftmost one is called to the sibling at its left.
-\sssc{Skewed}
+
+\tb{Skewed}
+
 A tree whose every level contains only one node is called skewed.
-\ssc{$n$-ary tree}
-\sssc{$n$-ary tree}
+
+\tb{$n$-ary tree}
+
+\tb{$n$-ary tree}
+
 A tree in which no node can have more than $n$ children is called an $n$-ary tree. A child is indexed into one and only one integer in $[1,n]$ even if its parent has less than $n$ children.
-\sssc{Full, proper, or plane}
+
+\tb{Full, proper, or plane}
+
 An $n$-ary tree where each internal node has exactly $n$ children is called full, proper, or plane.
-\sssc{Filled}
+
+\tb{Filled}
+
 A level of depth $k\in\bbN$ of an $n$-ary tree is called filled iff each node in the level of depth $k-1$ has exactly $n$ children. The level of depth 0 is called filled iff the tree is nonempty.
-\sssc{Complete}
+
+\tb{Complete}
+
 An $n$-ary tree where every level, except possibly the last, is filled and whose nodes in the last level are as far left as possible, is called complete.
 
 A complete $n$-ary tree is indexed from top to bottom and then from left to right, with the root as node $1$.
-\sssc{Perfect}
+
+\tb{Perfect}
+
 A complete $n$-ary tree where all leaves are of the same depth is called perfect.
 
 The number of nodes in a perfect $n$-ary tree with height $h$ is
 \[\sum_{j=0}^{h-1}n^j=\frac{n^h-1}{n-1}\]
-\ssc{Binary tree}
-\sssc{Binary tree}
+
+\tb{Binary tree}
+
+\tb{Binary tree}
+
 In a binary tree, the two possible children of a node $x$ are called left child, denoted $x.\operatorname{left}$, and right child, denoted $x.\operatorname{right}$. A child is either left or right but not both even if it has no sibling. The subtrees rooted at left child and right child of a node $x$ are called left subtree and right subtree of $x$ and denoted $\operatorname{left}(x)$ and $\operatorname{right}(x)$ respectively.
-\sssc{Complete binary tree}
+
+\tb{Complete binary tree}
+
 For a complete binary tree with $n$ nodes:
 \begin{itemize}
 \item Parent of node $i$ is node $\floor{\frac{i}{2}}$ for all integers $i>1$.
 \item The left child of node $i$ is $2i+1$ for all integers $i\le\frac{n-1}{2}$.
 \item The right child of node $i$ is $2i$ for all integers $i\le\frac{n}{2}$.
 \end{itemize}
-\sssc{Perfect binary tree}
+
+\tb{Perfect binary tree}
+
 A perfect binary tree with height $h$ has $2^h-1$ nodes.
-\sssc{Balanced tree}
+
+\tb{Balanced tree}
+
 A type of binary tree with height $O(\log n)$ where $n$ is the number of nodes is called balanced.
-\sssc{Balance factor (bf)}
+
+\tb{Balance factor (bf)}
+
 The height of the left subtree minus the height of the right subtree of a node in a binary tree is called the balance factor of the node.
-\sssc{Left-skewed and right-skewed}
+
+\tb{Left-skewed and right-skewed}
+
 A binary tree whose every internal node has left child and does not have right child is called left-skewed.
 
 A binary tree whose every internal node has right child and does not have left child is called right-skewed.
-\sssc{(Simple) rotation}
+
+\tb{(Simple) rotation}
+
 A (simple) rotation on an edge between a node $p$ and its child $x$, also called on $p,x$, rooted at $p$, or on $p$, and with $p$ called root and $x$ called pivot of the rotation, is a tree operation on BST and has the following two symmetric variants:
 \begin{itemize}
 \item Right rotation: This is done when $x$ is a left child of $p$. We perform the following assignments:
@@ -113,7 +151,9 @@ A (simple) rotation on an edge between a node $p$ and its child $x$, also called
 \[p.\operatorname{right}=x.\operatorname{left}\]
 \[x.\operatorname{left}=p\]
 \end{itemize}
-\sssc{Triangle and line configurations}
+
+\tb{Triangle and line configurations}
+
 Let $x$ be a node, $p$ be the parent of $x$, and $g$ be the parent of $p$. Their configuration has the following 4 cases:
 \begin{itemize}
 \item LL (left-left) line configuration: $p$ is a left child of $g$ and $x$ is left child of $p$;
@@ -121,7 +161,9 @@ Let $x$ be a node, $p$ be the parent of $x$, and $g$ be the parent of $p$. Their
 \item LR (left-right) triangle configuration: $p$ is a left child of $g$ and $x$ is right child of $p$;
 \item RL (right-left) triangle configuration: $p$ is a right child of $g$ and $x$ is a left child of $p$.
 \end{itemize}
-\sssc{Double rotation}
+
+\tb{Double rotation}
+
 A double rotation on $g,p,x$ forming a triangle configuration, also called on $g$ or rooted at $g$ and with $x$ called pivot of the rotation is:
 \begin{itemize}
 \item LR case / Left-then-right double rotation: If $g,p,x$ form a LR triangle configuration, we perform a left rotation on the edge between $p$ and $x$ and then a right rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
@@ -135,21 +177,33 @@ A double rotation on $g,p,x$ forming a triangle configuration, also called on $g
 \[g.\operatorname{right}=x.\operatorname{left}\]
 \[x.\operatorname{left}=g\]
 \end{itemize}
-\ssc{Tree traversal}
+
+\tb{Tree traversal}
+
 They are defined recursively. Suppose the current node is $c$. Start from the root.
-\sssc{Preorder traversal}
+
+\tb{Preorder traversal}
+
 First visit $c$, and then visit the subtrees of $c$ from left to right.
-\sssc{Postorder traversal}
+
+\tb{Postorder traversal}
+
 Visit the subtrees of $c$ from left to right, and finally visit $c$.
-\sssc{Inorder traversal (binary tree)}
+
+\tb{Inorder traversal (binary tree)}
+
 First visit the left subtree of $c$, and then visit $c$, and then visit the right subtree of $c$.
-\sssc{Full binary tree with distinct values can be uniquely determined by its preorder and postorder traversals}
+
+\tb{Full binary tree with distinct values can be uniquely determined by its preorder and postorder traversals}
+
 A full binary tree with distinct values can be uniquely determined by its preorder and postorder traversals.
 \bpr
 The following C code provides an algorithm to reconstruct the tree recursively:
 \lstinputlisting[language=C]{reconstructFullBinaryTreePreorderPostorder.c}
 \epr
-\sssc{Binary tree with distinct values cannot be uniquely determined by its preorder and postorder traversals}
+
+\tb{Binary tree with distinct values cannot be uniquely determined by its preorder and postorder traversals}
+
 The statement that a binary tree with distinct values can be uniquely determined by its preorder and postorder traversals is false.
 \bpr
 No. A counterexample is the following two binary trees
@@ -163,22 +217,31 @@ No. A counterexample is the following two binary trees
 \end{center}
 Both trees have preorder traversal 1, 2, and postorder traversal 2, 1, but they are different.
 \epr
-\sssc{Binary tree with distinct values can be uniquely determined by its preorder and inorder traversals}
+
+\tb{Binary tree with distinct values can be uniquely determined by its preorder and inorder traversals}
+
 A binary tree with distinct values can be uniquely determined by its preorder and inorder traversals.
 \bpr
 The following C code provides an algorithm to reconstruct the tree recursively:
 \lstinputlisting[language=C]{reconstructBinaryTreePreorderInorder.c}
 \epr
-\sssc{Binary tree with distinct values can be uniquely determined by its postorder and inorder traversals}
+
+\tb{Binary tree with distinct values can be uniquely determined by its postorder and inorder traversals}
+
 A binary tree with distinct values can be uniquely determined by its postorder and inorder traversals.
 \bpr
 The following C code provides an algorithm to reconstruct the tree recursively:
 \lstinputlisting[language=C]{reconstructBinaryTreePostorderInorder.c}
 \epr
-\ssc{Binary search tree (BST)}
-\sssc{Binary search tree (BST)}
+
+\tb{Binary search tree (BST)}
+
+\tb{Binary search tree (BST)}
+
 A binary search tree stores keys in the nodes of a binary tree so that searching, insertion and deletion can be done efficiently. For every node $x$, all the keys in its left subtree are smaller than $x$ and all keys in its right subtree are larger than $x$. Thus, the values are distinct.
-\sssc{Searching}
+
+\tb{Searching}
+
 Suppose we are searching for $x$. Let $c$ be the root. Iteratively do:
 \begin{itemize}
 \item if $x=c$, then we found it and have done;
@@ -194,18 +257,24 @@ Suppose we are searching for $x$. Let $c$ be the root. Iteratively do:
 \end{itemize}
 \end{itemize}
 The time complexity is $O(h)$.
-\sssc{Finding minimum and maximum}
+
+\tb{Finding minimum and maximum}
+
 To find the node containing the smallest key, start at root and go to the left child as long as there is one, and the leaf we stop at is the smallest key. Similarly for find the largest key.
 
 The time complexity is $O(h)$.
-\sssc{Insertion}
+
+\tb{Insertion}
+
 Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $y$,
 \begin{itemize}
 \item if $x>y$, insert $x$ as the right child of $y$ if $x>y$, and
 \item if $x<y$, insert $x$ as the left child of $y$.
 \end{itemize}
 The time complexity is $O(h)$.
-\sssc{Deletion}
+
+\tb{Deletion}
+
 Suppose we want to delete $x$. First search for it, if we don't found it, do noting (or update something); otherwise,
 \begin{itemize}
 \item if it is a leaf, delete it,
@@ -225,24 +294,32 @@ Suppose we want to delete $x$. First search for it, if we don't found it, do not
 \end{itemize}
 \end{itemize}
 The time complexity is $O(h)$.
-\sssc{Uniqueness given preorder traversal}
+
+\tb{Uniqueness given preorder traversal}
+
 A BST is uniquely determined by its preorder traversal.
 \bpr
 A BST with one node is obviously unique. The first element must be root, the second element to the last element smaller than root must be the left subtree, and the rest must be the right subtree. Recursively partition into the subtrees. We uniquely obtained the BST.
 \epr
-\sssc{Uniqueness given postorder traversal}
+
+\tb{Uniqueness given postorder traversal}
+
 A BST is uniquely determined by its postorder traversal.
 \bpr
 A BST with one node is obviously unique. The last element must be root, the first element to the last element smaller than root must be the left subtree, and the rest must be the right subtree. Recursively partition into the subtrees. We uniquely obtained the BST.
 \epr
-\sssc{Binary tree is BST iff inorder traversal is in ascending order}
+
+\tb{Binary tree is BST iff inorder traversal is in ascending order}
+
 A binary tree with distinct values is a binary search tree iff its inorder traversal is sorted in ascending order.
 \bpr
 Only if: Prove by mathematical induction. The inorder traversal of a BST with one node is sorted in ascending order. Assume the inorder traversal of any BST with fewer than $n$ nodes of distinct values is sorted in ascending order. Consider any BST with $n$ nodes, the inorder traversal visits the left subtree, which is smaller than root and itself sorted in ascending order since it's a BST with $n-1$ nodes, and then root, and then the right subtree, which is larger than root and itself sorted in ascending order since it's a BST with $n-1$ nodes. Thus, we conclude that the inorder traversal of any BST with $n$ nodes is sorted in ascending order. By mathematical induction, the statement holds.
 
 If: Prove by mathematical induction. A binary tree with one node is a BST. Assume that any binary tree with fewer than $n$ nodes of distinct values whose inorder traversal is sorted in ascending order is a BST. Consider any binary tree with $n$ nodes of distinct values and root $r$ whose inorder traversal is sorted in ascending order. The subsequence before $r$ is a binary tree with fewer than $n$ nodes of distinct values whose inorder traversal is sorted in ascending order whose values of nodes are smaller than $r$. The subsequence after $r$ is a binary tree with fewer than $n$ nodes of distinct values whose inorder traversal is sorted in ascending order whose values of nodes are larger than $r$. Since the left subtree is a BST and smaller than root and the right subtree is a BST and larger than root, we conclude that any binary tree with $n$ nodes of distinct values whose inorder traversal is sorted in ascending order is a BST. By mathematical induction, the statement holds.
 \epr
-\sssc{Number of distinct BST shapes}
+
+\tb{Number of distinct BST shapes}
+
 The number $T_n$ of distinct shapes of BSTs with $n$ nodes is:
 \[T_0=1\]
 \[T_n=\sum_{i=0}^{n-1}T_iT_{n-1-i},\quad n\in\bbN\]
@@ -279,10 +356,15 @@ Using generating function:
 	\ea\]
 \[T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0\]
 \epr
-\ssc{AVL tree (Adelson-Velsky and Landis tree)}
-\sssc{AVL tree (Adelson-Velsky and Landis tree)}
+
+\tb{AVL tree (Adelson-Velsky and Landis tree)}
+
+\tb{AVL tree (Adelson-Velsky and Landis tree)}
+
 An AVL tree is a self-balancing binary search tree (BST) that keeps info of height, invented by Georgy Adelson-Velsky and Evgenii Landis. An AVL tree needs to comply with the property that for every node with two children in the tree, the height of its left and right subtrees differ by at most 1.
-\sssc{Relation of height and numbers of nodes}
+
+\tb{Relation of height and numbers of nodes}
+
 Let the minimum number of nodes in an AVL tree of height $h$ be $N_h$. Since the minimum numbers of subtrees height of the root of an AVL tree of height $h$ are $h-1$ and $h-2$, we have:
 \[N_0=0\]
 \[N_1=1\]
@@ -329,7 +411,9 @@ Let the number of nodes be $n$.
 \[\log_2n+O(1)\le h\le\log_{\frac{1+\sqrt{5}}{2}}n+O(1)\approx 1.44\log_2N_h+O(1)\]
 Thus
 \[h=\Theta(\log n)\]
-\sssc{Rotation}
+
+\tb{Rotation}
+
 When insertion/deletion, the AVL property may be violated, called unbalanced. Since an insertion/deletion involves adding/deleting a single node, this can only increase/decrease the height of some subtree by 1. Thus, if the AVL property is violated at a node $x$, it means that the heights of left and right subtrees of it differ by exactly 2. We need to transform the tree to restore the AVL property, called rebalancing, using a single/simple rotation or a double rotation, each has two symmetric variants:
 \begin{itemize}
 \item LL case / Right single rotation: Let the left child of $x$ be $y$. The LL case is where the left subtree of $y$ has height $h+1$, while the right subtree of $y$ and the right subtree of $x$ have height $h$. We perform a right rotation on $x,y$.
@@ -337,7 +421,9 @@ When insertion/deletion, the AVL property may be violated, called unbalanced. Si
 \item LR case / Left-then-right double rotation: Let the left child of $x$ be $y$ and the right child of $y$ be $z$. The LR case is where the right subtree of $y$ has height $h+1$, while the left subtree of $y$ and the right subtree of $x$ have height $h$. We perform a Left-then-right rotation on $x,y,z$.
 \item RL case / Right-then-left double rotation: Let the right child of $x$ be $y$ and the left child of $y$ be $z$. The RL case is where the left subtree of $y$ has height $h+1$, while the right subtree of $y$ and the left subtree of $x$ have height $h$. We perform a Left-then-right rotation on $x,y,z$.
 \end{itemize}
-\sssc{Insertion}
+
+\tb{Insertion}
+
 First insert as with a normal BST, and then trace the path from the new leaf to the root: For each node $x$ encountered, check if heights of its left and right subtrees differ by at most 1,
 \begin{itemize}
 \item if yes, proceed to the parent of $x$;
@@ -347,7 +433,9 @@ First insert as with a normal BST, and then trace the path from the new leaf to 
 Let $x$ be the first node encountered when traversing upward from the newly inserted node toward the root that violates the AVL property. Since an insertion involves adding a single node, this can only increase the height of some subtree by 1. Thus, the heights of the left and right subtrees differ by exactly 2. For any of the four cases (LL, RR, LR, RL), since the inserted node must be in the subtree of height $h+1$ of $y$, the height of the subtree whose root is $x$ has height $h+2$ both before insertion and after rotation. Thus, the fact that the AVL property is satisfied for all ancestors of $x$ before insertion implies that the AVL property is satisfied for all ancestors of $x$ after rotation.
 \epr
 The worst-case and amortized time complexities are $O(h)=O(\log n)$.
-\sssc{Deletion}
+
+\tb{Deletion}
+
 Deletion in AVL tree involves first doing deletion the same as in BST, and then tracing the path from
 \begin{itemize}
 \item the original parent of the deleted node if the deleted node had zero or one child, and
@@ -359,7 +447,9 @@ to the root: For each node $x$ encountered, check if heights of its left and rig
 \item if not, we say the AVL property is violated at $x$ and perform rotations to restore it, and then proceed to the parent of $x$ since violation may propagate upwards.
 \end{itemize}
 The worst-case and amortized time complexities are $O(h)=O(\log n)$.
-\sssc{Number of distinct AVL tree shapes}
+
+\tb{Number of distinct AVL tree shapes}
+
 The number $A_{h,n}$ of distinct shapes of AVL trees with $n$ nodes and height $h$ is:
 \[A_{0,0}=1\]
 \[A_{0,n}=0,\quad n\ne0\]
@@ -370,7 +460,9 @@ The number $A_{h,n}$ of distinct shapes of AVL trees with $n$ nodes and height $
 The root uses one node, leaving $n-1$ nodes for the two subtrees. Since the whole tree has height $h$, the two trees must either have heights $h-1,h-2$ or both have height $h-1$. Thus,
 \[A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i}\]
 \epr
-\sssc{Number of distinct AVL tree shapes with minimum number of nodes given height}
+
+\tb{Number of distinct AVL tree shapes with minimum number of nodes given height}
+
 The number $B_h$ of distinct shapes of AVL trees with height $h$ and minimum number of nodes is:
 \[B_0=1\]
 \[B_1=1\]
@@ -412,10 +504,15 @@ Note that
 \[C_h=\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1\]
 \[B_h=2^{\frac{1}{\sqrt{5}}\qty(\qty(\frac{1+\sqrt{5}}{2})^{h+1}-\qty(\frac{1-\sqrt{5}}{2})^{h+1})-1}\]
 \epr
-\ssc{Splay tree}
-\sssc{Splay tree}
+
+\tb{Splay tree}
+
+\tb{Splay tree}
+
 A splay tree is a self-adjusting binary search tree (BST) that keeps no info of height and in which every access operation moves the accessed node to the root through an operation called splaying, invented by Daniel Dominic Sleator and Robert Endre Tarjan. The idea is locality, that is,  if a key is accessed, it is likely to be accessed again soon. The worst-case searching, insertion, and deletion time complexities are as with a normal BST, while the amortized time complexities are $O(\log n)$.
-\sssc{(Bottom-up) splay}
+
+\tb{(Bottom-up) splay}
+
 When a node $x$ is accessed, a (bottom-up) splay operation consisting of a sequence of splay steps is performed on $x$ to move it to the root, called splaying $x$. Let the parent of $x$ be $p$ and the parent of $p$ be $g$. There are three types of splay steps, each of which has two symmetric variants:
 \begin{itemize}
 \item Zig / simple rotation step: This is done if $x$ is a child of the root. We perform a rotation on the edge between root and $x$. This only happens as the last step and only happens when $x$ originally has odd depth.
@@ -423,9 +520,13 @@ When a node $x$ is accessed, a (bottom-up) splay operation consisting of a seque
 \item Zig-zag step: This is done either when $x$ is a left child of $p$ and $p$ is a right child of $g$, or when $x$ is a right child of $p$ and $p$ is a left child of $g$. We perform a rotation on the edge between $p$ and $x$, and then a rotation on the edge between $g$ and $x$, now at the original position of $p$.
 \end{itemize}
 A zig step is a 1-level splay step while a zig-zig or zig-zag step is a 2-level splay step.
-\sssc{Searching and finding minimum/maximum}
+
+\tb{Searching and finding minimum/maximum}
+
 Searching and finding minimum/maximum in splay tree involves first doing the operation as with a normal BST and then splay the found node if found.
-\sssc{Join}
+
+\tb{Join}
+
 Given two BSTs $S$ and $T$ such that all elements of $S$ are smaller than all elements of $T$, the following steps can be used to join them to a single BST: either
 \begin{enumerate}
 \item Splay the largest key in $S$. Now this key is in the root $r$ of $S$ and has no right child.
@@ -436,14 +537,18 @@ or
 \item Splay the smallest key in $T$. Now this key is in the root $r$ of $T$ and has no left child.
 \item Set the left child of the new root $r$ of $T$ to the root of $S$.
 \end{enumerate}
-\sssc{Split}
+
+\tb{Split}
+
 Given a BST and a value $x$, splitting the BST at $x$ returns two new BSTs, one containing all elements less than or equal to $x$, $L$, and the other containing all elements greater than $x$, $R$. This can be done with:
 \begin{enumerate}
 \item Search for $x$ in the tree. If we found it, let $y$ be that node; otherwise, let $y$ be the node we stop at.
 \item Splay $y$.
 \item Split its right subtree, which is $R$, from the rest of the tree, which is $L$.
 \end{enumerate}
-\sssc{Insertion}
+
+\tb{Insertion}
+
 To insert a value $x$ into a splay tree, there are two ways: either
 \begin{enumerate}
 \item Insert $x$ as with a normal BST.
@@ -454,7 +559,9 @@ or
 \item Split at $x$. However, if $x$ is found in the tree, stop after splaying $x$.
 \item Create a new tree with $x$ as root and the two split trees as its subtrees.
 \end{enumerate}
-\sssc{Deletion}
+
+\tb{Deletion}
+
 To delete a node $x$ from a splay tree: either
 \begin{enumerate}
 \item Search for $x$.
@@ -466,7 +573,9 @@ or
 \item Delete $x$ as with a normal BST.
 \item Splay the original parent of the deleted $x$.
 \end{enumerate}
-\sssc{Amortized analysis}
+
+\tb{Amortized analysis}
+
 We define size of a node $s(x)$ as the number of nodes in the subtree whose root is node $x$, rank of a node as
 \[r(x)=\log_2s(x)\]
 and potential function of a tree $P(T)$ is
@@ -523,7 +632,9 @@ Thus the change of rank $\Delta r(x)$ of a node $x$ is
 \[\Delta r(x)\le\log_2n\]
 Thus the change of potential function is
 \[P(T_0)-P(T_m)\le\sum_{x\in T}\log_2n=O\qty(n\log n)\]
-\sssc{Weighted analysis}
+
+\tb{Weighted analysis}
+
 The above analysis can be generalized by assigning each node $x$ a weight $w(x)\ge 1$ and defining $s(x)$ as the sum of weights of nodes in the subtree whose root is node $x$, called weighted analysis. Note that the previous analysis corresponds to the special case $w(x)=1$. The sum of all weights is denoted $W$. The same analysis gives:
 \[A\le 1+3(\log_2n-r(x))=O(\log(\frac{W}{w(x)})+1)\]
 For a sequence of $m$ accesses in a splay tree $T$, we can bound the total actual cost with
@@ -535,7 +646,9 @@ Thus the change of rank $\Delta r(x)$ of a node $x$ is
 \[\Delta r(x)\le\log_2(\frac{W}{w(x)})\]
 Thus the change of potential function is
 \[P(T_0)-P(T_m)\le\sum_{x\in T}\log_2(\frac{W}{w(x)})=O\qty(\sum_{x\in T}\log(\frac{W}{w(x)}))\]
-\sssc{Balance theorem}
+
+\tb{Balance theorem}
+
 The cost of performing a sequence of $m$ accesses in a splay tree containing $n$ nodes is
 \[O(m\log n+n\log n)\]
 \bpr
@@ -547,7 +660,9 @@ Then
 \[P(T_0)-P(T_m)=O(n\log n)\]
 \epr
 This theorem implies that splay trees perform at least as well as AVL trees on sequences of at least $n$ accesses.
-\sssc{Static optimality theorem}
+
+\tb{Static optimality theorem}
+
 The cost of performing a sequence of $m$ accesses in a splay tree $T$ containing $n$ nodes, with each node accessed at least once and $q_x$ being the number of times node $x$ is accessed, is
 \[O\qty(m+\sum_{x\in T}q_x\log(\frac{m}{q_x}))\]
 \bpr
@@ -560,7 +675,9 @@ Then
 \[q_x\ge 1\]
 \[P(T_0)-P(T_m)=O\qty(\sum_{x\in T}\log(\frac{m}{q_x}))=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x}))\]
 \epr
-\sssc{Working set theorem}
+
+\tb{Working set theorem}
+
 The cost of performing a sequence $S$ of $m$ accesses in a splay tree $T$ containing $n$ nodes, with $t(x)$ being the number of distinct nodes accessed before the previous time node $x$ was accessed for each $x\in S$, is
 \[O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))\]
 \bpr
@@ -574,7 +691,9 @@ Hence
 \[\sum_{i=1}^mA_i=O\qty(\sum_{x\in S}\log(t(x)+1)+m)\]
 \[P(T_0)-P(T_m)=O\qty(n\log n)\]
 \epr
-\sssc{Locality property or strong balance theorem}
+
+\tb{Locality property or strong balance theorem}
+
 The cost of performing a sequence of $m$ accesses in a splay tree containing $n$ nodes, with $k$ distinct nodes accessed, is
 \[O(m+m\log k+n\log n)\]
 \bpr
@@ -582,7 +701,9 @@ Use working set theorem.
 \[t(x)=O(k)\]
 \[O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))=O(m+n\log n+m\log k)\]
 \epr
-\sssc{Top-down splay}
+
+\tb{Top-down splay}
+
 An alternative implementation of splay that is done together with traversal from root to the node $x$ to be accessed. Top-down splay also consists of a sequence of splay steps. We start at the root and maintain two trees, left tree $L$ of nodes smaller than $x$ and right tree $R$ of nodes larger than $x$. The original tree is called middle or center tree. In each step, the current node in the middle tree is denoted $m$, which is root of the original tree, the current node in the left tree is denoted $l$, and the current node of the right tree is denoted $r$. We first define linking, which has two symmetric variants:
 \begin{itemize}
 \item Right linking: If $R$ is nonempty, connect $m$ as the left child of $r$ and then assign $r$ as it; if $R$ is empty, assign $m$ as both the root of $R$ and $r$; and then detach the left child of $m$ and assign it as the new $m$.
@@ -605,8 +726,11 @@ There are three types of splay steps, each of which has two symmetric variants:
 \end{itemize}
 \end{itemize}
 Top-down splay has the same worst-case and amortized searching, insertion, and deletion time complexities as bottom-up splay and $O(1)$ extra space.
-\ssc{Multi-way search tree or M-way search tree}
-\sssc{Multi-way search tree or M-way search tree}
+
+\tb{Multi-way search tree or M-way search tree}
+
+\tb{Multi-way search tree or M-way search tree}
+
 In a multi-way search tree, a node can contain multiple distinct keys. An $m$-way search tree or a M-way search tree with order $m$ is a tree that has the following properties:
 \begin{itemize}
 \item A node with $d-1$ keys has exactly $d$ children (including external nodes), which are indexed from left starting at 1.
@@ -615,7 +739,9 @@ In a multi-way search tree, a node can contain multiple distinct keys. An $m$-wa
 \item A node with $m$ keys is called overflow. A node with no key is called underflow. They may only exist during intermediate steps.
 \end{itemize}
 We will denote the keys and pseudo-keys of a node $N$ as $N_0,N_1,\ldots$.
-\sssc{Searching}
+
+\tb{Searching}
+
 Suppose we are searching for $x$. Let $c$ be the root.
 \begin{itemize}
 \item If $x$ is an key of $c$, then we found it.
@@ -626,14 +752,21 @@ Suppose we are searching for $x$. Let $c$ be the root.
 \end{itemize}
 \end{itemize}
 The time complexity is $O(f(m)h)$ where $f(m)$ is the time complexity of searching within keys in a node.
-\sssc{Finding minimum and maximum}
+
+\tb{Finding minimum and maximum}
+
 To find the node containing the smallest key, start at root and, if the first child exists, go to it; otherwise the first key of current node is the smallest key. Similarly for find the largest key.
 
 The time complexity is $O(h)$, assuming accessing the leftmost and rightmost children is $O(1)$.
-\ssc{2-4 tree or 2-3-4 tree}
-\sssc{2-4 tree or 2-3-4 tree}
+
+\tb{2-4 tree or 2-3-4 tree}
+
+\tb{2-4 tree or 2-3-4 tree}
+
 A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ keys has exactly $k+1$ children and whose all leaves are at the same depth. A node with 3 keys is called a full node.
-\sssc{Relation of height and numbers of keys}
+
+\tb{Relation of height and numbers of keys}
+
 Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 \[2^h-1\le n\le 4^h-1\]
 \bpr
@@ -643,11 +776,15 @@ Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 \[\log_4(n+1)\le h\le\log_2(n+1)\]
 Thus
 \[h=\Theta(\log n)\]
-\sssc{Searching and finding minimum/maximum}
+
+\tb{Searching and finding minimum/maximum}
+
 Searching and finding minimum/maximum in 2-3-4 tree is the same as in multi-way search tree. For searching, if the key is not in the tree, the node we stop at is always a leaf.
 
 The time complexity is $O(\log n)$.
-\sssc{Bottom-up insertion}
+
+\tb{Bottom-up insertion}
+
 Suppose we want to insert $x$. First search for it, if we found it, do noting (or update something); otherwise, if we stop at $L$, insert $x$ into $L$, even if it makes $L$ overflows, and then iteratively do the following steps:
 \begin{enumerate}
 \item if $L$ does not overflow, we've done; otherwise, let the middle key of $L$ be $y$,
@@ -658,16 +795,22 @@ Suppose we want to insert $x$. First search for it, if we found it, do noting (o
 The operation that insert the middle key of $L$ into its ancestors is called promoting that key.
 
 The time complexity is $O(\log n)$.
-\sssc{Borrowing, redistribution, transfer, or rotation}
+
+\tb{Borrowing, redistribution, transfer, or rotation}
+
 Borrowing make a 2-node or underflow node $L$ have one more item when at least one adjacent sibling of $L$ has at least two keys. Choose one of them that does, let it be $K$,
 \begin{itemize}
 \item if $K$ is the $(j+1)$th child of $P$, move the $j$th key of $P$ to $L$ and the smallest key of $K$ as the new $j$th key of $P$, and if $L$ is not leaf, move the leftmost child of $K$ as the rightmost child $L$ and decrease indices of all remaining children of $K$ by 1;
 \item if $K$ is the $(j-1)$th child of $P$, move the $(j-1)$th key of $P$ to $L$ and the largest key of $K$ as the new $(j-1)$th key of $P$, and if $L$ is not leaf, increase indices of all children of $L$ by 1 and move the rightmost child of $K$ as the leftmost child $L$;
 \end{itemize}
 The operation is called borrowing from $K$ to fix $L$.
-\sssc{Merging or fusion}
+
+\tb{Merging or fusion}
+
 Merging make a 2-node or underflow node $L$ have two more items by merge it with an adjacent sibling of $L$ that is a 2-node and an item from the parent $P$ of $L$. Let the left and right ones of them be the $j$th and $(j+1)$th child of $P$. We merge the two nodes and $P_j$ together as the new $L$, decrease the indices of all keys with index $>j$ and all children with index $>j+1$ of $P$ by 1, and distribute the original children of $L$ and $K$ as children of appropriate index of the new $L$. The operation is called merging $K$ into $L$.
-\sssc{Bottom-up deletion}
+
+\tb{Bottom-up deletion}
+
 Suppose we want to delete $x$. First search for it, if it's not in the tree, do noting (or update something); otherwise, let the node containing it be $L$, if $L$ is a leaf, simply remove $x$ from $L$ even if it makes $L$ underflows; otherwise, suppose $x$ is the $j$th key of $L$, choose one of the following two approaches:
 \begin{itemize}
 \item inorder successor: replace $x$ with the minimum key $y$ in the $(j+1)$th subtree of $L$, i.e. inorder successor;
@@ -685,7 +828,9 @@ and then, let $L$ be the node that originally contains $y$, which is a leaf, to 
 \end{itemize}
 \end{enumerate}
 The time complexity is $O(\log n)$.
-\sssc{Top-down insertion}
+
+\tb{Top-down insertion}
+
 Suppose we want to insert $x$. Let $L$ be the root. Iteratively do the following steps:
 \begin{enumerate}
 \item if $x$ is an key of $L$, then we found it, do noting (or update something), and we've done;
@@ -702,7 +847,9 @@ Suppose we want to insert $x$. Let $L$ be the root. Iteratively do the following
 \end{itemize}
 \end{enumerate}
 The time complexity is $O(\log n)$.
-\sssc{Top-down deletion}
+
+\tb{Top-down deletion}
+
 Suppose we want to delete $x$. If the root is a leaf,
 \begin{itemize}
 \item if $x$ is not in root, do noting (or update something);
@@ -745,8 +892,11 @@ and then, iteratively do the following steps:
 \item assign $L$ to $P$.
 \end{enumerate}
 The time complexity is $O(\log n)$.
-\ssc{Red-black (RB) tree}
-\sssc{Red-black (RB) tree}
+
+\tb{Red-black (RB) tree}
+
+\tb{Red-black (RB) tree}
+
 For 2-3-4 trees, 2- and 3-nodes waste space, and there are overhead of moving pointers when changing among 2-, 3-, and 4-nodes. Red-black tree, invented by Leonidas J. Guibas and Robert Sedgewick instead, expand each node as a BST, making the entire tree a BST, and define a color for every node that is either red (R) or black (B), where:
 \begin{itemize}
 \item 4-node: The middle key is black, and its two children are red.
@@ -773,7 +923,9 @@ We also define:
 \item Black height: The black height of a node $N$ is defined as the number of black nodes (including external node and not including $N$) in any $N$-to-external-node path, that is, the number of black edges in any $N$-to-external-node path. The black height of an external node is defined as 0. The black height of the tree is defined as the black height of the root, that is, the black depth of any leaf.
 \end{itemize}
 We will denote the number of internal nodes $n$ and the black height $b$.
-\sssc{Relation of black height, height, and numbers of nodes}
+
+\tb{Relation of black height, height, and numbers of nodes}
+
 \[b\le h\le 2b\]
 \[2^b-1\le n\le 4^b-1\]
 \bpr
@@ -788,7 +940,9 @@ All black nodes have two red children:
 \[b=\Theta(\log n)\]
 \[h=\Theta(b)=\Theta(\log n)\]
 Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
-\sssc{Bottom-up insertion}
+
+\tb{Bottom-up insertion}
+
 First insert as with a normal BST and color the new node red. Let the current node be $z$, parent of $z$ be $p$, parent of $p$ be $g$, and the sibling of $p$ be $u$, called uncle of $z$. Start from the new node. Iteratively do the following steps:
 \begin{itemize}
 \item If the $p$ is black, we've done; otherwise, the no-consecutive-red property is violated, and we have the following cases:
@@ -801,7 +955,9 @@ First insert as with a normal BST and color the new node red. Let the current no
 \item Case 3 Black uncle with line configuration: If $u$ is black and $g,p,z$ form a line configuration, do a single rotation on $g,p$, color $p$ black and $g$ red, and we've done.
 \end{itemize}
 The time complexity is $O(\log n)$.
-\sssc{Bottom-up deletion}
+
+\tb{Bottom-up deletion}
+
 First delete as with a normal BST. If the removed node was red, we've done; otherwise, constant black-height property is violated. Let the external node in place of the removed node be $x$. We define an operation called reassign variables as: Let the parent of $x$ be $p$, the sibling of $x$ be $w$, the child of $w$ that is nearer to $x$ be $n$, and the child of $w$ that is farther to $x$ be $f$. We call $x$ the double black node. Iteratively do the following steps:
 \begin{enumerate}
 \item Case 1 Red sibling: if $w$ is red, then color $w$ black and color $p$ red, rotate on $p,w$, and reassign variables;
@@ -815,7 +971,9 @@ First delete as with a normal BST. If the removed node was red, we've done; othe
 \item Case 4 (default): set the color of $w$ to the color $p$, color $p$ and $f$ black, rotate on $p,w$, and we've done.
 \end{enumerate}
 The time complexity is $O(\log n)$.
-\sssc{Top-down insertion}
+
+\tb{Top-down insertion}
+
 Suppose we want to insert $x$. Let the current node be $z$, parent of $z$ be $p$, and parent of $p$ be $g$. Start from the root. Iteratively do the following steps:
 \begin{enumerate}
 \item if $x$ equals $z$, then we found it, do noting (or update something), and we've done;
@@ -846,8 +1004,11 @@ otherwise,
 \end{itemize}
 \end{enumerate}
 The time complexity is $O(\log n)$.
-\ssc{AA tree}
-\sssc{AA tree}
+
+\tb{AA tree}
+
+\tb{AA tree}
+
 An AA tree is a red-black tree that satisfies that any left child may not be red, invented by Arne Andersson in 1993. It makes the algorithm easier to implement but generally less efficient. We define a level for each node. The level is defined with:
 \bit
 \item The level of every leaf node is one.
@@ -866,11 +1027,17 @@ As a BST with level, we conclude that an AA tree is a BST that has the following
 \item The level of every right grandchild is strictly less than that of its grandparent.
 \item Every node of level greater than one has two children.
 \eit
-\sssc{Skew}
+
+\tb{Skew}
+
 For a node $a$, $\operatorname{skew}(a)$ removes a left horizontal link from $a$ to node $b$ by doing a right single rotation on $a,b$ and returns $a$. After skew, a right horizontal link exists from $b$ to $a$. Thus, a skew may create consecutive right horizontal links from $b$ to $a$ to the right child of $a$.
-\sssc{Split}
+
+\tb{Split}
+
 For a node $a$, $\operatorname{split}(a)$ removes two consecutive right horizontal links from $a$ to node $b$ and then to node $c$ by doing a left single rotation on $a,b$, increases the level of $b$ by 1, and returns $b$. After split, the level of $b$ increases by 1, which makes the link from the parent of $b$ to $b$ horizontal. Thus a split may create a left horizontal link or consecutive right horizontal links.
-\sssc{Bottom-up insertion}
+
+\tb{Bottom-up insertion}
+
 First insert as with a normal BST and let the level of the new node be 1. Let the new node be $c$. Iteratively do the following steps:
 \ben
 \item If $c$ has a left horizontal link, $c=\operatorname{skew}(c)$.
@@ -884,7 +1051,9 @@ Alternatively, we may stop at two consecutive levels without split, that is, let
 \item If $c$ is the root or $b$ is 2, we've done; otherwise assign the parent of $c$ to $c$.
 \een
 The time complexity is $O(\log n)$.
-\sssc{Bottom-up deletion}
+
+\tb{Bottom-up deletion}
+
 First delete as with a normal BST. Inorder predecessor approach may be better due to the asymmetry of AA trees. We define an operation on a node $t$ called rebalance as:
 \ben
 \item If $t$ has a right horizontal link, decrease the level of the right child of $t$ by 1.
@@ -905,9 +1074,13 @@ Let the parent of the removed node be $c$. Iteratively do the following steps:
 \item Rebalance $c$.
 \item Assign the parent of $c$ to $c$.
 \een
-\sct{Heap and priority queue}
-\ssc{Heap and priority queue}
-\sssc{Heap}
+
+\tb{Heap and priority queue}
+
+\tb{Heap and priority queue}
+
+\tb{Heap}
+
 A heap is a tree that satisfies the heap property:
 \bit
 \item Min-heap: Parent is less than or equal to child.
@@ -916,7 +1089,9 @@ A heap is a tree that satisfies the heap property:
 The root of the tree is called top, which is the smallest element in min-heap and the largest element in max-heap.
 
 We'll use min-heap by default.
-\sssc{Priority queue}
+
+\tb{Priority queue}
+
 A min-priority queue is an ADT storing keys with possibly non-unique priorities that supports (all or some of) the following operations:
 \bit
 \item insert / push: insert a key.
@@ -930,25 +1105,36 @@ A min-priority queue is an ADT storing keys with possibly non-unique priorities 
 A max-priority queue is similar.
 
 We'll use max-priority queue by default.
-\ssc{Binary heap}
-\sssc{Binary heap}
+
+\tb{Binary heap}
+
+\tb{Binary heap}
+
 A heap that is a complete binary tree.
-\sssc{Array representation}
+
+\tb{Array representation}
+
 For a binary heap stored in an array starting at 0, we store top at index 0, and for each node at index $i$:
 \bit
 \item its parent is at index $\floor{\frac{i-1}{2}}$
 \item its left child is at index $2i+1$
 \item its right child is at index $2i+2$
 \eit
-\sssc{Finding minimum (min-heap) / maximum (max-heap)}
+
+\tb{Finding minimum (min-heap) / maximum (max-heap)}
+
 It's the root. The time complexity is $O(1)$.
-\sssc{Shift-up, bubble-up, percolate-up, or decrease (min-heap) / increase (max-heap) -key}
+
+\tb{Shift-up, bubble-up, percolate-up, or decrease (min-heap) / increase (max-heap) -key}
+
 Decreasing a node $c$ in a min-heap might make it less than its parent. We shift up, bubble up, or percolate up $c$, that is, iteratively: if $c$ is less than or equal to the parent of $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done.
 
 The time complexity is $O(\log n)$.
 
 If a leaf is changed, only decreasing (min-heap) / increasing (max-heap) may break heap property and thus only percolate-up is needed.
-\sssc{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
+
+\tb{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
+
 Increasing a node $c$ in a min-heap might make it greater than its children. We shift down, bubble down, or percolate down $c$, that is, iteratively,
 \bit
 \item let $l$ be $c$;
@@ -959,13 +1145,21 @@ Increasing a node $c$ in a min-heap might make it greater than its children. We 
 The time complexity is $O(\log n)$.
 
 If the root is changed, only increasing (min-heap) / decreasing (max-heap) may break heap property and thus only percolate-down is needed.
-\sssc{Insert}
+
+\tb{Insert}
+
 To insert a key $x$, append $x$ as the rightmost leaf and restore heap property by percolating it up.
-\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+
+\tb{Delete minimum (min-heap) / maximum (max-heap)}
+
 Swap the keys of the root and the rightmost leaf, delete the rightmost leaf, and restore heap property by percolating the root down.
-\sssc{Marge heaps of same heights where one is perfect}
+
+\tb{Marge heaps of same heights where one is perfect}
+
 Suppose we are given a perfect binary heap $P$ and a binary heap $Q$, both of height $h$. We can take the rightmost element of $Q$ as the new root, $P$ as its left subtree, and $Q$ as its right subtree, and percolate the root down to obtain a binary heap of height $h+1$.
-\sssc{Construction}
+
+\tb{Construction}
+
 To construct (aka make) a heap from an array of keys of size $n$, since the leaves are already valid binary heaps, we recursively merge them to trees of increasing height until all keys are merged in a tree.
 
 In array representation, the rightmost leaf has index $n-1$, whose parent, which is the internal node with the largest index, has index $\floor{\frac{n-1-1}{2}}=\floor{\frac{n}{2}}-1$. Thus, we construct by iteratively percolating down nodes of index $\floor{\frac{n}{2}}-1$ down to 0.
@@ -980,7 +1174,9 @@ And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the 
 \[T(n)\le 4(n+1)O(1)\]
 \[T(n)=O(n)\]
 \epr
-\sssc{In-place sort}
+
+\tb{In-place sort}
+
 To obtain the keys of an array-represented min-heap sorted from the maximum to minimum in place, iteratively,
 \ben
 \item swap the root and the rightmost element,
@@ -990,15 +1186,21 @@ To obtain the keys of an array-represented min-heap sorted from the maximum to m
 until the heap has size 0.
 
 The time complexity is $O(n\log n)$.
-\sssc{Merge / union}
+
+\tb{Merge / union}
+
 Construct a new heap from the keys of the trees.
 
 The time complexity is $O(n)$.
-\sssc{Deletion}
+
+\tb{Deletion}
+
 To delete an arbitrary node $c$ from a min-heap, swap the keys of $c$ and the rightmost leaf, delete the rightmost leaf, and restore heap property by percolating $c$ up if its less than its parent and percolating $c$ down otherwise.
 
 The time complexity is $O(n\log n)$.
-\sssc{As priority queue}
+
+\tb{As priority queue}
+
 A min-priority queue can be implemented as an array-represented min-heap stored in a dynamic array. The time complexities are:
 \bit
 \item insert: $O(\log n)$.
@@ -1009,8 +1211,11 @@ A min-priority queue can be implemented as an array-represented min-heap stored 
 \item merge / union: $O(n)$.
 \item delete: $O(\log n)$.
 \eit
-\ssc{Binomial heap}
-\sssc{Binomial tree}
+
+\tb{Binomial heap}
+
+\tb{Binomial tree}
+
 A binomial tree of order or degree $k$, denoted $B_k$, is defined recursively as, $B_0$ is singleton, $B_k$ has a root that has $k$ subtrees $B_{k-1},\ldots,B_0$ from left to right. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
 \bpr
 By induction, $k=0$:
@@ -1018,9 +1223,13 @@ By induction, $k=0$:
 Assume it holds for $0,\ldots,k-1$. For $k$:
 \[N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k\]
 \epr
-\sssc{Left child, right sibling (LCRS)}
+
+\tb{Left child, right sibling (LCRS)}
+
 Instead of storing pointers to all children and parent pointers, each node stores its left child, right sibling, and parent pointers, so that every node has the same storage structure. Thus, to iterate over the children of a node, we first go to its left child $c$ and then iteratively assign the right sibling of $c$ to $c$ until $c$ has no right sibling.
-\sssc{Binomial heap}
+
+\tb{Binomial heap}
+
 A binomial heap, invented by Vuillemin, is a sequence of binomial trees that satisfies the binomial heap property:
 \bit
 \item Each binomial tree is a heap.
@@ -1031,21 +1240,29 @@ A singly linked list is used to store the roots and orders of binomial trees in 
 There is two variants: with a minimum pointer pointing to the minimum key, which is a root, and without the minimum pointer.
 
 Let the number of trees in a binomial heap be $t$ and the maximum order among the trees be $D$.
-\sssc{Relation of structure and numbers of nodes}
+
+\tb{Relation of structure and numbers of nodes}
+
 For binomial heap with $n$ nodes, suppose $(b_l\ldots b_1b_0)_2$ is the binary representation of $n$, that is
 \[n=\sum_{j=0}^lb_j\cdot 2^j,\]
 then for each $j$, the binomial heap has exactly one binomial tree of order $j$ if $b_j=1$ and no binomial tree of order $j$ if $b_j=0$. Thus,
 \[t\le D\le\floor{\log_2n}+1=O(\log n)\]
-\sssc{Linking two binomial trees of same order}
+
+\tb{Linking two binomial trees of same order}
+
 Suppose we have two binomial trees of order $k$, we can marge them into a binomial tree of order $k+1$ by making the root of one the leftmost child of the root of the other.
-\sssc{Consolidate}
+
+\tb{Consolidate}
+
 Consolidation restore the property that for each integer $k$, there is at most 1 binomial tree of order $k$ in the binomial heap, by traversing through the root list: Whenever two trees have same order $k$, link them to form a tree of $k+1$, until there is at most one tree of each order. This is analogous to binary addition, with linking tree of the same order corresponding to carrying bits.
 
 The time complexity is $O(\log n)$.
 \bpr
 Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t=O(\log n)$.
 \epr
-\sssc{Merge / union}
+
+\tb{Merge / union}
+
 To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, and then consolidate, and then, for the variant with minimum pointer, traverse the root list and update it.
 
 The time complexity is $O(\log n)$ with $n$ the number of nodes in the merged tree.
@@ -1057,33 +1274,45 @@ Suppose we merge two heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees.
 \eit
 \[T(n)=O(t_1+t_2)+(t_1+t_2)O(1)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)\]
 \epr
-\sssc{Finding minimum (min-heap) / maximum (max-heap)}
+
+\tb{Finding minimum (min-heap) / maximum (max-heap)}
+
 \bit
 \item With minimum pointer: Return it. The time complexity is $O(1)$.
 \item Without minimum pointer: Search in the root list. The time complexity is $O(\log n)$.
 \eit
-\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+
+\tb{Delete minimum (min-heap) / maximum (max-heap)}
+
 Find minimum, delete it from the heap $H$, and now the subtrees of the deleted node form a binomial heap $H'$, and we merge $H$ and $H'$, and then, for the variant with minimum pointer, traverse the root list and update it.
 
 The time complexity is $O(\log n)$.
-\sssc{Shift-up, bubble-up, percolate-up, or decrease (min-heap) / increase (max-heap) -key}
+
+\tb{Shift-up, bubble-up, percolate-up, or decrease (min-heap) / increase (max-heap) -key}
+
 Decreasing a node $c$ in a min-heap might make it less than its parent. We shift up, bubble up, or percolate up $c$, that is, iteratively: if $c$ is less than or equal to the parent of $c$, swap the keys of them and assign the parent of $c$ to $c$; otherwise, we've done; and then, for the variant with minimum pointer, if the minimum is swapped, point the minimum pointer to the new root of the same tree.
 
 The time complexity is $O(\log n)$.
 
 If a leaf is changed, only decreasing (min-heap) / increasing (max-heap) may break binomial heap property and thus only percolate-up is needed.
-\sssc{Deletion}
+
+\tb{Deletion}
+
 We treat the node $c$ to be deleted as $-\infty$, i.e., less than any other keys, and do the same as decrease-key, and then delete minimum.
 
 The time complexity is $O(\log n)$.
-\sssc{Insert}
+
+\tb{Insert}
+
 A new node is a binomial heap of one tree of order 0, merge it into the heap.
 
 The worst-case time complexity is $O(\log n)$. However, the amortized time complexity is $O(1)$.
 \bpr
 Define a potential function $P$ as the number of trees in the heap. Creating a singleton costs $O(1)$. Each link costs $1$ and decrease the potential by 1. Creating a tree increases the potential by 1. Then, an insertion with $l$ links have actual cost $O(1)+l$ and change potential by $1-l$. Thus the amortized cost is $O(1)$.
 \epr
-\sssc{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
+
+\tb{Shift-down, bubble-down, percolate-down, or increase (min-heap) / decrease (max-heap) -key}
+
 Increasing a node $c$ in a min-heap might make it greater than its children. We shift down, bubble down, or percolate down $c$, that is, iteratively:
 \bit
 \item let $l$ be $c$;
@@ -1099,7 +1328,9 @@ And then, for the variant with minimum pointer, if the minimum is the increased,
 The time complexity is $O((\log n)^2)$, since the number of children is $O(\log n)$.
 
 If the root of a binomial tree is increased (min-heap) / decreased (max-heap), however, it is better to delete it and then insert the new key, which has time complexity $O(\log n)$.
-\sssc{Insert multiple keys}
+
+\tb{Insert multiple keys}
+
 To insert $m$ keys to a min-binomial heap $H$ of $n$ nodes:
 \ben
 \item Construct $m$ singletons of the $m$ keys to be inserted and link them together in root list to form a heap $H'$. For the variant with minimum pointer, there's no need to maintain the minimum pointer in this step.
@@ -1119,7 +1350,9 @@ Let $H'$ after construction of it and $H$ before insertion have $t_1,t_2$ trees.
 \eit
 \[T(n)=O(m)+O(t_1+t_2)+(t_1+t_2)O(1)=O(m+\log m+\log n)=O(m+\log n)\]
 \epr
-\sssc{As priority queue}
+
+\tb{As priority queue}
+
 A min-priority queue can be implemented as a binomial heap. The time complexities are:
 \bit
 \item insert: worst-case $O(\log n)$, amortized $O(1)$.
@@ -1130,8 +1363,11 @@ A min-priority queue can be implemented as a binomial heap. The time complexitie
 \item merge / union: $O(\log n)$.
 \item delete: $O(\log n)$.
 \eit
-\ssc{Fibonacci heap}
-\sssc{Fibonacci heap}
+
+\tb{Fibonacci heap}
+
+\tb{Fibonacci heap}
+
 Invented by Michael L. Fredman and Robert E. Tarjan, Fibonacci heap is a priority queue data structure consisting of a collection of heap-ordered trees with amortized $O(1)$ insert, merge, and decrease key (min-heap), which is better than binary and binomial heaps. It's useful in algorithms such as Dijkstra's algorithm and Prim's algorithm.
 
 A node stores:
@@ -1152,10 +1388,14 @@ A Fibonacci heap contains a collection of binary trees satisfying min-heap / max
 Additionally, we constrain that after a deletion of minimum (min-heap) / maximum (max-heap), at most one root of each degree remains.
 
 Let the number of trees in a Fibonacci heap be $t$, the maximum degree among the trees be $D$, and the number of marked non-root node is denoted $m$.
-\sssc{Potential function}
+
+\tb{Potential function}
+
 The potential function of a Fibonacci heap is:
 \[P=t+2m\]
-\sssc{Add a node to root list}
+
+\tb{Add a node to root list}
+
 To add a node $a$ to root list,
 \ben
 \item add it to the left of the minimum $m$ by:
@@ -1165,7 +1405,9 @@ To add a node $a$ to root list,
 \[m.\operatorname{left}=a\]
 \item compare it with the current minimum and update the minimum pointer to point to it if it is the lesser.
 \een
-\sssc{Add a node as a child}
+
+\tb{Add a node as a child}
+
 To add a node $a$ as a child of another node $b$, we:
 \ben
 \item make $a$ unmarked;
@@ -1178,7 +1420,9 @@ To add a node $a$ as a child of another node $b$, we:
 \[b.\operatorname{child}.\operatorname{right}=a\]
 \[a.\operatorname{left}=b.\operatorname{child}\]
 \een
-\sssc{Cut off the link between a child and its parent}
+
+\tb{Cut off the link between a child and its parent}
+
 To cut off the link between a child $a$ and its parent $b$,
 \ben
 \item make $a$ unmarked;
@@ -1191,17 +1435,25 @@ To cut off the link between a child $a$ and its parent $b$,
 \[a.\operatorname{right}.\operatorname{left}=a.\operatorname{left}\]
 \item assign null pointer to $a.\operatorname{left}$ and $a.\operatorname{right}$.
 \een
-\sssc{Finding minimum (min-heap) / maximum (max-heap)}
+
+\tb{Finding minimum (min-heap) / maximum (max-heap)}
+
 Simply return the node pointed by the minimum pointer. The time complexity is $O(1)$.
-\sssc{Insert}
+
+\tb{Insert}
+
 Construct a node containing the new key and add the node to the root list.
 
 The time complexity is $O(1)$.
-\sssc{Merge / union}
+
+\tb{Merge / union}
+
 Concatenate their root lists and point the minimum pointer to the lesser between the minimum of the two.
 
 The time complexity is $O(1)$.
-\sssc{Consolidation}
+
+\tb{Consolidation}
+
 Consolidation is an operation to make no two roots have same degree in the heap. To consolidate, we:
 \ben
 \item Create a dynamic array $A$.
@@ -1216,11 +1468,15 @@ Consolidation is an operation to make no two roots have same degree in the heap.
 \item Create a new root list by linking nodes in $A$ one by one and point the minimum pointer to the minimum during the process.
 \een
 We'll analyze time complexity later.
-\sssc{Delete minimum (min-heap) / maximum (max-heap)}
+
+\tb{Delete minimum (min-heap) / maximum (max-heap)}
+
 Delete the minimum pointed by the minimum pointer, concatenate the children list of it into the root list, and consolidate.
 
 We'll analyze time complexity later.
-\sssc{Decrease (min-heap) / increase (max-heap) -key}
+
+\tb{Decrease (min-heap) / increase (max-heap) -key}
+
 Decreasing a node $c$ in a min-heap might make it less than its parent.
 \bit
 \item If $c$ is root, compare it with the minimum and update the minimum pointer if $c$ is the lesser, and we've done.
@@ -1244,7 +1500,9 @@ Otherwise, let the number of cascading cuts be $c$. Actual cost is $O(c)=O(n)$. 
 \eit
 Thus the potential change is at most $c+2(-c+2)=4-c$. Let the actual cost be $c+O(1)$, the amortized cost is $c+O(1)+4-c=O(1)$.
 \epr
-\sssc{Relation of structure and numbers of nodes}
+
+\tb{Relation of structure and numbers of nodes}
+
 \[t=O(n)\]
 \bpr
 Obviously.
@@ -1307,7 +1565,9 @@ n&\ge S(D)\\
 \ea\]
 \[D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)\]
 \epr
-\sssc{The time complexity of consolidation}
+
+\tb{The time complexity of consolidation}
+
 The time complexity of consolidation is worst-case $O(n)$ and amortized $O(\log n)$.
 \bpr
 Actual cost:
@@ -1319,16 +1579,22 @@ Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$.
 
 Amortized cost: The potential change is at most $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
 \epr
-\sssc{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
+
+\tb{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
+
 The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
 \bpr
 Same as consolidation.
 \epr
-\sssc{Deletion}
+
+\tb{Deletion}
+
 We treat the node $c$ to be deleted as $-\infty$, i.e., less than any other keys, and do the same as decrease-key, and then delete minimum.
 
 The time complexity is worst-case $O(n)$ and amortized $O(\log n)$.
-\sssc{Increase (min-heap) / decrease (max-heap) -key}
+
+\tb{Increase (min-heap) / decrease (max-heap) -key}
+
 Let the node to be increased be $c$.
 \ben
 \item Increase $c$;
@@ -1346,7 +1612,9 @@ The time complexity is worst-case $O(n)$ and amortized $O(\log n)$.
 \bpr
 Consolidation plus decrease-key.
 \epr
-\sssc{As priority queue}
+
+\tb{As priority queue}
+
 A min-priority queue can be implemented as a Fibonacci heap. The time complexities are:
 \bit
 \item insert: $O(1)$.
@@ -1357,46 +1625,74 @@ A min-priority queue can be implemented as a Fibonacci heap. The time complexiti
 \item merge / union: $O(1)$.
 \item delete: worst-case $O(n)$ and amortized $O(\log n)$.
 \eit
-\sct{Hash Table}
-\ssc{Hash table}
-\sssc{Hash table}
+
+\tb{Hash Table}
+
+\tb{Hash table}
+
+\tb{Hash table}
+
 A hash table, also called dictionary, hash map, or simply map, is an abstract data structure that
 \bit
 \item stores unordered key-value pairs with unique keys in an array $T$ of buckets or slots of size $m$,
 \item uses a possibly non-injective hash function $h$ to map keys to integer indices, called hash code, and
 \item supports average $O(1)$ search (aka lookup) of a key and insertion and deletion of a key-value pair given a key.
 \eit
-\sssc{Hash function}
+
+\tb{Hash function}
+
 A hash function is a deterministic function $h$ whose domain is the universe of keys $K$ and codomain is $M=[0,m-1]$ with integer $m$ that maps a key $k\in K$ to its hash code $h(k)\in M$. A non-injective hash function is called imperfect. The number of buckets needed in the array is $m$. Thus, the choice of $m$ is a trade-off between space and time, and usually $m\ll|K|$.
 
 Suppose a probability mass function of key occurrences $P\colon K\to[0,1]$ has been known. We define a derived probability mass function $H\colon M\to[0,1]$ as
 \[H(m)=\sum_{k\in K\colon h(k)=m}P(k).\]
 A good hash function shall have a near uniform $H$ and be fast to compute.
-\sssc{Load factor}
+
+\tb{Load factor}
+
 Load factor $\alpha$ is the number of stored elements $n$ divided by the number of buckets $m$.
-\sssc{Collision}
+
+\tb{Collision}
+
 A collision is an occurrence of mapping different keys to the same index. When inserting a key whose index has already be used by a previous key, an approach need to be taken to store that new key-value pair. There are two major approaches to collision resolution: separate chaining and open addressing.
-\sssc{Cluster}
+
+\tb{Cluster}
+
 We call a block of contiguously occupied table entries a cluster.
-\ssc{Separate chaining}
-\sssc{Separate chaining}
+
+\tb{Separate chaining}
+
+\tb{Separate chaining}
+
 Each slot $T[i]$ stores a collection of entries of the keys of hash code $i$, often in a singly linked list. Its operation is easier but the collections are less memory efficient.
-\sssc{Search}
+
+\tb{Search}
+
 To search a key $k$, search $k$ in the collection at $T[h(k)]$.
-\sssc{Insertion}
+
+\tb{Insertion}
+
 To insert a key-value pair $(k,v)$, search $k$, if we found it, do noting (or update something); otherwise, insert it into the collection in $T[i]$.
-\sssc{Deletion}
+
+\tb{Deletion}
+
 To delete a key-value pair $(k,v)$, search $k$, if it's not in the hash table, do noting (or update something); otherwise, delete it from the collection in $T[i]$.
-\sssc{Time complexity}
+
+\tb{Time complexity}
+
 Suppose $P$ and $H$ are both uniform. The expected time complexity of search, insertion, and deletion are all $O(1+\alpha)$.
-\ssc{Open addressing}
-\sssc{Open addressing}
+
+\tb{Open addressing}
+
+\tb{Open addressing}
+
 Instead of storing multiple entries in one bucket, open addressing stores every entry directly inside the array. When a collision occurs, we search for another available slot according a probing function $p\colon M^2\to M$ that maps a hash code $j\in M$ and a probe number $i\in M$ to a new position $p(j,i)\in M$. For open addressing, a slot have three disjointed states: containing a key, empty, and marked as \texttt{DELETED} (aka tombstone).
 
 We define derived probability mass functions $H_i\colon M\to[0,1]$ for every $i\in M$ as
 \[H_i(m)=\sum_{j\in M\colon p(j,i)=m}=H(j).\]
 A good hash function shall have a near uniform $H_i$ for every $i\in M$ and be fast to compute.
-\sssc{Search}
+
+\tb{Search}
+
 To search a key $k$, let $i=0$, and iteratively,
 \ben
 \item Examine $T[p(h(k),i)]$,
@@ -1406,22 +1702,35 @@ To search a key $k$, let $i=0$, and iteratively,
 \item otherwise, increase $i$ by 1.
 \eit
 \een
-\sssc{Insertion}
+
+\tb{Insertion}
+
 To insert a key-value pair $(k,v)$, search $k$, if we found it, do noting (or update something); otherwise, insert it into the first encountered empty $T[p(h(k),i)]$.
-\sssc{Deletion}
+
+\tb{Deletion}
+
 To delete a key-value pair $(k,v)$, search $k$, if it's not in the hash table, do noting (or update something); otherwise, mark the slot it was at as \texttt{DELETED}.
-\sssc{Time complexity}
+
+\tb{Time complexity}
+
 Suppose $P$, $H$, and all $H_i$ are all uniform and probe numbers are considered $O(1)$. The expected time complexity of search, insertion, and deletion are all $O(1)$.
-\ssc{Hash functions}
-\sssc{Division method}
+
+\tb{Hash functions}
+
+\tb{Division method}
+
 This is the simplest.
 \[h(k)=k\mod m\]
 A prime $m$ is often a good choice.
-\sssc{Multiplication method}
+
+\tb{Multiplication method}
+
 \[h(k)=\floor{m(kA\mod 1)}\]
 where $A\in(0,1)$. This method can work without requiring a prime $m$. A common choice is
 \[A=\frac{\sqrt{5}-1}{2}\]
-\sssc{Bit mixing}
+
+\tb{Bit mixing}
+
 This is the one often used in modern implementations. This method uses bitwise operations to mix bits of an integer. For example,
 \begin{lstlisting}[language=C++]
 uint64_t hash(uint64_t x) {
@@ -1433,7 +1742,9 @@ uint64_t hash(uint64_t x) {
   return x;
 }
 \end{lstlisting}
-\sssc{Polynomial hashing}
+
+\tb{Polynomial hashing}
+
 Suppose a key $s$ can be represented with a sequence of $l$ integers $s_0\ldots s_{l-1}$ (e.g., the ASCII code of each character of a string). We convert it into an integer $S(s)$ and then feed into an hash function for integers $h_I$, that is, $h(s)=h_I(S(s))$.
 \[S(s)=\sum_{i=0}^{l-1}s_ip^i\mod M\]
 where $p$ and $M$ are chosen integers.
@@ -1442,7 +1753,9 @@ It can be computed iteratively:
 \[S_0=0\]
 \[S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]\]
 \[S(s)=S_l\]
-\sssc{FNV-1a (Fowler–Noll–Vo-1a)}
+
+\tb{FNV-1a (Fowler–Noll–Vo-1a)}
+
 \begin{lstlisting}[language=C++]
 uint64_t fnv1ahash(const char *str) {
   uint64_t hash = 0xcbf29ce484222325ULL;
@@ -1453,8 +1766,11 @@ uint64_t fnv1ahash(const char *str) {
   return hash;
 }
 \end{lstlisting}
-\ssc{Probing function}
-\sssc{Linear probing}
+
+\tb{Probing function}
+
+\tb{Linear probing}
+
 \[p(h(k),i)=(h(k)+i)\mod m\]
 Linear probing has the disadvantage that once it hits a cluster during insertion:
 \bit
@@ -1463,16 +1779,22 @@ Linear probing has the disadvantage that once it hits a cluster during insertion
 \item If another cluster next to it is only separated by one, the two clusters merge. Thus, the cluster size can increase drastically by a single insertion.
 \item The larger the cluster, the more likely it is hit.
 \eit
-\sssc{Quadratic probing}
+
+\tb{Quadratic probing}
+
 \[p(h(k),i)=(h(k)+i^2)\mod m\]
-\sssc{Double hashing}
+
+\tb{Double hashing}
+
 \[p(h(k),i)=(h(k)+i*h_2(k))\mod m\]
 where $h_2$ is a second hash function that must never evaluate to 0.
 
 A common choice of $h_2$ is
 \[h_2(k)=R-(k\mod R)\]
 If $m$ and $R$ have GCD more than one, we can only examine a portion of the indices. A common solution is using $R$ a prime number smaller than $m$.
-\ssc{Rehashing}
+
+\tb{Rehashing}
+
 Rehashing is the process of rebuilding a hash table with a different capacity (usually a larger one) and reinserting all existing entries (not including those marked \texttt{DELETED} in open addressing) into the new table. This is often done as load factor gets too large.
 \end{multicols}
 \end{document}
