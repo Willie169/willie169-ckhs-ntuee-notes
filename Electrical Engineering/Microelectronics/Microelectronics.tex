@@ -2185,11 +2185,9 @@ Suppose we use a PMOS cascode current source of transistors $Q_3,Q_4$ with outpu
 If all four transistors have same $g_m$ and $r_O$,
 \[A_v=-\frac{1}{2}A_0^{\pht{0}2}\]
 \ssc{MOS current mirror}
-\sssc{MOS current mirror}
-An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$.
+\sssc{Basic current mirror}
+An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal O.
 
-The transistors are assumed to have the same $k'_n$ if not otherwise specified.
-\sssc{DC analysis}
 Output current:
 \[I_O=I_{D2}=\frac{k_{n2}}{k_{n1}}I_{\tx{REF}}\]
 This can be used as a constant current source. When it's positive, it's called current sink.
@@ -2202,11 +2200,13 @@ To make sure $Q_2$ operate in saturation mode,
 is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
 
 Channel-length modulation can have a significant effect:
-\[r_{O2}=\frac{V_{A2}}{I_{D2}}\]
-We take the approximation:
-\[I_{O,\tx{CLM}}\approx I_O+\frac{V_O-V_{GS}}{r_{O2}}=I_O\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
-Thus, we typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
-\sssc{Small-signal analysis}
+\[I_{O,\tx{CLM}}\approx I_O\frac{1+\lambda_2V_O}{1+\lambda_1V_{GS}}\]
+Take $V_{A1}=V_{A2}$:
+\[I_{O,\tx{CLM}}\approx\frac{I_O}{1+\frac{V_{GS}}{V_{A2}}}\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
+Additionally take $V_{GS}\ll V_{A2}$:
+\[I_{O,\tx{CLM}}\approx I_O\qty(1+\frac{V_O}{V_{A2}})\]
+Thus, we typically give them relatively long channel.
+
 Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$ from ground to D$_1$, resistance $\frac{1}{g_{m1}}$, from D$_1$ to ground, $r_{O1}$ (if with channel-length modulation) from D$_1$ to ground, VCCS from D$_2$ to ground enforcing $i_{d2}=g_{m2}v_{gs}$, and $r_{O2}$ (if with channel-length modulation) from D$_2$ to ground. Thus
 \[R_i=\frac{1}{g_{m1}}\parallel r_{O1}\]
 \[v_{gs}=\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
@@ -2216,16 +2216,27 @@ Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$
 Short-circuit current gain is:
 \[A_{is}=\frac{i_o}{i_i}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})=\frac{g_{m2}}{g_{m1}}{1+\frac{1}{g_{m1}r_{O1}}}\]
 \sssc{Cascode current mirror}
+Use four transistors $Q_1,Q_2,Q_3,Q_4$ in saturation mode with same $V_t$. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_4$ ($I_{\tx{REF}}=I_{D4}$), connect the drain and gate terminals of $Q_4$, connect the gate terminals of $Q_4,Q_3$, connect the source terminal of $Q_4$ to the drain terminal of $Q_1$, connect the source terminal of $Q_3$ to the drain terminal of $Q_2$, connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_3$ as the output terminal O.
 
-
-
-
+Condition of $V_O$:
+\[V_O\ge V_{G1S1}+V_{G4S4}-V_t\]
+Small-signal output resistance with the approximation $g_mr_O\gg1$ for every pairs of them:
+\[R_o=g_{m3}r_{O3}r_{O2}\]
+\sssc{Wilson current mirror}
+Use three transistors $Q_1,Q_2,Q_3$ in saturation mode with same $V_t$. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_2$ ($I_{\tx{REF}}=I_{D2}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, connect gate terminal of $Q_3$ and the drain terminal of $Q_2$, connect source terminal of $Q_3$ and the drain terminal of $Q_1$, and take the drain terminal of $Q_3$ as the output terminal O.
+\[I_O=\frac{k_{n1}}{k_{n2}}I_{\tx{REF}}\]
+Condition of $V_O$:
+\[V_O\ge 2V_{GS}-V_t\]
+Small-signal analysis with the approximation $g_mr_O\gg1$ for every pairs of them:
+\[R_o=g_{m3}r_{O3}r_{O2}\]
+\[v_{g3}=-g_{m2}r_{O2}v_{g1}\]
+This provides a negative feedback to stabilize the current relation.
 \ssc{IC design philosophy}
 \sssc{IC design philosophy}
 \bit
 \item Chip area is a major concern.
 \item Due to chip-area considerations, transistors are preferred to resistors. Thus, constant current sources implemented with transistors are often used to replace resistors.
-\item IC designer has the freedom to specify transistor dimensions, i.e., $W,L$ of MOSFET and area of BEJ and BCJ of BJT. Dimensions of 10-nm order of magnitude can be made. Arrays of transistors can be made to have relative precise ratios of ratios.
+\item IC designer has the freedom to specify transistor dimensions, i.e., $W,L$ of MOSFET and area of BEJ and BCJ of BJT. Dimensions of 10-nm order of magnitude can be made. Arrays of transistors can be made to have relative precise ratios of ratios and same process transconductance parameter.
 \item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
 \item To lower dissipated power, low power-supply voltages are used.
 \eit
@@ -2234,8 +2245,7 @@ A current-steering circuit is a circuit topology that directs a substantially co
 \sssc{Basic gain cell}
 A basic gain cell in IC is a transistor with source/emitter grounded, called CS/CE, loaded with a constant current source on drain/collector.
 
-Using current sources implemented with transistors is easier and more economical in terms of chip area than using resistances with reasonably precise values. Higher voltage gains can be achieved by a larger output resistance of current source. And the current source works as both biasing and loading device.
+Using current sources implemented with transistors, often current mirrors, is easier and more economical in terms of chip area than using resistances with reasonably precise values. Higher voltage gains can be achieved by a larger output resistance of current source. And the current source works as both biasing and loading device.
 
-The output resistance of the current source will appear between drain/collector and source/emitter, in parallel with $r_O$, in small-signal model, which reduces voltage gain.
-
+We often add a CG transistor at output and form a cascade amplifier. The input resistance of CG stage is small even when load is large, ensuring high gain. The high-frequency performance is also improved due to the suppression of Miller effect of CG stage. However, the output resistance is also increased.
 \end{document}
