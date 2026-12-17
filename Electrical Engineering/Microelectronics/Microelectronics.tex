@@ -1438,7 +1438,7 @@ For both cutoff and active region, we ignored the small reverse currents carried
 \sssc{(Forward) active region/mode - Early effect or base-width modulation (BWM)}
 In practical BJT, however, $i_C$ is dependent on $v_{BC}$ due to Early effect or base-width modulation. At a given value of $v_{BE}$, decreasing $v_{BC}$, i.e., increasing $v_{CE}$, increases the reverse-bias voltage on BCJ, which increases the width of the depletion region of BCJ, which decrease the effective (neutral) width of width $W$. The collector current considering the effect $i_{C,\text{Early}}$ is
 \[i_{C,\text{Early}}=I_Se^{\frac{v_{BE}}{V_T}}\qty(1+\frac{v_{CE}}{V_A})\]
-where $V_A$ is a parameter of a particular BJT called Early voltage.
+where $V_A$ is a parameter of a particular BJT called Early voltage and is independent of the junction area and bias point.
 
 We can define an incremental resistance
 \[r_O=\qty(\evlp(\pdv{i_{C,\text{Early}}}{v_{CE}})_{v_{BE}})^{-1}=\frac{V_A}{i_C}\]
@@ -2028,6 +2028,22 @@ $v_o$ can be obtained from the voltage divider.
 \end{itemize}
 \sssc{Darlington configuration}
 Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
+\ssc{Intrinsic gain}
+\sssc{Definition}
+We define the intrinsic gain $A_0$ of bot MOSFET and BJT as
+\[A_0=g_mr_O\]
+\sssc{BJT}
+\[g_m=\frac{I_C}{V_T}\]
+\[r_O=\frac{V_A}{I_C}\]
+\[A_0=\frac{V_A}{V_T}\]
+Thus, $A_0$ is independent of the junction area and bias point.
+\sssc{MOSFET}
+\[g_m=\frac{2I_D}{V_{OV}}=\sqrt{2k_nI_D}\]
+\[r_O=\frac{V_A}{I_D}\]
+\[A_0=\frac{2V_A}{V_{OV}}=V_A\sqrt{\frac{2k_n}{I_D}}\]
+Thus, $A_0$ is dependent of bias point.
+
+
 \ssc{MOS current mirror}
 \sssc{MOS current mirror}
 An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$.
@@ -2068,7 +2084,8 @@ Short-circuit current gain is:
 \item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
 \item To lower dissipated power, low power-supply voltages are used.
 \eit
-\sssc{Current-steering circuit}          A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
+\sssc{Current-steering circuit}
+A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
 \sssc{Basic gain cell}
 A basic gain cell in IC is a transistor with source/emitter grounded, called CS/CE, loaded with a constant current source on drain/collector.
 
