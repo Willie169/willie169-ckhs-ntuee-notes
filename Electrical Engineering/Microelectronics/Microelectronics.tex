@@ -1146,6 +1146,10 @@ Note that $i_D$ of triode region and $i_{D,\text{CLM}}$ here is not continuous a
 A VCCS connecting D and S with input $V_{GS}$ and output $I_D$ enforcing
 \[I_D=\frac{1}{2}k_nV_{OV}^{\phantom{OV}2}\]
 in parallel with a resistance $r_O$.
+\sssc{Body effect or substrate bias effect}
+While ideal first-order MOSFET models assume that the source and bulk are tied to the same potential, when it's not, body effect plays a role.
+
+In small-signal model, this can be modeled as a drain-to-source current $g_{mb}v_{bs}$ where $v_{bs}$ is the signal voltage between the body and the source and $g_{mb}$ is often small than $g_m$. We define $\chi=\frac{g_m}{g_{mb}}$.
 \sssc{PMOS (transistor)/p-channel MOSFET/FET}
 \begin{itemize}
 \item Physical structure: Reverse n and p in the description of NMOS.
@@ -1267,8 +1271,8 @@ in parallel with a resistance $R_D$.
 \begin{itemize}
 \item Open-circuit voltage gain $A_{vo}$:
 \[A_{vo}=\frac{v_{ds}}{v_{gs}}=-g_mR_D\]
-\item Closed-circuit voltage gain $G_{vo}$ with load $R_L$:
-\[G_{vo}=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_{vo}\frac{R_L}{R_D+R_L}\]
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
+\[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_{vo}\frac{R_L}{R_D+R_L}\]
 \end{itemize}
 \item Channel-length modulation with finite output resistance $r_O$: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
@@ -1276,8 +1280,8 @@ in parallel with a resistance $r_O$ and a resistance $R_D$.
 \begin{itemize}
 \item Open-circuit voltage gain $A_{vo}$:
 \[A_{vo}=\frac{v_{ds}}{v_{gs}}=-g_m(R_D\parallel r_O)\]
-\item Closed-circuit voltage gain $G_{vo}$ with load $R_L$:
-\[G_{vo}=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel r_O\parallel R_L)=A_{vo}\frac{R_L}{R_D\parallel r_O+R_L}\]
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
+\[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel r_O\parallel R_L)=A_{vo}\frac{R_L}{R_D\parallel r_O+R_L}\]
 \end{itemize}
 \end{itemize}
 Thus, the voltage amplifier is inverting, and channel-length modulation will reduce the magnitudes of voltage gain.
@@ -1625,8 +1629,8 @@ in parallel with a resistance $R_C$.
 \item Open-circuit voltage gain $A_{vo}$:
 \[A_{vo}=\frac{v_{ce}}{v_{be}}=-g_mR_C=-\frac{I_CR_C}{V_T}\]
 Thus, $A_{vo}$ is proportional to the voltage $I_CR_C$ across $R_C$.
-\item Closed-circuit voltage gain $G_{vo}$ with load $R_L$:
-\[G_{vo}=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel R_L)=A_{vo}\frac{R_L}{R_C+R_L}\]
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
+\[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel R_L)=A_{vo}\frac{R_L}{R_C+R_L}\]
 \end{itemize}
 \item Early effect with finite output resistance $r_O$:
 \begin{itemize}
@@ -1639,8 +1643,8 @@ in parallel with a resistance $r_O$ and a resistance $R_D$.
 \begin{itemize}
 \item Open-circuit voltage gain $A_{vo}$:
 \[A_{vo}=\frac{v_{ce}}{v_{be}}=-g_m(R_C\parallel r_O)\]
-\item Closed-circuit voltage gain $G_{vo}$ with load $R_L$:
-\[G_{vo}=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel r_O\parallel R_L)=A_{vo}\frac{R_L}{R_C\parallel r_O+R_L}\]
+\item Closed-circuit voltage gain $G_v$ with load $R_L$:
+\[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel r_O\parallel R_L)=A_{vo}\frac{R_L}{R_C\parallel r_O+R_L}\]
 \end{itemize}
 \end{itemize}
 Thus, the voltage amplifier is inverting, and Early effect will reduce the magnitudes of voltage gain.
@@ -1914,14 +1918,14 @@ $A_{vo}$ is the total resistance on drain $R_d$ divided by total resistance on s
 \[R_i=\frac{1}{g_m}\]
 \[R_o=R_d\]
 The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of the input is:
-\[G_{vo}=A_{vo}\frac{R_i}{R_{\tx{sig}}+R_i}=\frac{R_d}{R_{\tx{sig}}+R_i}\]
+\[G_v=A_{vo}\frac{R_i}{R_{\tx{sig}}+R_i}=\frac{R_d}{R_{\tx{sig}}+R_i}\]
 \itm Channel-length modulation with finite output resistance $r_O$:
 \[v_o=-i_{d,\text{CLM}}R_d=\frac{(1+g_mr_O)R_d}{r_O+R_d}v_i\]
 \[A_{vo}=\frac{(1+g_mr_O)R_d}{r_O+R_d}\]
 \[i_{d,\text{CLM}}=-\frac{1+g_mr_O}{r_O+R_d}v_i\]
 \[R_i=\frac{r_O+R_d}{1+g_mr_O}\]
 The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of the input is:
-\[G_{vo}=A_{vo}\frac{R_i}{R_{\tx{sig}}+R_i}=\frac{R_d}{R_{\tx{sig}}+R_i}\]
+\[G_v=A_{vo}\frac{R_i}{R_{\tx{sig}}+R_i}=\frac{R_d}{R_{\tx{sig}}+R_i}\]
 \bpr
 \[i_{d,\text{CLM}}=g_mv_{gs}+\frac{v_o-v_i}{r_O}=-g_mv_i+\frac{v_o-v_i}{r_O}=-\frac{v_o}{R_d}\]
 \[v_o\qty(\frac{1}{R_d}+\frac1{r_O})=v_i\qty(g_m+\frac{1}{r_O})\]
@@ -1932,6 +1936,11 @@ The overall open-circuit gain considering source resistance $R_{\tx{sig}}$ of th
 \[R_o=R_d\parallel r_O\]
 \end{itemize}
 When a load resistance $R_L$ is applied, replace $R_d$ with $R_d\parallel R_L$ to obtain closed-loop gain.
+
+Body effect: In CG amplifier, body can't be connected to source, $i_d$ becomes
+\[i_d=g_mv_{gs}+g_{mb}v_{bs}\]
+We instead connect body to gate, making:
+\[i_d=(g_m+g_{mb})v_{gs}=g_m(1+\chi)v_{gs}\]
 \sssc{Common-base (CB) amplifier}
 Connect the base terminal to ground, apply input voltage signal $v_i$ at the emitter terminal, connect the collector terminal and ground through a collector resistance $R_c$, and take the output voltage signal $v_o$ between the collector terminal and ground.
 \[v_b=0\]
@@ -2041,9 +2050,12 @@ Thus, $A_0$ is independent of the junction area and bias point.
 \[g_m=\frac{2I_D}{V_{OV}}=\sqrt{2k_nI_D}\]
 \[r_O=\frac{V_A}{I_D}\]
 \[A_0=\frac{2V_A}{V_{OV}}=V_A\sqrt{\frac{2k_n}{I_D}}\]
-Thus, $A_0$ is dependent of bias point.
-
-
+Thus, $A_0$ is dependent of both device channel length $L$ and bias point.
+\bit
+\item The typical value of $\frac{V_{OV}}{2}$ is 75 to 150 mV.
+\item The intrinsic gain realized in a MOSFET fabricated in a modern short-channel technology is typically 10 to 40 V/V, an order of magnitude lower than that for a BJT.
+\item Although higher gain can be obtained at lower $I_D$, the price paid is a lower $g_m$ and less ability to drive capacitive loads, and a decrease in bandwidth.
+\eit
 \ssc{MOS current mirror}
 \sssc{MOS current mirror}
 An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$.
@@ -2075,6 +2087,56 @@ Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$
 \[v_o=i_or_{O2}=g_{m2}r_{O2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
 Short-circuit current gain is:
 \[A_{is}=\frac{i_o}{i_i}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})=\frac{g_{m2}}{g_{m1}}{1+\frac{1}{g_{m1}r_{O1}}}\]
+\ssc{Cascode amplifier}
+\sssc{Definition}
+Cascoding refers to the use of CG or CB transistor to provide current buffering for the output of a CS or CE amplifier.
+\sssc{NMOS cascode amplifier}
+Let there be NMOS $Q_1,Q_2$. Connect the source terminal of $Q_1$ to ground, connect ac input $v_i$ to the gate terminal of $Q_1$, connect the drain terminal of $Q_1$ and the source terminal of $Q_2$, connect the gate terminal of $Q_2$ to ac ground, connect a constant current source $I_D$ into the drain terminal of $Q_2$, and take the drain terminal of $Q_2$ as output terminal.
+\sssc{Small-signal model}
+The small-signal model can be modeled as: a VCCS from the drain terminal of $Q_1$ to ground enforcing
+\[i_{d1}=g_{m1}v_i\]
+in parallel with a resistance $r_{O1}$, and a VCCS from the drain terminal of $Q_2$ to the drain terminal of $Q_1$ enforcing
+\[i_{d2}=-g_{m2}v_{d1}\]
+where $g_{m2}$ is redefined with factor $(1+\chi)$ if with body effect, in parallel with a resistance $r_{O2}$.
+\sssc{Small-signal analysis as an amplifier}
+\[R_i=\infty\]
+\[v_{d1}=-i_{d1}r_{O1}=-g_{m1}r_{O1}v_i\]
+\[v_{d2}-v_{d1}=-i_{d2}r_{O2}=g_{m2}r_{O2}v_{d1}=-g_{m1}r_{O1}g_{m2}r_{O2}v_i\]
+\[v_{d2}=-g_{m1}r_{O1}\qty(g_{m2}r_{O2}+1)v_i\]
+\[A_{vo}=-g_{m1}r_{O1}\qty(g_{m2}r_{O2}+1)\]
+\[R_o=g_{m2}r_{O1}r_{O2}+r_{O1}+r_{O2}\]
+\bpr
+\[v_i=0\]
+\[\frac{v_{d1}}{r_{O1}}-g_{m2}v_{d1}=\frac{v_{d2}-v_{d1}}{r_{O2}}\]
+\[\frac{v_{d2}-v_{d1}}{v_{d1}}=\qty(\frac{1}{r_{O1}}-g_{m2})r_{O2}\]
+\[\frac{v_{d2}}{v_{d1}}=\qty(\frac{1}{r_{O1}}-g_{m2})r_{O2}+1\]
+\[R_o=\frac{v_{d2}r_{O1}}{v_{d1}}=g_{m2}r_{O1}r_{O2}+r_{O1}+r_{O2}\]
+\epr
+Using the approximation
+\[g_{m2}r_{O1}\gg1,g_{m2}r_{O2}\gg 1\]
+We have
+\[A_{vo}=-g_{m1}g_{m2}r_{O1}r_{O2}=-A_{01}A_{02}\]
+\[R_o=g_{m2}r_{O1}r_{O2}\]
+and closed-loop gain with load $R_L$:
+\[G_v=-g_{m1}\qty(g_{m2}r_{O1}r_{O2}\paralel R_L)\]
+To remain large gain, we need a large load.
+\sssc{Cascode current source}
+Similar to cascode amplifier but 
+
+wrong: with current source replaced with power supply $V_{DD}$, $v_i$ replaced with ground, ground at source of $Q_1$ replaced with open circuit, source of $Q_1$ as the output terminal O, and gate of $Q_2$ connected to a bias voltage $V_{G2}$. The current output is
+
+\sssc{Properties of cascode amplifier}
+Cascode amplifier has the following properties:
+\bit
+\item Good high-frequency performance since Miller effect is suppressed by CG stage.
+\item High output resistance and open-loop gain.
+\item Cascode current source is typically used to remain high closed-loop gain.
+\eit
+
+
+
+
+
 \ssc{IC design philosophy}
 \sssc{IC design philosophy}
 \bit
@@ -2089,8 +2151,8 @@ A current-steering circuit is a circuit topology that directs a substantially co
 \sssc{Basic gain cell}
 A basic gain cell in IC is a transistor with source/emitter grounded, called CS/CE, loaded with a constant current source on drain/collector.
 
-Using current sources implemented with transistors is easier and more economical in terms of chip area than using resistances with reasonably precise values. Higher voltage gains can be achieved by a larger output resistance of current source.
+Using current sources implemented with transistors is easier and more economical in terms of chip area than using resistances with reasonably precise values. Higher voltage gains can be achieved by a larger output resistance of current source. And the current source works as both biasing and loading device.
 
-
+The output resistance of the current source will appear between drain/collector and source/emitter, in parallel with $r_O$, in small-signal model, which reduces voltage gain.
 
 \end{document}
