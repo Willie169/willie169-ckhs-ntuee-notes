@@ -1259,24 +1259,28 @@ g_m&\coloneq\frac{i_d}{v_{gs}}\\
 \begin{itemize}
 \item Ideal: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
-\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS connecting D and S that enforces
-\[i_d=g_mv_{gs}\]
-in parallel with a resistance $r_O$.
+or with body effect
+\[i_d=g_mv_{gs}+g_{mb}v_{bs}\]
+\item Channel-length modulation with finite output resistance $r_O$: In addition to ideal, add a resistance $r_O$ connecting D and S.
 \end{itemize}
 \sssc{Small-signal hybrid-\textpi model for voltage amplifier}
 \begin{itemize}
 \item Ideal: A linear VCCS connecting D and S that enforces
 \[i_d=g_mv_{gs}\]
+or with body effect
+\[i_d=g_mv_{gs}+g_{mb}v_{bs}\]
 in parallel with a resistance $R_D$.
+
+Assuming no body effect:
 \begin{itemize}
 \item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ds}}{v_{gs}}=-g_mR_D\]
 \item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ds}}{v_{gs}}=-g_m\qty(R_D\parallel R_L)=A_v\frac{R_L}{R_D+R_L}\]
 \end{itemize}
-\item Channel-length modulation with finite output resistance $r_O$: A linear VCCS connecting D and S that enforces
-\[i_d=g_mv_{gs}\]
-in parallel with a resistance $r_O$ and a resistance $R_D$.
+\item Channel-length modulation with finite output resistance $r_O$: In addition to ideal, add a resistance $r_O$ connecting D and S.
+
+Assuming no body effect:
 \begin{itemize}
 \item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ds}}{v_{gs}}=-g_m(R_D\parallel r_O)\]
@@ -1327,7 +1331,7 @@ The maximum magnitudes of $g_m$ and $A_v$ occur at the bias point $B$, where
 \[k_n=\frac{2(V_{DD}-V_{OV}\vert_B)}{R_D\qty(V_{OV}\vert_B)^2}\]
 \epr
 \sssc{Small-signal T-equivalent circuit model}
-Start from hybrid-$\pi$ model.
+Start from hybrid-$\pi$ model assuming no body effect.
 \begin{enumerate}
 \item Replace the VCCS with two same VCCS in series, with the node in between being X.
 \item Set the voltage of X relative S to $v_{gs}$, and thus connect G to X.
@@ -1953,9 +1957,7 @@ We additionally consider short-circuit current gain $A_i$ when input into source
 If we take the approximation $g_mr_O\gg1,g_mR_s\gg1$,
 \[A_i=1\]
 \[R_o=g_mr_OR_s\]
-Body effect: In CG amplifier, body can't be connected to source, $i_d$ becomes
-\[i_d=g_mv_{gs}+g_{mb}v_{bs}\]
-We instead connect body to gate, making:
+Body effect: In CG amplifier, body can't be connected to source. We instead connect body to gate, making:
 \[i_d=(g_m+g_{mb})v_{gs}=g_m(1+\chi)v_{gs}\]
 The CG amplifier has noninverting gain and very low input resistance, which can cause the input signal to be severely attenuated and thus might not be a good voltage amplifier. However, it has a very good high-frequency performance because $1-A_v$ is small and Miller effect is suppressed, a high output resistance, and near unity current gain, and thus is a good current buffer.
 \sssc{Common-base (CB) amplifier}
@@ -2005,6 +2007,15 @@ $v_o$ can be obtained from the voltage divider.
 Since $R_i=\infty$, overall gain considering source resistance of the input is unchanged. Since $\frac{1}{g_m}$ is usually small, $A_v$ can be close to 1.
 
 If connect $v_i$ directly to $v_o$, source resistance in $v_i$ will cause a severe attenuation of the signal. Thus we need an amplifier with near unity voltage gain and very large input resistance and low output resistance. This is where CD amplifier suits. It's used as unity-gain voltage buffer and output stage in a multistage amplifier.
+
+Body effect: In IC CD amplifier, body is typically connected to ground instead of source, this equivalent to
+\bit
+\item Ideal: The channel-length modulation equations with $r_O$ replaced with $\frac{1}{g_{mb}}$.
+\itm Channel-length modulation with finite output resistance $r_O$: The channel-length modulation equations with $r_O$ replaced with $r_O\parallal\frac{1}{g_{mb}}$.
+\eit
+If we take the approximation $\frac{1}{g_{mb}}\ll R_L,r_O$,
+\[A_v=\frac{g_{mb}}{g_m+g_{mb}}=\frac1{1+\chi}\]
+\[R_o=\frac{1}{g_m}\parallel\frac{1}{g_{mb}}=\frac1{g_m+g_{mb}}=\frac1{g_m(1+\chi)}\]
 \sssc{common-collector (CC) amplifier or emitter follower}
 Connect the collector terminal to ground, apply input voltage signal $v_i$ between the base terminal and ground, connect the emitter terminal to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal and ground.
 \[v_b=v_i\]
@@ -2071,39 +2082,8 @@ Thus, $A_0$ is dependent of both device channel length $L$ and bias point.
 \item The intrinsic gain realized in a MOSFET fabricated in a modern short-channel technology is typically 10 to 40 V/V, an order of magnitude lower than that for a BJT.
 \item Although higher gain can be obtained at lower $I_D$, the price paid is a lower $g_m$ and less ability to drive capacitive loads, and a decrease in bandwidth.
 \eit
-\ssc{MOS current mirror}
-\sssc{MOS current mirror}
-An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$.
-
-The transistors are assumed to have the same $k'_n$ if not otherwise specified.
-\sssc{DC analysis}
-Output current:
-\[I_O=I_{D2}=\frac{k_{n2}}{k_{n1}}I_{\tx{REF}}\]
-This can be used as a constant current source. When it's positive, it's called current sink.
-\bpr
-\[I_{D1}=I_{\tx{REF}}=\frac{1}{2}k_{n1}(V_{GS}-V_t)^2\]
-\[I_{D2}=I_O=\frac{1}{2}k_{n2}(V_{GS}-V_t)^2\]
-\epr
-To make sure $Q_2$ operate in saturation mode,
-\[V_O=V_{D2S}\ge V_{GS}-V_t\]
-is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
-
-Channel-length modulation can have a significant effect:
-\[r_{O2}=\frac{V_{A2}}{I_{D2}}\]
-We take the approximation:
-\[I_{O,\tx{CLM}}\approx I_O+\frac{V_O-V_{GS}}{r_{O2}}=I_O\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
-Thus, we typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
-\sssc{Small-signal analysis}
-Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$ from ground to D$_1$, resistance $\frac{1}{g_{m1}}$, from D$_1$ to ground, $r_{O1}$ (if with channel-length modulation) from D$_1$ to ground, VCCS from D$_2$ to ground enforcing $i_{d2}=g_{m2}v_{gs}$, and $r_{O2}$ (if with channel-length modulation) from D$_2$ to ground. Thus
-\[R_i=\frac{1}{g_{m1}}\parallel r_{O1}\]
-\[v_{gs}=\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
-\[i_o=i_{d2}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
-\[R_o=r_{O2}\]
-\[v_o=i_or_{O2}=g_{m2}r_{O2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
-Short-circuit current gain is:
-\[A_{is}=\frac{i_o}{i_i}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})=\frac{g_{m2}}{g_{m1}}{1+\frac{1}{g_{m1}r_{O1}}}\]
 \ssc{Cascode amplifier and cascode current source}
-\sssc{Definition}
+\sssc{Cascoding}
 Cascoding refers to the use of CG or CB transistor to provide current buffering for the output of a CS or CE amplifier.
 \sssc{NMOS cascode amplifier}
 Let there be NMOS $Q_1,Q_2$. Connect the source terminal of $Q_1$ to ground, connect ac input $v_i$ to the gate terminal of $Q_1$, connect the drain terminal of $Q_1$ and the source terminal of $Q_2$, connect the gate terminal of $Q_2$ to ac ground, connect a constant current source $I_D$ into the drain terminal of $Q_2$, and take the drain terminal of $Q_2$ as output terminal.
@@ -2198,13 +2178,44 @@ and for some particular loads:
 \sssc{Cascode current source}
 Similar to cascode amplifier but with the two gates connected to dc bias voltages, current source removed, and output current used as current source. The current output is determined by the bias voltages. NMOS cascode current source has negative current directed outwards, called a current sink, while PMOS cascode current source has positive current directed outwards.
 \sssc{Cascode amplifier with cascode current source}
-The cascode current source has large output resistance, making the closed-loop gain of cascode amplifier large. The current source and amplifier are one NMOS and one PMOS to match current direction. Their grounds can be and often are different.
+The cascode current source has large output resistance, making the closed-loop gain of cascode amplifier large. The current source and amplifier are one NMOS and one PMOS to match current direction. Their dc grounds can be and often are different.
 
 Suppose we use a PMOS cascode current source of transistors $Q_3,Q_4$ with output resistance $R_{OP}$ and a NMOS cascode amplifier of transistors $Q_1,Q_2$ with output resistance $R_{ON}$. We take approximation $g_mr_O\gg1$ for every pair of $g_m$ and $r_O$ from possibly different transistors.
 \[A_v=-g_{m1}(R_{ON}\parallel R_{OP})\]
 If all four transistors have same $g_m$ and $r_O$,
 \[A_v=-\frac{1}{2}A_0^{\pht{0}2}\]
+\ssc{MOS current mirror}
+\sssc{MOS current mirror}
+An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$.
 
+The transistors are assumed to have the same $k'_n$ if not otherwise specified.
+\sssc{DC analysis}
+Output current:
+\[I_O=I_{D2}=\frac{k_{n2}}{k_{n1}}I_{\tx{REF}}\]
+This can be used as a constant current source. When it's positive, it's called current sink.
+\bpr
+\[I_{D1}=I_{\tx{REF}}=\frac{1}{2}k_{n1}(V_{GS}-V_t)^2\]
+\[I_{D2}=I_O=\frac{1}{2}k_{n2}(V_{GS}-V_t)^2\]
+\epr
+To make sure $Q_2$ operate in saturation mode,
+\[V_O=V_{D2S}\ge V_{GS}-V_t\]
+is required. The minimum $V_O$ required for its proper operation is denoted $V_{CS\tx{min}}$.
+
+Channel-length modulation can have a significant effect:
+\[r_{O2}=\frac{V_{A2}}{I_{D2}}\]
+We take the approximation:
+\[I_{O,\tx{CLM}}\approx I_O+\frac{V_O-V_{GS}}{r_{O2}}=I_O\qty(1+\frac{V_O-V_{GS}}{V_{A2}})\]
+Thus, we typically give $Q_2$ relatively long channel to obtain a higher $r_{O2}$.
+\sssc{Small-signal analysis}
+Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$ from ground to D$_1$, resistance $\frac{1}{g_{m1}}$, from D$_1$ to ground, $r_{O1}$ (if with channel-length modulation) from D$_1$ to ground, VCCS from D$_2$ to ground enforcing $i_{d2}=g_{m2}v_{gs}$, and $r_{O2}$ (if with channel-length modulation) from D$_2$ to ground. Thus
+\[R_i=\frac{1}{g_{m1}}\parallel r_{O1}\]
+\[v_{gs}=\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
+\[i_o=i_{d2}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
+\[R_o=r_{O2}\]
+\[v_o=i_or_{O2}=g_{m2}r_{O2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
+Short-circuit current gain is:
+\[A_{is}=\frac{i_o}{i_i}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})=\frac{g_{m2}}{g_{m1}}{1+\frac{1}{g_{m1}r_{O1}}}\]
+\sssc{Cascode current mirror}
 
 
 
