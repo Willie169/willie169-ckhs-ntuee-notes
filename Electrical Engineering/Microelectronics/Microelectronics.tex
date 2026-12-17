@@ -18,6 +18,8 @@ A transducer is a device that convert a signal to a voltage or current signal or
 Signal processing includes analog signal processing (ASP), analog-to-digital converter (ADC), digital signal processor (DSP), digital-to-analog converter (DAC), amplifier, etc.
 \sssc{Differential and common-mode signal}
 For two input signals, the differential signal is the difference between them, and the common-mode signal (DC signal) is the algebraic average of them.
+\sssc{Current-steering circuit}
+A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
 \sssc{Cascade}
 Output of a component as the input of another.
 \sssc{Operating point, operation point, Q-point, quiescent point, or bias point}
@@ -2181,7 +2183,7 @@ Suppose we use a PMOS cascode current source of transistors $Q_3,Q_4$ with outpu
 If all four transistors have same $g_m$ and $r_O$,
 \[A_v=-\frac{1}{2}A_0^{\pht{0}2}\]
 \ssc{MOS current mirror}
-\sssc{Basic current mirror}
+\sssc{(Basic) current mirror}
 An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal O.
 
 Output current:
@@ -2211,6 +2213,8 @@ Let input be $i_i=i_{d1}$. The small-signal model is: input current source $i_i$
 \[v_o=i_or_{O2}=g_{m2}r_{O2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})i_i\]
 Short-circuit current gain is:
 \[A_{is}=\frac{i_o}{i_i}=g_{m2}\qty(\frac{1}{g_{m1}}\parallel r_{O1})=\frac{g_{m2}}{g_{m1}}{1+\frac{1}{g_{m1}r_{O1}}}\]
+\sssc{Current-steering circuit}
+We can use a NMOS current mirror with two output transistors outputting $I_2,I_3$, and use $I_3$ as reference current of a  PMOS current mirror outputting $I_5$, to achieve current-steering outputs $I_2,I_5$ of opposite direction.
 \sssc{Cascode current mirror}
 Use four transistors $Q_1,Q_2,Q_3,Q_4$ in saturation mode with same $V_t$. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_4$ ($I_{\tx{REF}}=I_{D4}$), connect the drain and gate terminals of $Q_4$, connect the gate terminals of $Q_4,Q_3$, connect the source terminal of $Q_4$ to the drain terminal of $Q_1$, connect the source terminal of $Q_3$ to the drain terminal of $Q_2$, connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_3$ as the output terminal O.
 
@@ -2236,8 +2240,6 @@ This provides a negative feedback to stabilize the current relation.
 \item Small-valued capacitors, such as pico-farad, can be easily fabricated, while chip-area considerations limits the fabrication of large-valued capacitors. Thus, techniques are used to establish signal grounds.
 \item To lower dissipated power, low power-supply voltages are used.
 \eit
-\sssc{Current-steering circuit}
-A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
 \sssc{Basic gain cell}
 A basic gain cell in IC is a transistor with source/emitter grounded, called CS/CE, loaded with a constant current source on drain/collector.
 
