@@ -1312,9 +1312,9 @@ is called closure resistance.
 \sssc{Maximum gain}
 We can write $k_n$ in terms of $V_{OV}\vert_B$:
 \[k_n=\frac{2(V_{DD}-V_{OV}\vert_B)}{R_D\qty(V_{OV}\vert_B)^2}\]
-The maximum magnitudes of $g_m$ and $A_v$ occur at the bias point $B$, where
+The maximum magnitudes of $g_m$ and $A_{vo}$ occur at the bias point $B$, where
 \[g_m\vert_B=\frac{2(V_{DD}-V_{OV}\vert_B)}{R_DV_{OV}\vert_B}\]
-\[A_v\vert_B=-\frac{2(V_{DD}-V_{OV}\vert_B)}{V_{OV}\vert_B}\]
+\[A_{vo}\vert_B=-\frac{2(V_{DD}-V_{OV}\vert_B)}{V_{OV}\vert_B}\]
 \bpr
 \[k_nR_DV_{OV}\vert_B+1=\sqrt{2k_nR_DV_{DD}+1}\]
 \[R_D^2\qty(V_{OV}\vert_B)^2k_n^2+2R_DV_{OV}\vert_Bk_n+1=2R_DV_{DD}k_n+1\]
@@ -1622,11 +1622,11 @@ in parallel with a resistance $r_O$, and a resistance $r_{\pi}$ connecting betwe
 \end{itemize}
 in parallel with a resistance $R_C$.
 \begin{itemize}
-\item Open-circuit voltage gain $A_v$:
-\[A_v=\frac{v_{ce}}{v_{be}}=-g_mR_C=-\frac{I_CR_C}{V_T}\]
-Thus, $A_v$ is proportional to the voltage $I_CR_C$ across $R_C$.
+\item Open-circuit voltage gain $A_{vo}$:
+\[A_{vo}=\frac{v_{ce}}{v_{be}}=-g_mR_C=-\frac{I_CR_C}{V_T}\]
+Thus, $A_{vo}$ is proportional to the voltage $I_CR_C$ across $R_C$.
 \item Closed-circuit voltage gain $G_v$ with load $R_L$:
-\[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel R_L)=A_v\frac{R_L}{R_C+R_L}\]
+\[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel R_L)=A_{vo}\frac{R_L}{R_C+R_L}\]
 \end{itemize}
 \item Early effect with finite output resistance $r_O$:
 \begin{itemize}
@@ -1637,10 +1637,10 @@ Thus, $A_v$ is proportional to the voltage $I_CR_C$ across $R_C$.
 \end{itemize}
 in parallel with a resistance $r_O$ and a resistance $R_D$.
 \begin{itemize}
-\item Open-circuit voltage gain $A_v$:
-\[A_v=\frac{v_{ce}}{v_{be}}=-g_m(R_C\parallel r_O)\]
+\item Open-circuit voltage gain $A_{vo}$:
+\[A_{vo}=\frac{v_{ce}}{v_{be}}=-g_m(R_C\parallel r_O)\]
 \item Closed-circuit voltage gain $G_v$ with load $R_L$:
-\[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel r_O\parallel R_L)=A_v\frac{R_L}{R_C\parallel r_O+R_L}\]
+\[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel r_O\parallel R_L)=A_{vo}\frac{R_L}{R_C\parallel r_O+R_L}\]
 \end{itemize}
 \end{itemize}
 Thus, the voltage amplifier is inverting, and Early effect will reduce the magnitudes of voltage gain.
@@ -1667,7 +1667,7 @@ An NPN has two important intrinsic junction capacitance: base-emitter junction c
 \ssc{Biasing transistor}
 \sssc{Voltage gain and allowable signal swing}
 \bit
-\item Voltage gain: The ideal open-circuit voltage gain is for NMOS $A_v=-g_mR_D=-\sqrt{2k_nI_D}R_D$ and for NPN $A_v=-g_mR_C=-\frac{I_CR_C}{V_T}$. Thus, we want the voltage across $R_D$/$R_C$ to be large to obtain high voltage gain.
+\item Voltage gain: The ideal open-circuit voltage gain is for NMOS $A_{vo}=-g_mR_D=-\sqrt{2k_nI_D}R_D$ and for NPN $A_{vo}=-g_mR_C=-\frac{I_CR_C}{V_T}$. Thus, we want the voltage across $R_D$/$R_C$ to be large to obtain high voltage gain.
 \item Output headroom: Right at cutoff edge, for NMOS $I_D=0$ and $V_D=V_{DD}$, and for NPN, $I_C=0$ and $V_C=V_{CC}$. Thus the allowable upwards signal swing at output before cutoff is approximately the voltage across, for NMOS $R_D$, i.e., $I_DR_D$, and for NPN $R_C$, i.e., $I_CR_C$.
 \item Output legroom (NMOS): Right at triode edge, $V_{DS}=V_{OV}$. Thus, the allowable downwards signal swing at output before saturation is approximately $V_{DS}-V_{OV}$.
 \item Output legroom (NPN): Right at saturation edge, $V_{BC}=V_{th,BC}\approx 0$, the allowable downwards signal swing at output before saturation is approximately $V_{CB}$.
@@ -2030,7 +2030,9 @@ $v_o$ can be obtained from the voltage divider.
 Darlington configuration is an enhancement of the emitter follower and contains two BJT $Q_1,Q_2$. Connect the collector terminals of both $Q_1,Q_2$ to ground, connect the emitter terminal of $Q_1$ to the base terminal of $Q_2$, apply input voltage signal $v_i$ between the base terminal of $Q_1$ and ground, connect the emitter terminal of $Q_2$ to ground through a load resistance $R_L$, and take the output voltage signal $v_o$ between the emitter terminal of $Q_2$ and ground.
 \ssc{MOS current mirror}
 \sssc{MOS current mirror}
-An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$. The transistors are assumed to have the same $k'_n$ if not otherwise specified.
+An input NMOS transistor $Q_1$, and one (or more with same connections) output transistors $Q_2$, all in saturation mode with same $V_t$ without channel-length modulation are used to mirror a reference current $I_{\tx{REF}}$, which can be the current through a resistor from a power-supply voltage. Connect current source $I_{\tx{REF}}$ to the drain terminal of $Q_1$ ($I_{\tx{REF}}=I_{D1}$), connect the drain and gate terminals of $Q_1$, connect the gate terminals of $Q_1,Q_2$, connect the source terminals of both $Q_1,Q_2$ to ground, and take the drain terminal of $Q_2$ as the output terminal $O$.
+
+The transistors are assumed to have the same $k'_n$ if not otherwise specified.
 \sssc{DC analysis}
 Output current:
 \[I_O=I_{D2}=\frac{k_{n2}}{k_{n1}}I_{\tx{REF}}\]
@@ -2069,6 +2071,8 @@ Short-circuit current gain is:
 \sssc{Current-steering circuit}          A current-steering circuit is a circuit topology that directs a substantially constant current to one of two (or more) paths.
 \sssc{Basic gain cell}
 A basic gain cell in IC is a transistor with source/emitter grounded, called CS/CE, loaded with a constant current source on drain/collector.
+
+Using current sources implemented with transistors is easier and more economical in terms of chip area than using resistances with reasonably precise values. Higher voltage gains can be achieved by a larger output resistance of current source.
 
 
 
