@@ -1196,11 +1196,13 @@ A technology was developed that permits the fabrication of both NMOS and PMOS tr
 (N.D) to[short, l={\texttt{drain}}] ++(0,-0.5) coordinate(N-D)
 (N.S) to[short, l={\texttt{source}}] ++(0,-0.5) coordinate(N-S)
 (N.G) to[short, l={\texttt{gate}}] ++(-0.5,0) coordinate(N-G)
+(N.B) to[short, l={\texttt{body}}] ++(0,-1) coordinate(N-B)
 ;
 \draw (10,0) node[pmos](P){\texttt{PMOS}}
 (P.S) to[short, l={\texttt{source}}] ++(0,-0.5) coordinate(P-S)
 (P.D) to[short, l={\texttt{drain}}] ++(0,-0.5) coordinate(P-D)
 (P.G) to[short, l={\texttt{gate}}] ++(-0.5,0) coordinate(P-G)
+(P.B) to[short, l={\texttt{body}}] ++(0,-1) coordinate(P-B)
 ;
 \end{tikzpicture}
 \end{center}
@@ -1614,18 +1616,13 @@ Relations:
 \begin{itemize}
 \item Either a linear CCCS connecting C and E that enforces
 \[i_c=\beta i_b\]
+\item or a linear CCCS connecting C and E that enforces
+\[i_c=\alpha i_e\]
 \item or a linear VCCS connecting C and E that enforces
 \[i_c=g_mv_{be}\]
 \end{itemize}
 and a resistance $r_{\pi}$ connecting between B and E.
-\item Early effect with finite output resistance $r_O$:
-\begin{itemize}
-\item Either a linear CCCS connecting C and E that enforces
-\[i_c=\beta i_b\]
-\item or a linear VCCS connecting C and E that enforces
-\[i_c=g_mv_{be}\]
-\end{itemize}
-in parallel with a resistance $r_O$, and a resistance $r_{\pi}$ connecting between B and E.
+\item Early effect with finite output resistance $r_O$: In addition to ideal, add a resistance $r_O$ connecting C and E.
 \end{itemize}
 \sssc{Small-signal hybrid-\textpi model for voltage amplifier}
 \begin{itemize}
@@ -1633,6 +1630,8 @@ in parallel with a resistance $r_O$, and a resistance $r_{\pi}$ connecting betwe
 \begin{itemize}
 \item Either a linear CCCS connecting C and E that enforces
 \[i_c=\beta i_b\]
+\item or a linear CCCS connecting C and E that enforces
+\[i_c=\alpha i_e\]
 \item or a linear VCCS connecting C and E that enforces
 \[i_c=g_mv_{be}\]
 \end{itemize}
@@ -1644,14 +1643,7 @@ Thus, $A_v$ is proportional to the voltage $I_CR_C$ across $R_C$.
 \item Closed-circuit voltage gain $G_v$ with load $R_L$:
 \[G_v=\frac{v_{ce}}{v_{be}}=-g_m\qty(R_C\parallel R_L)=A_v\frac{R_L}{R_C+R_L}\]
 \end{itemize}
-\item Early effect with finite output resistance $r_O$:
-\begin{itemize}
-\item Either a linear CCCS connecting C and E that enforces
-\[i_c=\beta i_b\]
-\item or a linear VCCS connecting C and E that enforces
-\[i_c=g_mv_{be}\]
-\end{itemize}
-in parallel with a resistance $r_O$ and a resistance $R_D$.
+\item Early effect with finite output resistance $r_O$: In addition to ideal, add a resistance $r_O$ connecting C and E.
 \begin{itemize}
 \item Open-circuit voltage gain $A_v$:
 \[A_v=\frac{v_{ce}}{v_{be}}=-g_m(R_C\parallel r_O)\]
@@ -1672,8 +1664,6 @@ This is the T-equivalent circuit model, where C, E, B are the three vertices of 
 
 For that with Early effect with finite output resistance $r_O$, the resistance $r_O$ connecting C and E remains.
 
-It is still equivalent if we replace the VCCS/CCCS with a CCCS enforcing
-\[i_c=\alpha i_e.\]
 When a resistance is connected between E and ground, T-equivalent circuit model is often preferred.
 \sssc{MOSFET and BJT comparison}
 NPN BJT and NMOS, and PNP BJT and PMOS, have the same small-signal model with the correspondence B and G, C and D, and E and S except that the resistance that is $\frac{1}{g_m}$ in MOS is $r_e$ in BJT, and current into B is nonzero while current into G is.
