@@ -2116,8 +2116,7 @@ where $g_{m2}$ is redefined with factor $(1+\chi)$ if with body effect, in paral
 \epr
 Closed-loop gain with load $R_L$:
 \[G_v=-g_{m1}r_{O1}\qty(g_{m2}r_{O2}+1)\frac{R_L}{R_o+R_L}\]
-Using the approximation
-\[g_{m2}r_{O1}\gg1,g_{m2}r_{O2}\gg 1\]
+Using the approximation $g_{m2}r_{O1}\gg1,g_{m2}r_{O2}\gg 1$:
 \[A_v=-g_{m1}g_{m2}r_{O1}r_{O2}=-A_{01}A_{02}\]
 \[R_o=g_{m2}r_{O1}r_{O2}\]
 \[G_v=-g_{m1}\qty(g_{m2}r_{O1}r_{O2}\paralel R_L)\]
@@ -2125,21 +2124,62 @@ To remain large gain, we need a large load.
 
 Cascode amplifier has high output resistance, high open-loop gain, and good high-frequency performance since Miller effect is suppressed by CG stage.
 \sssc{Distributed gain}
-With a load $R_L$, take the drain terminal of $Q_1$ as output terminal of first stage and input terminal of second stage. Take the same approximation.
+With a load $R_L$, take the drain terminal of $Q_1$ as output terminal of first stage and input terminal of second stage. Let
+\[R_{d1}=r_{O1}\parallel R_{i2}\]
 \[G_{v1}=\frac{v_{d1}}{v_i}\]
 \[G_{v2}=\frac{v_{d2}}{v_{d1}}\]
+We have
 \[G_v=G_{v1}G_{v2}=-g_{m1}\qty(g_{m2}r_{O1}r_{O2}\paralel R_L)\]
 \[R_{i1}=R_i\]
 \[R_{o2}=R_o\]
 \[R_{o1}=r_{O1}\]
-\[G_{v1}=-g_{m1}\qty(r_{O1}\parallel R_{i2})\]
-\[R_{i2}=\]
+\[G_{v2}=g_{m1}r_{O1}(g_{m2}r_{O2}+1)\frac{R_L}{R_o+R_L}\]
+\[G_{v1}=-g_{m1}r_{O1}\frac{r_{O2}+R_L}{R_o+R_L}=-g_{m1}\qty(r_{O1}\parallel R_{i2})\]
+\[R_{i2}=\frac{r_{O2}+R_L}{g_{m2}r_{O2}+1}\]
 \bpr
 \[\frac{v_{d1}}{r_{O1}}-\frac{v_{d2}-v_{d1}}{r_{O2}}+g_{m1}v_i+g_{m2}v_{d1}=0\]
 \[\frac{v_{d2}-v_{d1}}{r_{O2}}-g_{m2}v_{d1}+\frac{v_{d2}}{R_L}=0\]
+\[G_{v2}=g_{m1}r_{O1}(g_{m2}r_{O2}+1)\frac{R_L}{R_o+R_L}\]
+\[G_{v1}=-g_{m1}r_{O1}\frac{r_{O2}+R_L}{R_o+R_L}\]
+\[G_{v1}=-g_{m1}\qty(r_{O1}\parallel R_{i2})\]
+\[\frac{R_{i2}}{r_{O1}+R_{i2}}=\frac{r_{O2}+R_L}{R_o+R_L}=1-\frac{r_{O1}}{r_{O1}+R_{i2}}\]
+\[\ba
+R_{i2}&=\frac{r_{O1}}{1-\frac{r_{O2}+R_L}{R_o+R_L}}-r_{O1}\\
+      &=\frac{r_{O1}\qty(R_o+R_L)}{R_o-r_{O2}}-r_{O1}\\
+      &=\frac{r_{O1}\qty(r_{O2}+R_L)}{R_o-r_{O2}}\\
+      &=\frac{r_{O1}\qty(r_{O2}+R_L)}{R_o-r_{O2}}\\
+      &=\frac{r_{O1}\qty(r_{O2}+R_L)}{g_{m2}r_{O1}r_{O2}+r_{O1}}\\
+      &=\frac{r_{O2}+R_L}{g_{m2}r_{O2}+1}
+\ea\]
 \epr
-
-
+Using the approximation $g_{m2}r_{O1}\gg1,g_{m2}r_{O2}\gg 1$:
+\[G_{v2}=g_{m1}g_{m2}r_{O1}r_{O2}\frac{R_L}{R_o+R_L}\]
+\[G_{v1}=-g_{m1}r_{O1}\frac{r_{O2}+R_L}{R_o+R_L}=-g_{m1}\qty(r_{O1}\parallel R_{i2})\]
+\[R_{i2}=\frac{r_{O2}+R_L}{g_{m2}r_{O2}}=\frac{R_L}{g_{m2}r_{O2}}+\frac{1}{g_{m2}}\]
+If two transistors are the same:
+\[R_o=g_mr_O^2\]
+\[G_{v2}=g_m(R_o\parallel R_L)\]
+and for some particular loads:
+\bit
+\itm $R_L=\infty$:
+\[R_{i2}=\infty\]
+\[R_{d1}=r_O\]
+\[G_{v1}=-g_mr_O\]
+\[G_{v2}=g_mr_O\]
+\[G_v=-(g_mr_O)^2\]
+\itm $R_L=g_mr_O^2$:
+\[R_{i2}=r_O\]
+\[R_{d1}=\frac{1}{2}r_O\]
+\[G_{v1}=-\frac{1}{2}g_mr_O\]
+\[G_{v2}=g_mr_O\]
+\[G_v=-\frac{1}{2}(g_mr_O)^2\]
+\itm $R_L=r_O$:
+\[R_{i2}=\frac{2}{g_m}\]
+\[R_{d1}=\frac{2}{g_m}\]
+\[G_{v1}=-2\]
+\[G_{v2}=\frac{1}{2}g_mr_O\]
+\[G_v=-(g_mr_O)^2\]
+\eit
 \sssc{Cascode current source}
 Similar to cascode amplifier but with the two gates connected to dc bias voltages, current source removed, and output current used as current source. The current output is determined by the bias voltages. NMOS cascode current source has negative current directed outwards, called a current sink, while PMOS cascode current source has positive current directed outwards.
 \sssc{Cascode amplifier with cascode current source}
