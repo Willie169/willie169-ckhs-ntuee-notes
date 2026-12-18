@@ -622,7 +622,7 @@ A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ keys has e
 Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 $2^h-1\le n\le 4^h-1$.
 
-\ti{Proof.} $\sum_{j=0}^{h-1}2^j=2^h-1$. $3\sum_{j=0}^{h-1}4^j=3\frac{4^h-1}{4-1}=4^h-1$. $\log_4(n+1)\le h\le\log_2(n+1)$. Thus $h=\Theta(\log n)$.
+$\log_4(n+1)\le h\le\log_2(n+1)$. Thus $h=\Theta(\log n)$.
 
 \tb{Searching and finding minimum/maximum}
 
@@ -775,7 +775,9 @@ We will denote the number of internal nodes $n$ and the black height $b$.
 
 $b\le h\le 2b$. $2^b-1\le n\le 4^b-1$.
 
-\ti{Proof.} No red nodes: $h=b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1$. All black nodes have two red children: $h=2b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1$. $\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)$. $b=\Theta(\log n)$. $h=\Theta(b)=\Theta(\log n)$. Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
+\ti{Proof.} No red nodes: $h=b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1$. All black nodes have two red children: $h=2b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1$.
+
+$\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)$. $b=\Theta(\log n)$. $h=\Theta(b)=\Theta(\log n)$. Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
 
 \tb{Bottom-up insertion}
 
@@ -1084,15 +1086,11 @@ Consolidation restore the property that for each integer $k$, there is at most 1
 
 The time complexity is $O(\log n)$.
 
-\ti{Proof.} Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t=O(\log n)$.
-
 \tb{Merge / union}
 
 To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, and then consolidate, and then, for the variant with minimum pointer, traverse the root list and update it.
 
 The time complexity is $O(\log n)$ with $n$ the number of nodes in the merged tree.
-
-\ti{Proof.} Suppose we merge two heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees. Merging root list has time complexity $O(t_1+t_2)$. Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t_1+t_2$. $T(n)=O(t_1+t_2)+(t_1+t_2)O(1)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)$.
 
 \tb{Finding minimum (min-heap) / maximum (max-heap)}
 
@@ -1316,8 +1314,6 @@ $n\ge S(D)$. $D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)$.
 
 The time complexity of consolidation is worst-case $O(n)$ and amortized $O(\log n)$.
 
-\ti{Proof.} Actual cost: Each link decrease $t$ by 1, so at most $t-1=O(t)$ links occur. The final $A$ has size $O(D)$. Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$. Amortized cost: The potential change is at most $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
-
 \tb{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
 
 The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
@@ -1344,8 +1340,6 @@ Let the node to be increased be $c$.
 \een
 \een
 The time complexity is worst-case $O(n)$ and amortized $O(\log n)$.
-
-\ti{Proof.} Consolidation plus decrease-key.
 
 \tb{As priority queue}
 
