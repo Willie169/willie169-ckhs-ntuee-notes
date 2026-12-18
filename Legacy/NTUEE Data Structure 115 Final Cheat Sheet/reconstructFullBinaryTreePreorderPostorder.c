@@ -1,4 +1,4 @@
-/* P - preorder array (size num), Q - postorder array (size num) */
+// P - preorder array (size num), Q - postorder array (size num)
 Node *construct(int *P, int *Q, int num) {
   if (num <= 0)
     return NULL;
