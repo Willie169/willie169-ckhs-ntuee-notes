@@ -302,18 +302,9 @@ The number $T_n$ of distinct shapes of BSTs with $n$ nodes is:
 $T_0=1$. $T_n=\sum_{i=0}^{n-1}T_iT_{n-1-i},\quad n\in\bbN$. $T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0$.
 
 \ti{Proof.} Obviously
-$T_0=T_1=1$.
-
-Let the values be
-$k_1<k_2<\ldots<k_n$.
-
-Suppose we choose $k_i$ as root, where $1\le i\le n$. The left subtree contains $k_1,\ldots,k_{i-1}$, so it has $i-1$ nodes and $T_{i-1}$ possible combinations. The right subtree contains $k_{i+1},\ldots,k_n$, so it has $n-1$ nodes and $T_{n-i}$ possible combinations.
-
-Summing over all choices gives
-$T_n=\sum_{i=1}^nT_{i-1}T_{n-i}=\sum_{i=0}^{n-1}T_iT_{n-1-i}$.
-
-Using generating function:
-$C(x)=\sum_{n=0}^{\infty}T_nx^n$. $C(x)=1+xC(x)^2$. $C(x)=\frac{1\pm\sqrt{1-4x}}{2x}$. $C(0)=\mp\frac{1}{\sqrt{1-4x}}=T(0)=1$. $C(x)=\frac{1-\sqrt{1-4x}}{2x}=\sum_{n=0}^{\infty}\frac{1}{(n+1)}\binom{2n}{n}x^n$. $T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0$.
+$T_0=T_1=1$. Let the values be
+$k_1<k_2<\ldots<k_n$. Suppose we choose $k_i$ as root, where $1\le i\le n$. The left subtree contains $k_1,\ldots,k_{i-1}$, so it has $i-1$ nodes and $T_{i-1}$ possible combinations. The right subtree contains $k_{i+1},\ldots,k_n$, so it has $n-1$ nodes and $T_{n-i}$ possible combinations. Summing over all choices gives
+$T_n=\sum_{i=1}^nT_{i-1}T_{n-i}=\sum_{i=0}^{n-1}T_iT_{n-1-i}$. Using generating function: $C(x)=\sum_{n=0}^{\infty}T_nx^n$. $C(x)=1+xC(x)^2$. $C(x)=\frac{1\pm\sqrt{1-4x}}{2x}$. $C(0)=\mp\frac{1}{\sqrt{1-4x}}=T(0)=1$. $C(x)=\frac{1-\sqrt{1-4x}}{2x}=\sum_{n=0}^{\infty}\frac{1}{(n+1)}\binom{2n}{n}x^n$. $T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0$.
 
 \tb{AVL tree (Adelson-Velsky and Landis tree)}
 
@@ -394,16 +385,7 @@ $B_0=1$. $B_1=1$. $B_h=2B_{h-1}B_{h-2},\quad h-1\in\bbN$. $B_h=2^{F_{h+1}-1},\qu
 
 where $F_n$ is the Fibonacci sequence.
 
-\ti{Proof.} To minimize the number of nodes, the two subtrees of root must be the AVL tree with height $h-1,h-2$ and minimum number of nodes, which have $B_{h-1},B_{h-2}$ distinct shapes respectively. There are two possible arrangements:
-\begin{itemize}
-\item Left subtree has height $h-1$, and right subtree has height $h-2$.
-\item Left subtree has height $h-2$, and right subtree has height $h-1$.
-\end{itemize}
-Thus,
-$B_h=2B_{h-1}B_{h-2}$.
-
-Let
-$C_h=\log_2B_h$. $C_h=C_{h-1}+C_{h-2}+1$. $C_h=F_{h+1}-1$.
+\ti{Proof.} To minimize the number of nodes, the two subtrees of root must be the AVL tree with height $h-1,h-2$ and minimum number of nodes, which have $B_{h-1},B_{h-2}$ distinct shapes respectively. There are two possible arrangements: Left subtree has height $h-1$, and right subtree has height $h-2$. Left subtree has height $h-2$, and right subtree has height $h-1$. Thus, $B_h=2B_{h-1}B_{h-2}$. Let $C_h=\log_2B_h$. $C_h=C_{h-1}+C_{h-2}+1$. $C_h=F_{h+1}-1$.
 
 \tb{Splay tree}
 
@@ -556,46 +538,27 @@ $P(T_0)-P(T_m)\le\sum_{x\in T}\log_2(\frac{W}{w(x)})=O\qty(\sum_{x\in T}\log(\fr
 The cost of performing a sequence of $m$ accesses in a splay tree containing $n$ nodes is
 $O(m\log n+n\log n)$.
 
-\ti{Proof.} Take a constant weight, e.g.,
-$w(x)=1$.
-
-Then
-$W=n$. $A_i=O(\log n)$. $P(T_0)-P(T_m)=O(n\log n)$.
-
-This theorem implies that splay trees perform at least as well as AVL trees on sequences of at least $n$ accesses.
+\ti{Proof.} Take a constant weight, e.g., $w(x)=1$. Then $W=n$. $A_i=O(\log n)$. $P(T_0)-P(T_m)=O(n\log n)$. This theorem implies that splay trees perform at least as well as AVL trees on sequences of at least $n$ accesses.
 
 \tb{Static optimality theorem}
 
-The cost of performing a sequence of $m$ accesses in a splay tree $T$ containing $n$ nodes, with each node accessed at least once and $q_x$ being the number of times node $x$ is accessed, is
-$O\qty(m+\sum_{x\in T}q_x\log(\frac{m}{q_x}))$.
+The cost of performing a sequence of $m$ accesses in a splay tree $T$ containing $n$ nodes, with each node accessed at least once and $q_x$ being the number of times node $x$ is accessed, is $O\qty(m+\sum_{x\in T}q_x\log(\frac{m}{q_x}))$.
 
-\ti{Proof.} Let
-$w(x)=q_x$.
-
-Then
-$W=m$. $A_i=O\qty(\log(\frac{m}{q_x})+1)$. $\sum_{i=1}^mA_i=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x})+m)$. $q_x\ge 1$. $P(T_0)-P(T_m)=O\qty(\sum_{x\in T}\log(\frac{m}{q_x}))=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x}))$.
+\ti{Proof.} Let $w(x)=q_x$. Then $W=m$. $A_i=O\qty(\log(\frac{m}{q_x})+1)$. $\sum_{i=1}^mA_i=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x})+m)$. $q_x\ge 1$. $P(T_0)-P(T_m)=O\qty(\sum_{x\in T}\log(\frac{m}{q_x}))=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x}))$.
 
 \tb{Working set theorem}
 
 The cost of performing a sequence $S$ of $m$ accesses in a splay tree $T$ containing $n$ nodes, with $t(x)$ being the number of distinct nodes accessed before the previous time node $x$ was accessed for each $x\in S$, is
 $O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))$.
 
-\ti{Proof.} Let
-$w(x)=(t(x)+1)^{-2}$.
-
-The weights is a permutation of
-$\qty{\frac{1}{j^2}\colon j\in\bbN_{\le n}}$.
-
-Hence
-$W\le\sum_{j=1}^n\frac{1}{j^2}=O(1)$. $A_i=O\qty(\log(t(x)+1)+1)$. $\sum_{i=1}^mA_i=O\qty(\sum_{x\in S}\log(t(x)+1)+m)$. $P(T_0)-P(T_m)=O\qty(n\log n)$.
+\ti{Proof.} Let $w(x)=(t(x)+1)^{-2}$. The weights is a permutation of $\qty{\frac{1}{j^2}\colon j\in\bbN_{\le n}}$. Hence $W\le\sum_{j=1}^n\frac{1}{j^2}=O(1)$. $A_i=O\qty(\log(t(x)+1)+1)$. $\sum_{i=1}^mA_i=O\qty(\sum_{x\in S}\log(t(x)+1)+m)$. $P(T_0)-P(T_m)=O\qty(n\log n)$.
 
 \tb{Locality property or strong balance theorem}
 
 The cost of performing a sequence of $m$ accesses in a splay tree containing $n$ nodes, with $k$ distinct nodes accessed, is
 $O(m+m\log k+n\log n)$.
 
-\ti{Proof.} Use working set theorem.
-$t(x)=O(k)$. $O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))=O(m+n\log n+m\log k)$.
+\ti{Proof.} Use working set theorem. $t(x)=O(k)$. $O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))=O(m+n\log n+m\log k)$.
 
 \tb{Top-down splay}
 
@@ -665,10 +628,7 @@ A 2-4 tree or 2-3-4 tree is a 4-way search tree where a node with $k$ keys has e
 Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 $2^h-1\le n\le 4^h-1$.
 
-\ti{Proof.} $\sum_{j=0}^{h-1}2^j=2^h-1$. $3\sum_{j=0}^{h-1}4^j=3\frac{4^h-1}{4-1}=4^h-1$. $\log_4(n+1)\le h\le\log_2(n+1)$.
-
-Thus
-$h=\Theta(\log n)$.
+\ti{Proof.} $\sum_{j=0}^{h-1}2^j=2^h-1$. $3\sum_{j=0}^{h-1}4^j=3\frac{4^h-1}{4-1}=4^h-1$. $\log_4(n+1)\le h\le\log_2(n+1)$. Thus $h=\Theta(\log n)$.
 
 \tb{Searching and finding minimum/maximum}
 
@@ -821,13 +781,7 @@ We will denote the number of internal nodes $n$ and the black height $b$.
 
 $b\le h\le 2b$. $2^b-1\le n\le 4^b-1$.
 
-\ti{Proof.} No red nodes:
-$h=b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1$.
-
-All black nodes have two red children:
-$h=2b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1$. $\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)$. $b=\Theta(\log n)$. $h=\Theta(b)=\Theta(\log n)$.
-
-Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
+\ti{Proof.} No red nodes: $h=b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1$. All black nodes have two red children: $h=2b$. $n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1$. $\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)$. $b=\Theta(\log n)$. $h=\Theta(b)=\Theta(\log n)$. Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
 
 \tb{Bottom-up insertion}
 
@@ -1054,11 +1008,7 @@ In array representation, the rightmost leaf has index $n-1$, whose parent, which
 
 The time complexity is $O(n)$.
 
-\ti{Proof.} A complete binary tree containing $n$ nodes has height $\ceil{\log_2(n+1)}$. For each integer $h\in\qty[1,\ceil{\log_2(n+1)}]$, the number $N_h$ of nodes of height $h$ is bounded by
-$N_h\le 2^{\ceil{\log_2(n+1)}-h}\le\frac{2^{\log_2(n+1)}}{2^{h-1}}=\frac{n+1}{2^{h-1}}$.
-
-And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the total time complexity is
-$T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}$. $\sum_{h=1}^{\infty}\frac{h}{2^h}=2$. $T(n)\le 4(n+1)O(1)$. $T(n)=O(n)$.
+\ti{Proof.} A complete binary tree containing $n$ nodes has height $\ceil{\log_2(n+1)}$. For each integer $h\in\qty[1,\ceil{\log_2(n+1)}]$, the number $N_h$ of nodes of height $h$ is bounded by $N_h\le 2^{\ceil{\log_2(n+1)}-h}\le\frac{2^{\log_2(n+1)}}{2^{h-1}}=\frac{n+1}{2^{h-1}}$. And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the total time complexity is $T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}$. $\sum_{h=1}^{\infty}\frac{h}{2^h}=2$. $T(n)\le 4(n+1)O(1)$. $T(n)=O(n)$.
 
 \tb{In-place sort}
 
@@ -1103,11 +1053,7 @@ A min-priority queue can be implemented as an array-represented min-heap stored 
 
 A binomial tree of order or degree $k$, denoted $B_k$, is defined recursively as, $B_0$ is singleton, $B_k$ has a root that has $k$ subtrees $B_{k-1},\ldots,B_0$ from left to right. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
 
-\ti{Proof.} By induction, $k=0$:
-$N_0=1$.
-
-Assume it holds for $0,\ldots,k-1$. For $k$:
-$N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k$.
+\ti{Proof.} By induction, $k=0$: $N_0=1$. Assume it holds for $0,\ldots,k-1$. For $k$: $N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k$.
 
 \tb{Left child, right sibling (LCRS)}
 
@@ -1152,12 +1098,7 @@ To merge two binomial heaps, merge their root list such that the trees are in in
 
 The time complexity is $O(\log n)$ with $n$ the number of nodes in the merged tree.
 
-\ti{Proof.} Suppose we merge two heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees.
-\bit
-\item Merging root list has time complexity $O(t_1+t_2)$.
-\item Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t_1+t_2$.
-\eit
-$T(n)=O(t_1+t_2)+(t_1+t_2)O(1)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)$.
+\ti{Proof.} Suppose we merge two heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees. Merging root list has time complexity $O(t_1+t_2)$. Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t_1+t_2$. $T(n)=O(t_1+t_2)+(t_1+t_2)O(1)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)$.
 
 \tb{Finding minimum (min-heap) / maximum (max-heap)}
 
@@ -1222,16 +1163,7 @@ To insert $m$ keys to a min-binomial heap $H$ of $n$ nodes:
 \een
 The time complexity is $O(m+\log n)$.
 
-\ti{Proof.} Let $H'$ after construction of it and $H$ before insertion have $t_1,t_2$ trees.
-$t_1\le\floor{\log_2m}+1=O(\log m)$. $t_2\le\floor{\log_2n}+1=O(\log n)$.
-
-\bit
-\item Traversal of $m$ nodes costs $O(m)$.
-\item During construction of $H'$, we reduce the number of tree from $m$ to at most $t_1$. Therefore, the number of linkings occurred is $O(m)$. Each linking of trees of equal order costs $O(1)$, so constructing $H'$ costs $O(m)$.
-\item Merging root list has time complexity $O(t_1+t_2)$.
-\item Each linking of trees of equal order costs $O(1)$. And the number of linkings during merging is at most $t_1+t_2$.
-\eit
-$T(n)=O(m)+O(t_1+t_2)+(t_1+t_2)O(1)=O(m+\log m+\log n)=O(m+\log n)$.
+\ti{Proof.} Let $H'$ after construction of it and $H$ before insertion have $t_1,t_2$ trees. $t_1\le\floor{\log_2m}+1=O(\log m)$. $t_2\le\floor{\log_2n}+1=O(\log n)$. Traversal of $m$ nodes costs $O(m)$. During construction of $H'$, we reduce the number of tree from $m$ to at most $t_1$. Therefore, the number of linkings occurred is $O(m)$. Each linking of trees of equal order costs $O(1)$, so constructing $H'$ costs $O(m)$. Merging root list has time complexity $O(t_1+t_2)$. Each linking of trees of equal order costs $O(1)$. And the number of linkings during merging is at most $t_1+t_2$. $T(n)=O(m)+O(t_1+t_2)+(t_1+t_2)O(1)=O(m+\log m+\log n)=O(m+\log n)$.
 
 \tb{As priority queue}
 
@@ -1369,30 +1301,20 @@ Decreasing a node $c$ in a min-heap might make it less than its parent.
 \eit
 The time complexity is worst-case $O(n)$ and amortized $O(1)$.
 
-\ti{Proof.} If no cuts occur, actual cost is $O(1)$, potential change is 0, and amortized cost is $O(1)$.
-
-Otherwise, let the number of cascading cuts be $c$. Actual cost is $O(c)=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since
-\bit
-\item each cascading cut except the first cut unmarks a node, and
-\item the last cascading cut potentially mark a node.
-\eit
-Thus the potential change is at most $c+2(-c+2)=4-c$. Let the actual cost be $c+O(1)$, the amortized cost is $c+O(1)+4-c=O(1)$.
+\ti{Proof.} If no cuts occur, actual cost is $O(1)$, potential change is 0, and amortized cost is $O(1)$. Otherwise, let the number of cascading cuts be $c$. Actual cost is $O(c)=O(n)$. $t$ increase by $c$ and $m$ decrease by at least $c-2$ since each cascading cut except the first cut unmarks a node, and the last cascading cut potentially mark a node. Thus the potential change is at most $c+2(-c+2)=4-c$. Let the actual cost be $c+O(1)$, the amortized cost is $c+O(1)+4-c=O(1)$.
 
 \tb{Relation of structure and numbers of nodes}
 
 $t=O(n)$.
-
-\ti{Proof.} Obviously.
 
 Let $S(d)$ denote the minimum number of nodes in the subtree rooted at a node of degree $d$.
 $S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0$. $S(d)=F_{d+2},\quad d\in\bbN_0$.
 
 where $F_n$ is the Fibonacci sequence.
 
-\ti{Proof.} Suppose a node $x$ has degree $d$ and children $y_1,\ldots,y_d$ indexed in order of the (latest) time they were attached to $x$ from the earliest to the latest.
+\ti{Proof.} Suppose a node $x$ has degree $d$ and children $y_1,\ldots,y_d$ indexed in order of the (latest) time they were attached to $x$ from the earliest to the latest. Recall that we only link roots of equal degree. Thus, when $y_i$ is attached to $x$, its degree is $i-1$. Also recall that a non-root node becomes marked when it loses one child and gets cut from its parent when it loses another. Thus, the degree of $y_i$ can at most decrease by 1 from $i-1$, that is, at least $i-2$. Thus, the current degree of $y_i$ is at least $\max(0,i-2)$ for each $i$. Thus, $S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0$. $S(d)=2+\sum_{i=0}^{d-2}S(i)$. $S(d-1)=2+\sum_{i=0}^{d-3}S(i)$. $S(d)-S(d-1)=S(d-2)$.
 
-Recall that we only link roots of equal degree. Thus, when $y_i$ is attached to $x$, its degree is $i-1$. Also recall that a non-root node becomes marked when it loses one child and gets cut from its parent when it loses another. Thus, the degree of $y_i$ can at most decrease by 1 from $i-1$, that is, at least $i-2$. Thus, the current degree of $y_i$ is at least $\max(0,i-2)$ for each $i$. Thus,
-$S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0$. $S(d)=2+\sum_{i=0}^{d-2}S(i)$. $S(d-1)=2+\sum_{i=0}^{d-3}S(i)$. $S(d)-S(d-1)=S(d-2)$. $n\ge S(D)$. $D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)$.
+$n\ge S(D)$. $D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)$.
 
 \ti{Proof.} $n\ge S(D)\ge\qty(\frac{1+\sqrt{5}}{2})^D$. $D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)$.
 
@@ -1400,20 +1322,11 @@ $S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0$. $S(d)=2+\sum_{i=0}^{d-2}S(
 
 The time complexity of consolidation is worst-case $O(n)$ and amortized $O(\log n)$.
 
-\ti{Proof.} Actual cost:
-\bit
-\item Each link decrease $t$ by 1, so at most $t-1=O(t)$ links occur.
-\item The final $A$ has size $O(D)$.
-\eit
-Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$.
-
-Amortized cost: The potential change is at most $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
+\ti{Proof.} Actual cost: Each link decrease $t$ by 1, so at most $t-1=O(t)$ links occur. The final $A$ has size $O(D)$. Thus the actual cost is $O(t+D)=O(n+\log n)=O(n)$. Amortized cost: The potential change is at most $D-t+O(1)$, let the actual cost be $t$, the amortized cost is $O(D)=O(\log n)$.
 
 \tb{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
 
 The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
-
-\ti{Proof.} Same as consolidation.
 
 \tb{Deletion}
 
