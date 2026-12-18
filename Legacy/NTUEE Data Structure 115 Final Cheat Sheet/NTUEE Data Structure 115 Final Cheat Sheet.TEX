@@ -22,8 +22,8 @@ captionpos=b,
 breaklines=true,
 breakatwhitespace=false
 }
-\setlist[itemize]{leftmargin=1em, labelsep=0.5em}
-\setlist[enumerate]{leftmargin=1em, labelsep=0.5em}
+\setlist[itemize]{leftmargin=0.5em, labelsep=0em}
+\setlist[enumerate]{leftmargin=0.5em, labelsep=0em}
 \title{NTUEE Data Structure 115 Final Cheat Sheet}
 \author{沈威宇}
 \date{\temtoday}
@@ -496,14 +496,8 @@ Hence
 $r'(p)+r'(g)\le 2r'(x)-2$. $r(x)\le r(p)\le r(g)$. $\Delta P=r'(x)+r'(p)+r'(g)-r(x)-r(p)-r(g)\le 3(r'(x)-r(x))-2$. $A_i\le 3(r'(x)-r(x))$.
 
 \end{itemize}
-When splaying a node $x$, zero or more 2-level splay steps followed by zero or one 1-level splay step is conducted. Let $r_2(x)$ be the rank of $x$ just after the last 2-level splay step and $r_f(x)$ be the final rank of $x$. The amortized cost $A$ of splaying $x$ is
-\[\ba
-	A&\le 1+r_f(x)-r_2(x)+3(r_2(x)-r(x))\\
-	&\le 1+3(r_f(x)-r_2(x))+3(r_2(x)-r(x))\\
-	&=1+3(r_f(x)-r(x))\\
-	&\le 1+3(\log_2n-r(x))\\
-	&=O(\log n)
-	\ea\]
+When splaying a node $x$, zero or more 2-level splay steps followed by zero or one 1-level splay step is conducted. Let $r_2(x)$ be the rank of $x$ just after the last 2-level splay step and $r_f(x)$ be the final rank of $x$. The amortized cost $A$ of splaying $x$ is $A\le 1+r_f(x)-r_2(x)+3(r_2(x)-r(x))\le 1+3(r_f(x)-r_2(x))+3(r_2(x)-r(x))=1+3(r_f(x)-r(x))\le 1+3(\log_2n-r(x))=O(\log n)$.
+
 For a sequence of $m$ accesses in a splay tree $T$, we can bound the total actual cost with
 $\sum_{i=1}^mC_i=P(T_0)-P(T_m)+\sum_{i=1}^mA_i$.
 
@@ -549,7 +543,7 @@ The cost of performing a sequence of $m$ accesses in a splay tree $T$ containing
 \tb{Working set theorem}
 
 The cost of performing a sequence $S$ of $m$ accesses in a splay tree $T$ containing $n$ nodes, with $t(x)$ being the number of distinct nodes accessed before the previous time node $x$ was accessed for each $x\in S$, is
-$O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))$.
+$O\left(m+n\log n\right.$ $\left.+\sum_{x\in S}\log(t(x)+1)\right)$.
 
 \ti{Proof.} Let $w(x)=(t(x)+1)^{-2}$. The weights is a permutation of $\qty{\frac{1}{j^2}\colon j\in\bbN_{\le n}}$. Hence $W\le\sum_{j=1}^n\frac{1}{j^2}=O(1)$. $A_i=O\qty(\log(t(x)+1)+1)$. $\sum_{i=1}^mA_i=O\qty(\sum_{x\in S}\log(t(x)+1)+m)$. $P(T_0)-P(T_m)=O\qty(n\log n)$.
 
@@ -558,7 +552,7 @@ $O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))$.
 The cost of performing a sequence of $m$ accesses in a splay tree containing $n$ nodes, with $k$ distinct nodes accessed, is
 $O(m+m\log k+n\log n)$.
 
-\ti{Proof.} Use working set theorem. $t(x)=O(k)$. $O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))=O(m+n\log n+m\log k)$.
+\ti{Proof.} Use working set theorem. $t(x)=O(k)$. $O\left(m+n\log n+\right.$ $\left.\sum_{x\in S}\log(t(x)+1)\right)=O(m+n\log n+m\log k)$.
 
 \tb{Top-down splay}
 
