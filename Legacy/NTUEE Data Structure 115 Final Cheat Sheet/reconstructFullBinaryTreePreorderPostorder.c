@@ -1,9 +1,4 @@
-/*
- * Reconstruct a full binary tree from:
- *   P - preorder array (size num)
- *   Q - postorder array (size num)
- *   distinct values assumed
- */
+/* P - preorder array (size num), Q - postorder array (size num) */
 Node *construct(int *P, int *Q, int num) {
   if (num <= 0)
     return NULL;

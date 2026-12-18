@@ -1,9 +1,4 @@
-/*
- * Reconstruct a binary tree from:
- *   Q - postorder array (size num)
- *   I - inorder array (size num)
- *   distinct values assumed
- */
+/* Q - postorder array (size num), I - inorder array (size num) */
 Node *construct(int *Q, int *I, int num) {
   if (num <= 0)
     return NULL;
