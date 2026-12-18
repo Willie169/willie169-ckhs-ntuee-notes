@@ -26,6 +26,7 @@ belowskip=5pt
 }
 \setlist[itemize]{leftmargin=0.5em, labelsep=0em}
 \setlist[enumerate]{leftmargin=0.5em, labelsep=0em}
+\renewenvironment{proof}{\textit{Proof.} }{\qed}
 \title{NTUEE Data Structure 115 Final Cheat Sheet}
 \author{沈威宇}
 \date{\temtoday}
@@ -224,18 +225,6 @@ The following C code provides an algorithm to reconstruct the tree recursively:
 \tb{Binary tree with distinct values cannot be uniquely determined by its preorder and postorder traversals}
 
 The statement that a binary tree with distinct values can be uniquely determined by its preorder and postorder traversals is false.
-\bpr
-No. A counterexample is the following two binary trees
-\begin{center}
-	\begin{forest}
-		[1[2][,phantom]]
-	\end{forest}
-	\begin{forest}
-		[1[,phantom][2]]
-	\end{forest}
-\end{center}
-Both trees have preorder traversal 1, 2, and postorder traversal 2, 1, but they are different.
-\epr
 
 \tb{Binary tree with distinct values can be uniquely determined by its preorder and inorder traversals}
 
@@ -715,7 +704,7 @@ Then
 \tb{Working set theorem}
 
 The cost of performing a sequence $S$ of $m$ accesses in a splay tree $T$ containing $n$ nodes, with $t(x)$ being the number of distinct nodes accessed before the previous time node $x$ was accessed for each $x\in S$, is
-\(O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))\)
+\(O\left(m+n\log n+\right.\)\(\left.\sum_{x\in S}\log(t(x)+1)\right)\)
 
 \bpr
 Let
@@ -743,9 +732,6 @@ The cost of performing a sequence of $m$ accesses in a splay tree containing $n$
 \bpr
 Use working set theorem.
 \(t(x)=O(k)\)
-
-\(O\qty(m+n\log n+\sum_{x\in S}\log(t(x)+1))=O(m+n\log n+m\log k)\)
-
 \epr
 
 \tb{Top-down splay}
