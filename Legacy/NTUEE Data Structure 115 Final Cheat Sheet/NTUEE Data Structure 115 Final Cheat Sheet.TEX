@@ -26,7 +26,7 @@ belowskip=0pt
 }
 \setlist[itemize]{leftmargin=0.5em, labelsep=0em}
 \setlist[enumerate]{leftmargin=0.5em, labelsep=0em}
-\renewenvironment{proof}{\textit{Proof.} }{\qed}
+\renewenvironment{proof}{\textit{Proof.} }{}
 \title{NTUEE Data Structure 115 Final Cheat Sheet}
 \author{沈威宇}
 \date{\temtoday}
@@ -304,16 +304,10 @@ The time complexity is $O(h)$.
 \tb{Uniqueness given preorder traversal}
 
 A BST is uniquely determined by its preorder traversal.
-\bpr
-A BST with one node is obviously unique. The first element must be root, the second element to the last element smaller than root must be the left subtree, and the rest must be the right subtree. Recursively partition into the subtrees. We uniquely obtained the BST.
-\epr
 
 \tb{Uniqueness given postorder traversal}
 
 A BST is uniquely determined by its postorder traversal.
-\bpr
-A BST with one node is obviously unique. The last element must be root, the first element to the last element smaller than root must be the left subtree, and the rest must be the right subtree. Recursively partition into the subtrees. We uniquely obtained the BST.
-\epr
 
 \tb{Binary tree is BST iff inorder traversal is in ascending order}
 
@@ -1310,24 +1304,12 @@ Suppose we have two binomial trees of order $k$, we can marge them into a binomi
 Consolidation restore the property that for each integer $k$, there is at most 1 binomial tree of order $k$ in the binomial heap, by traversing through the root list: Whenever two trees have same order $k$, link them to form a tree of $k+1$, until there is at most one tree of each order. This is analogous to binary addition, with linking tree of the same order corresponding to carrying bits.
 
 The time complexity is $O(\log n)$.
-\bpr
-Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t=O(\log n)$.
-\epr
 
 \tb{Merge / union}
 
 To merge two binomial heaps, merge their root list such that the trees are in increasing order of binomial tree order, and then consolidate, and then, for the variant with minimum pointer, traverse the root list and update it.
 
 The time complexity is $O(\log n)$ with $n$ the number of nodes in the merged tree.
-\bpr
-Suppose we merge two heaps of $n_1,n_2$ nodes and $t_1,t_2$ trees.
-\bit
-\item Merging root list has time complexity $O(t_1+t_2)$.
-\item Each linking of trees of equal order costs $O(1)$. And the number of linkings is at most $t_1+t_2$.
-\eit
-\(T(n)=O(t_1+t_2)+(t_1+t_2)O(1)=O(\log n_1+\log n_2)=O(\log(n_1+n_2))=O(\log n)\)
-
-\epr
 
 \tb{Finding minimum (min-heap) / maximum (max-heap)}
 
@@ -1392,21 +1374,6 @@ To insert $m$ keys to a min-binomial heap $H$ of $n$ nodes:
 \item Merge $H'$ into $H$.
 \een
 The time complexity is $O(m+\log n)$.
-\bpr
-Let $H'$ after construction of it and $H$ before insertion have $t_1,t_2$ trees.
-\(t_1\le\floor{\log_2m}+1=O(\log m)\)
-
-\(t_2\le\floor{\log_2n}+1=O(\log n)\)
-
-\bit
-\item Traversal of $m$ nodes costs $O(m)$.
-\item During construction of $H'$, we reduce the number of tree from $m$ to at most $t_1$. Therefore, the number of linkings occurred is $O(m)$. Each linking of trees of equal order costs $O(1)$, so constructing $H'$ costs $O(m)$.
-\item Merging root list has time complexity $O(t_1+t_2)$.
-\item Each linking of trees of equal order costs $O(1)$. And the number of linkings during merging is at most $t_1+t_2$.
-\eit
-\(T(n)=O(m)+O(t_1+t_2)+(t_1+t_2)O(1)=O(m+\log m+\log n)=O(m+\log n)\)
-
-\epr
 
 \tb{As priority queue}
 
@@ -1572,9 +1539,6 @@ Thus the potential change is at most $c+2(-c+2)=4-c$. Let the actual cost be $c+
 
 \(t=O(n)\)
 
-\bpr
-Obviously.
-\epr
 Let $S(d)$ denote the minimum number of nodes in the subtree rooted at a node of degree $d$.
 \(S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\)
 
@@ -1620,9 +1584,6 @@ Amortized cost: The potential change is at most $D-t+O(1)$, let the actual cost 
 \tb{The time complexity of delete minimum (min-heap) / maximum (max-heap)}
 
 The time complexity of delete minimum (min-heap) / maximum (max-heap) is worst-case $O(n)$ and amortized $O(\log n)$.
-\bpr
-Same as consolidation.
-\epr
 
 \tb{Deletion}
 
