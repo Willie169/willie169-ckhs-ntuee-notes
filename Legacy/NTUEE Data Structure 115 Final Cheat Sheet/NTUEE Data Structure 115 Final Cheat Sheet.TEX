@@ -36,7 +36,7 @@ belowskip=0pt
 \begin{document}
 \temdoc
 \fontsize{5pt}{5pt}\selectfont
-\begin{multicols}{14}
+\begin{multicols}{13}
 
 Fibonacci sequence: $F_h=\frac{1}{\sqrt{5}}\qty(\frac{1+\sqrt{5}}{2})^h-\frac{1}{\sqrt{5}}\qty(\frac{1-\sqrt{5}}{2})^h,\quad h\in\bbN_0$
 
@@ -154,15 +154,11 @@ A binary tree whose every internal node has right child and does not have left c
 A (simple) rotation on an edge between a node $p$ and its child $x$, also called on $p,x$, rooted at $p$, or on $p$, and with $p$ called root and $x$ called pivot of the rotation, is a tree operation on BST and has the following two symmetric variants:
 \begin{itemize}
 \item Right rotation: This is done when $x$ is a left child of $p$. We perform the following assignments:
-\(p.\operatorname{left}=x.\operatorname{right}\)
-
-\(x.\operatorname{right}=p\)
-
+\(p.\operatorname{left}=x.\operatorname{right}\),
+\(x.\operatorname{right}=p\);
 \item Left rotation: This is done when $x$ is a right child of $p$. We perform the following assignments:
-\(p.\operatorname{right}=x.\operatorname{left}\)
-
-\(x.\operatorname{left}=p\)
-
+\(p.\operatorname{right}=x.\operatorname{left}\),
+\(x.\operatorname{left}=p\).
 \end{itemize}
 
 \tb{Triangle and line configurations}
@@ -180,23 +176,15 @@ Let $x$ be a node, $p$ be the parent of $x$, and $g$ be the parent of $p$. Their
 A double rotation on $g,p,x$ forming a triangle configuration, also called on $g$ or rooted at $g$ and with $x$ called pivot of the rotation is:
 \begin{itemize}
 \item LR case / Left-then-right double rotation: If $g,p,x$ form a LR triangle configuration, we perform a left rotation on the edge between $p$ and $x$ and then a right rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
-\(p.\operatorname{right}=x.\operatorname{left}\)
-
-\(x.\operatorname{left}=p\)
-
-\(g.\operatorname{left}=x.\operatorname{right}\)
-
-\(x.\operatorname{right}=g\)
-
+\(p.\operatorname{right}=x.\operatorname{left}\),
+\(x.\operatorname{left}=p\),
+\(g.\operatorname{left}=x.\operatorname{right}\),
+\(x.\operatorname{right}=g\);
 \item RL case / Right-then-left double rotation: If $g,p,x$ form a RL triangle configuration, we perform a right rotation on the edge between $p$ and $x$ and then a left rotation on the edge between $g$ and $x$, which is now at the original position of $p$, i.e.,
-\(p.\operatorname{left}=x.\operatorname{right}\)
-
-\(x.\operatorname{right}=p\)
-
-\(g.\operatorname{right}=x.\operatorname{left}\)
-
-\(x.\operatorname{left}=g\)
-
+\(p.\operatorname{left}=x.\operatorname{right}\),
+\(x.\operatorname{right}=p\),
+\(g.\operatorname{right}=x.\operatorname{left}\),
+\(x.\operatorname{left}=g\).
 \end{itemize}
 
 \tb{Tree traversal}
@@ -321,37 +309,25 @@ If: Prove by mathematical induction. A binary tree with one node is a BST. Assum
 \tb{Number of distinct BST shapes}
 
 The number $T_n$ of distinct shapes of BSTs with $n$ nodes is:
-\(T_0=1\)
-
-\(T_n=\sum_{i=0}^{n-1}T_iT_{n-1-i},\quad n\in\bbN\)
-
-\(T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0\)
+\(T_0=1\),
+\(T_n=\sum_{i=0}^{n-1}T_iT_{n-1-i},\quad n\in\bbN\),
+\(T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0\).
 
 \bpr
 Obviously
 \(T_0=T_1=1\)
-
 Let the values be
 \(k_1<k_2<\ldots<k_n\)
-
 Suppose we choose $k_i$ as root, where $1\le i\le n$. The left subtree contains $k_1,\ldots,k_{i-1}$, so it has $i-1$ nodes and $T_{i-1}$ possible combinations. The right subtree contains $k_{i+1},\ldots,k_n$, so it has $n-1$ nodes and $T_{n-i}$ possible combinations.
-
 Summing over all choices gives
 \(T_n=\sum_{i=1}^nT_{i-1}T_{n-i}=\sum_{i=0}^{n-1}T_iT_{n-1-i}\)
-
 Using generating function:
-\(C(x)=\sum_{n=0}^{\infty}T_nx^n\)
-
-\(C(x)=1+xC(x)^2\)
-
-\(C(x)=\frac{1\pm\sqrt{1-4x}}{2x}\)
-
-\(C(0)=\mp\frac{1}{\sqrt{1-4x}}=T(0)=1\)
-
-\(C(x)=\frac{1-\sqrt{1-4x}}{2x}=\sum_{n=0}^{\infty}\frac{1}{(n+1)}\binom{2n}{n}x^n\)
-
-\(T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0\)
-
+\(C(x)=\sum_{n=0}^{\infty}T_nx^n\), 
+\(C(x)=1+xC(x)^2\), 
+\(C(x)=\frac{1\pm\sqrt{1-4x}}{2x}\), 
+\(C(0)=\mp\frac{1}{\sqrt{1-4x}}=T(0)=1\),
+\(C(x)=\frac{1-\sqrt{1-4x}}{2x}=\sum_{n=0}^{\infty}\frac{1}{(n+1)}\binom{2n}{n}x^n\), 
+\(T_n=\frac{1}{(n+1)}\binom{2n}{n},\quad n\in\bbN_0\).
 \epr
 
 \tb{AVL tree (Adelson-Velsky and Landis tree)}
@@ -363,38 +339,25 @@ An AVL tree is a self-balancing binary search tree (BST) that keeps info of heig
 \tb{Relation of height and numbers of nodes}
 
 Let the minimum number of nodes in an AVL tree of height $h$ be $N_h$. Since the minimum numbers of subtrees height of the root of an AVL tree of height $h$ are $h-1$ and $h-2$, we have:
-\(N_0=0\)
-
-\(N_1=1\)
-
-\(N_h=N_{h-1}+N_{h-2}+1,\quad h-1\in\bbN\)
-
+\(N_0=0\), 
+\(N_1=1\), 
+\(N_h=N_{h-1}+N_{h-2}+1,\quad h-1\in\bbN\), 
 \(N_h=F_{h+2}-1,\quad h\in\bbN_0\)
-
 where $F_n$ is the Fibonacci sequence.
 
 So
-\(N_h=\Theta(\qty(\frac{1+\sqrt{5}}{2})^h)\)
-
-\(h=\log_{\frac{1+\sqrt{5}}{2}}N_h+O(1)\approx 1.44\log_2N_h+O(1)\)
-
+\(N_h=\Theta(\qty(\frac{1+\sqrt{5}}{2})^h)\), 
+\(h=\log_{\frac{1+\sqrt{5}}{2}}N_h+O(1)\approx 1.44\log_2N_h+O(1)\).
 Let the maximum number of nodes in an AVL tree of height $h$ be $M_h$. Since the maximum numbers of subtrees height of the root of an AVL tree of height $h$ are $h-1$, we have:
-\(M_0=0\)
-
-\(M_h=2M_{h-1}+1,\quad h\in\bbN\)
-
-\(M_h=2^h-1,\quad h\in\bbN_0\)
-
+\(M_0=0\), 
+\(M_h=2M_{h-1}+1,\quad h\in\bbN\),
+\(M_h=2^h-1,\quad h\in\bbN_0\).
 So
-\(M_h=\Theta(\log_2M_h)\)
-
-\(h=\log_2M_h+O(1)\)
-
+\(M_h=\Theta(\log_2M_h)\),
+\(h=\log_2M_h+O(1)\),
 Let the number of nodes be $n$.
-\(N_h\le n\le M_h\)
-
-\(\log_2n+O(1)\le h\le\log_{\frac{1+\sqrt{5}}{2}}n+O(1)\approx 1.44\log_2N_h+O(1)\)
-
+\(N_h\le n\le M_h\),
+\(\log_2n+O(1)\le h\le\log_{\frac{1+\sqrt{5}}{2}}n+O(1)\approx 1.44\log_2N_h+O(1)\).
 Thus
 \(h=\Theta(\log n)\)
 
@@ -437,33 +400,23 @@ The worst-case and amortized time complexities are $O(h)=O(\log n)$.
 \tb{Number of distinct AVL tree shapes}
 
 The number $A_{h,n}$ of distinct shapes of AVL trees with $n$ nodes and height $h$ is:
-\(A_{0,0}=1\)
-
-\(A_{0,n}=0,\quad n\ne0\)
-
-\(A_{1,1}=1\)
-
-\(A_{1,n}=0,\quad n\ne1\)
-
-\(A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i},\quad h-1\in\bbN,n\in\bbN_0\)
-
+\(A_{0,0}=1\),
+\(A_{0,n}=0,\quad n\ne0\),
+\(A_{1,1}=1\),
+\(A_{1,n}=0,\quad n\ne1\),
+\(A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i},\quad h-1\in\bbN,n\in\bbN_0\).
 \bpr
 The root uses one node, leaving $n-1$ nodes for the two subtrees. Since the whole tree has height $h$, the two trees must either have heights $h-1,h-2$ or both have height $h-1$. Thus,
-\(A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i}\)
-
+\(A_{h,n}=\sum_{i=0}^{n-1}A_{h-1,i}A_{h-1,n-1-i}+A_{h-1,i}A_{h-2,n-1-i}+A_{h-2,i}A_{h-1,n-1-i}\).
 \epr
 
 \tb{Number of distinct AVL tree shapes with minimum number of nodes given height}
 
 The number $B_h$ of distinct shapes of AVL trees with height $h$ and minimum number of nodes is:
-\(B_0=1\)
-
-\(B_1=1\)
-
-\(B_h=2B_{h-1}B_{h-2},\quad h-1\in\bbN\)
-
+\(B_0=1\),
+\(B_1=1\),
+\(B_h=2B_{h-1}B_{h-2},\quad h-1\in\bbN\),
 \(B_h=2^{F_{h+1}-1},\quad h\in\bbN_0\)
-
 where $F_n$ is the Fibonacci sequence.
 \bpr
 To minimize the number of nodes, the two subtrees of root must be the AVL tree with height $h-1,h-2$ and minimum number of nodes, which have $B_{h-1},B_{h-2}$ distinct shapes respectively. There are two possible arrangements:
@@ -472,15 +425,11 @@ To minimize the number of nodes, the two subtrees of root must be the AVL tree w
 \item Left subtree has height $h-2$, and right subtree has height $h-1$.
 \end{itemize}
 Thus,
-\(B_h=2B_{h-1}B_{h-2}\)
-
+\(B_h=2B_{h-1}B_{h-2}\).
 Let
-\(C_h=\log_2B_h\)
-
-\(C_h=C_{h-1}+C_{h-2}+1\)
-
-\(C_h=F_{h+1}-1\)
-
+\(C_h=\log_2B_h\),
+\(C_h=C_{h-1}+C_{h-2}+1\),
+\(C_h=F_{h+1}-1\).
 \epr
 
 \tb{Splay tree}
@@ -556,67 +505,44 @@ or
 
 We define size of a node $s(x)$ as the number of nodes in the subtree whose root is node $x$, rank of a node as
 \(r(x)=\log_2s(x)\)
-
 and potential function of a tree $P(T)$ is
 \(P(T)=\sum_{x\in T}r(x)\)
 
 The actual cost $C_i$ of an operation $i$ is defined as the number of rotations in the operation. Let the state before operation $i$ be denoted by the original functions and the state after operation $i$ be denoted with a prime symbol. The amortized cost $A_i$ of an operation $i$ with actual cost $C_i$ that transforms the tree $T_{i-1}$ to $T_i$ is defined as
-\(A_i=C_i+\Delta P=C_i+P(T_i)-P(T_{i-1})\)
+\(A_i=C_i+\Delta P=C_i+P(T_i)-P(T_{i-1})\).
 
 \begin{itemize}
 \item Zig step:
-\(C_i=1\)
-
-\(r'(p)\le r(p)\)
-
-\(\Delta P=r'(x)+r'(p)-r(x)-r(p)\le r'(x)-r(x)\)
-
-\(A_i\le 1+r'(x)-r(x)\)
-
+\(C_i=1\),
+\(r'(p)\le r(p)\),
+\(\Delta P=r'(x)+r'(p)-r(x)-r(p)\le r'(x)-r(x)\),
+\(A_i\le 1+r'(x)-r(x)\).
 \item Zig-zig step:
-\(C_i=2\)
-
-\(r'(p)\le r(g)\)
-
-\(r(x)\le r(p)\)
-
-\(s(x)+s'(g)=s'(x)-2\le s'(x)\)
-
+\(C_i=2\),
+\(r'(p)\le r(g)\),
+\(r(x)\le r(p)\),
+\(s(x)+s'(g)=s'(x)-2\le s'(x)\).
 The log function is concave, i.e.,
 \(\frac{\log_2a+\log_2b}{2}\le\log_2(\frac{a+b}{2})\)
-
 i.e.,
-\(log_2a+\log_2b\le 2\log_2(a+b)-2\)
-
+\(log_2a+\log_2b\le 2\log_2(a+b)-2\).
 Hence
-\(r(x)+r'(g)\le 2r'(x)-2\)
-
-\(r'(g)\le 2r'(x)-r(x)-2\)
-
-\(\Delta P=r'(x)+r'(p)+r'(g)-r(x)-r(p)-r(g)\le r'(x)+r'(g)-2r(x)\le 3(r'(x)-r(x))-2\)
-
-\(A_i\le 3(r'(x)-r(x))\)
-
+\(r(x)+r'(g)\le 2r'(x)-2\),
+\(r'(g)\le 2r'(x)-r(x)-2\),
+\(\Delta P=r'(x)+r'(p)+r'(g)-r(x)-r(p)-r(g)\le r'(x)+r'(g)-2r(x)\le 3(r'(x)-r(x))-2\),
+\(A_i\le 3(r'(x)-r(x))\).
 \item Zig-zag step:
-\(C_i=2\)
-
-\(s'(p)+s'(g)=s'(x)-1\le s'(x)\)
-
+\(C_i=2\),
+\(s'(p)+s'(g)=s'(x)-1\le s'(x)\).
 The log function is concave, i.e.,
 \(\frac{\log_2a+\log_2b}{2}\le\log_2(\frac{a+b}{2})\)
-
 i.e.,
-\(log_2a+\log_2b\le 2\log_2(a+b)-2\)
-
+\(log_2a+\log_2b\le 2\log_2(a+b)-2\).
 Hence
-\(r'(p)+r'(g)\le 2r'(x)-2\)
-
-\(r(x)\le r(p)\le r(g)\)
-
-\(\Delta P=r'(x)+r'(p)+r'(g)-r(x)-r(p)-r(g)\le 3(r'(x)-r(x))-2\)
-
-\(A_i\le 3(r'(x)-r(x))\)
-
+\(r'(p)+r'(g)\le 2r'(x)-2\),
+\(r(x)\le r(p)\le r(g)\),
+\(\Delta P=r'(x)+r'(p)+r'(g)-r(x)-r(p)-r(g)\le 3(r'(x)-r(x))-2\),
+\(A_i\le 3(r'(x)-r(x))\).
 \end{itemize}
 When splaying a node $x$, zero or more 2-level splay steps followed by zero or one 1-level splay step is conducted. Let $r_2(x)$ be the rank of $x$ just after the last 2-level splay step and $r_f(x)$ be the final rank of $x$. The amortized cost $A$ of splaying $x$ is
 \(A\le 1+r_f(x)-r_2(x)+3(r_2(x)-r(x))\le 1+3(r_f(x)-r_2(x))+3(r_2(x)-r(x))=1+3(r_f(x)-r(x))\le 1+3(\log_2n-r(x))=O(\log n)\)
@@ -625,15 +551,12 @@ For a sequence of $m$ accesses in a splay tree $T$, we can bound the total actua
 \(\sum_{i=1}^mC_i=P(T_0)-P(T_m)+\sum_{i=1}^mA_i\)
 
 For every node $x$,
-\(1\le s(x)\le n\)
-
-\(0\le r(x)\le\log_2n\)
-
+\(1\le s(x)\le n\),
+\(0\le r(x)\le\log_2n\).
 Thus the change of rank $\Delta r(x)$ of a node $x$ is
-\(\Delta r(x)\le\log_2n\)
-
+\(\Delta r(x)\le\log_2n\).
 Thus the change of potential function is
-\(P(T_0)-P(T_m)\le\sum_{x\in T}\log_2n=O\qty(n\log n)\)
+\(P(T_0)-P(T_m)\le\sum_{x\in T}\log_2n=O\qty(n\log n)\).
 
 \tb{Weighted analysis}
 
@@ -641,18 +564,14 @@ The above analysis can be generalized by assigning each node $x$ a weight $w(x)\
 \(A\le 1+3(\log_2n-r(x))=O(\log(\frac{W}{w(x)})+1)\)
 
 For a sequence of $m$ accesses in a splay tree $T$, we can bound the total actual cost with
-\(\sum_{i=1}^mC_i=P(T_0)-P(T_m)+\sum_{i=1}^mA_i\)
-
+\(\sum_{i=1}^mC_i=P(T_0)-P(T_m)+\sum_{i=1}^mA_i\).
 For every node $x$,
-\(w(x)\le s(x)\le W\)
-
-\(\log_2(w(x))\le r(x)\le\log_2W\)
-
+\(w(x)\le s(x)\le W\),
+\(\log_2(w(x))\le r(x)\le\log_2W\).
 Thus the change of rank $\Delta r(x)$ of a node $x$ is
-\(\Delta r(x)\le\log_2(\frac{W}{w(x)})\)
-
+\(\Delta r(x)\le\log_2(\frac{W}{w(x)})\).
 Thus the change of potential function is
-\(P(T_0)-P(T_m)\le\sum_{x\in T}\log_2(\frac{W}{w(x)})=O\qty(\sum_{x\in T}\log(\frac{W}{w(x)}))\)
+\(P(T_0)-P(T_m)\le\sum_{x\in T}\log_2(\frac{W}{w(x)})=O\qty(\sum_{x\in T}\log(\frac{W}{w(x)}))\).
 
 \tb{Balance theorem}
 
@@ -661,15 +580,11 @@ The cost of performing a sequence of $m$ accesses in a splay tree containing $n$
 
 \bpr
 Take a constant weight, e.g.,
-\(w(x)=1\)
-
+\(w(x)=1\).
 Then
-\(W=n\)
-
-\(A_i=O(\log n)\)
-
-\(P(T_0)-P(T_m)=O(n\log n)\)
-
+\(W=n\),
+\(A_i=O(\log n)\),
+\(P(T_0)-P(T_m)=O(n\log n)\).
 \epr
 This theorem implies that splay trees perform at least as well as AVL trees on sequences of at least $n$ accesses.
 
@@ -680,42 +595,30 @@ The cost of performing a sequence of $m$ accesses in a splay tree $T$ containing
 
 \bpr
 Let
-\(w(x)=q_x\)
-
+\(w(x)=q_x\).
 Then
-\(W=m\)
-
-\(A_i=O\qty(\log(\frac{m}{q_x})+1)\)
-
-\(\sum_{i=1}^mA_i=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x})+m)\)
-
-\(q_x\ge 1\)
-
-\(P(T_0)-P(T_m)=O\qty(\sum_{x\in T}\log(\frac{m}{q_x}))=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x}))\)
-
+\(W=m\),
+\(A_i=O\qty(\log(\frac{m}{q_x})+1)\),
+\(\sum_{i=1}^mA_i=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x})+m)\),
+\(q_x\ge 1\),
+\(P(T_0)-P(T_m)=O\qty(\sum_{x\in T}\log(\frac{m}{q_x}))=O\qty(\sum_{x\in T}q_x\log(\frac{m}{q_x}))\).
 \epr
 
 \tb{Working set theorem}
 
 The cost of performing a sequence $S$ of $m$ accesses in a splay tree $T$ containing $n$ nodes, with $t(x)$ being the number of distinct nodes accessed before the previous time node $x$ was accessed for each $x\in S$, is
-\(O\left(m+n\log n+\right.\)\(\left.\sum_{x\in S}\log(t(x)+1)\right)\)
+\(O\left(m+n\log n+\right.\) \(\left.\sum_{x\in S}\log(t(x)+1)\right)\)
 
 \bpr
 Let
-\(w(x)=(t(x)+1)^{-2}\)
-
+\(w(x)=(t(x)+1)^{-2}\).
 The weights is a permutation of
-\(\qty{\frac{1}{j^2}\colon j\in\bbN_{\le n}}\)
-
+\(\qty{\frac{1}{j^2}\colon j\in\bbN_{\le n}}\).
 Hence
-\(W\le\sum_{j=1}^n\frac{1}{j^2}=O(1)\)
-
-\(A_i=O\qty(\log(t(x)+1)+1)\)
-
-\(\sum_{i=1}^mA_i=O\qty(\sum_{x\in S}\log(t(x)+1)+m)\)
-
-\(P(T_0)-P(T_m)=O\qty(n\log n)\)
-
+\(W\le\sum_{j=1}^n\frac{1}{j^2}=O(1)\),
+\(A_i=O\qty(\log(t(x)+1)+1)\),
+\(\sum_{i=1}^mA_i=O\qty(\sum_{x\in S}\log(t(x)+1)+m)\),
+\(P(T_0)-P(T_m)=O\qty(n\log n)\).
 \epr
 
 \tb{Locality property or strong balance theorem}
@@ -797,13 +700,10 @@ Let $n$ be the number of keys and $h$ be the height of a 2-3-4 tree.
 \(2^h-1\le n\le 4^h-1\)
 
 \bpr
-\(\sum_{j=0}^{h-1}2^j=2^h-1\)
-
-\(3\sum_{j=0}^{h-1}4^j=3\frac{4^h-1}{4-1}=4^h-1\)
-
+\(\sum_{j=0}^{h-1}2^j=2^h-1\),
+\(3\sum_{j=0}^{h-1}4^j=3\frac{4^h-1}{4-1}=4^h-1\).
 \epr
 \(\log_4(n+1)\le h\le\log_2(n+1)\)
-
 Thus
 \(h=\Theta(\log n)\)
 
@@ -956,28 +856,19 @@ We will denote the number of internal nodes $n$ and the black height $b$.
 
 \tb{Relation of black height, height, and numbers of nodes}
 
-\(b\le h\le 2b\)
-
-\(2^b-1\le n\le 4^b-1\)
+\(b\le h\le 2b\), \(2^b-1\le n\le 4^b-1\)
 
 \bpr
 No red nodes:
-\(h=b\)
-
-\(n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1\)
-
+\(h=b\),
+\(n=\sum_{j=1}^h2^{h-j}=2^h-1=2^b-1\).
 All black nodes have two red children:
-\(h=2b\)
-
-\(n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1\)
-
+\(h=2b\),
+\(n=\sum_{j=1}^h2^{h-j}=2^h-1=4^b-1\).
 \epr
-\(\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)\)
-
-\(b=\Theta(\log n)\)
-
-\(h=\Theta(b)=\Theta(\log n)\)
-
+\(\log_4(n+1)=\frac{1}{2}\log_2(n+1)\le b\le\log_2(n+1)\),
+\(b=\Theta(\log n)\),
+\(h=\Theta(b)=\Theta(\log n)\).
 Thus, the black height as well as the height as a BST is $\Theta(\log n)$.
 
 \tb{Bottom-up insertion}
@@ -1209,14 +1100,10 @@ A complete binary tree containing $n$ nodes has height $\ceil{\log_2(n+1)}$. For
 \(N_h\le 2^{\ceil{\log_2(n+1)}-h}\le\frac{2^{\log_2(n+1)}}{2^{h-1}}=\frac{n+1}{2^{h-1}}\)
 
 And percolate down a subtree of height $h$ has time complexity $O(h)$. Thus the total time complexity is
-\(T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}\)
-
-\(\sum_{h=1}^{\infty}\frac{h}{2^h}=2\)
-
-\(T(n)\le 4(n+1)O(1)\)
-
-\(T(n)=O(n)\)
-
+\(T(n)=\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{n+1}{2^{h-1}}\cdot O(h)=2(n+1)\sum_{h=1}^{\ceil{\log_2(n+1)}}\frac{O(h)}{2^h}\).
+\(\sum_{h=1}^{\infty}\frac{h}{2^h}=2\),
+\(T(n)\le 4(n+1)O(1)\),
+\(T(n)=O(n)\).
 \epr
 
 \tb{In-place sort}
@@ -1263,11 +1150,9 @@ A min-priority queue can be implemented as an array-represented min-heap stored 
 A binomial tree of order or degree $k$, denoted $B_k$, is defined recursively as, $B_0$ is singleton, $B_k$ has a root that has $k$ subtrees $B_{k-1},\ldots,B_0$ from left to right. In $B_k$, the degree of root is $k$ and the number of nodes is $2^k$.
 \bpr
 By induction, $k=0$:
-\(N_0=1\)
-
+\(N_0=1\).
 Assume it holds for $0,\ldots,k-1$. For $k$:
-\(N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k\)
-
+\(N_k=1+\sum_{j=0}^{k-1}N_j=1+\sum_{j=0}^{k-1}2^j=2^k\).
 \epr
 
 \tb{Left child, right sibling (LCRS)}
@@ -1291,9 +1176,8 @@ Let the number of trees in a binomial heap be $t$ and the maximum order among th
 
 For binomial heap with $n$ nodes, suppose $(b_l\ldots b_1b_0)_2$ is the binary representation of $n$, that is
 \(n=\sum_{j=0}^lb_j\cdot 2^j,\)
-
 then for each $j$, the binomial heap has exactly one binomial tree of order $j$ if $b_j=1$ and no binomial tree of order $j$ if $b_j=0$. Thus,
-\(t\le D\le\floor{\log_2n}+1=O(\log n)\)
+\(t\le D\le\floor{\log_2n}+1=O(\log n)\).
 
 \tb{Linking two binomial trees of same order}
 
@@ -1423,14 +1307,10 @@ The potential function of a Fibonacci heap is:
 To add a node $a$ to root list,
 \ben
 \item add it to the left of the minimum $m$ by:
-\(a.\operatorname{right}=m\)
-
-\(a.\operatorname{left}=m.\operatorname{left}\)
-
-\(a.\operatorname{left}.\operatorname{right}=a\)
-
-\(m.\operatorname{left}=a\)
-
+\(a.\operatorname{right}=m\),
+\(a.\operatorname{left}=m.\operatorname{left}\),
+\(a.\operatorname{left}.\operatorname{right}=a\),
+\(m.\operatorname{left}=a\);
 \item compare it with the current minimum and update the minimum pointer to point to it if it is the lesser.
 \een
 
@@ -1443,14 +1323,10 @@ To add a node $a$ as a child of another node $b$, we:
 \item increase the degree of $b$ by 1;
 \item if $b$ has no child, assign $b.\operatorname{child}=a$ and we've done,
 \item add it to the left of the pointed child by:
-\(b.\operatorname{child}.\operatorname{right}.\operatorname{left}=a\)
-
-\(a.\operatorname{right}=b.\operatorname{child}.\operatorname{right}\)
-
-\(b.\operatorname{child}.\operatorname{right}=a\)
-
-\(a.\operatorname{left}=b.\operatorname{child}\)
-
+\(b.\operatorname{child}.\operatorname{right}.\operatorname{left}=a\),
+\(a.\operatorname{right}=b.\operatorname{child}.\operatorname{right}\),
+\(b.\operatorname{child}.\operatorname{right}=a\),
+\(a.\operatorname{left}=b.\operatorname{child}\).
 \een
 
 \tb{Cut off the link between a child and its parent}
@@ -1463,10 +1339,8 @@ To cut off the link between a child $a$ and its parent $b$,
 \item if $a.\operatorname{right}$ is null, assign null pointer to $b.\operatorname{child}$, $a.\operatorname{left}$, and $a.\operatorname{right}$, and we've done;
 \item if $b.\operatorname{child}$ is $a$, assign $a.\operatorname{right}$ to $b.\operatorname{child}$;
 \item assign:
-\(a.\operatorname{left}.\operatorname{right}=a.\operatorname{right}\)
-
-\(a.\operatorname{right}.\operatorname{left}=a.\operatorname{left}\)
-
+\(a.\operatorname{left}.\operatorname{right}=a.\operatorname{right}\),
+\(a.\operatorname{right}.\operatorname{left}=a.\operatorname{left}\);
 \item assign null pointer to $a.\operatorname{left}$ and $a.\operatorname{right}$.
 \een
 
@@ -1540,10 +1414,8 @@ Thus the potential change is at most $c+2(-c+2)=4-c$. Let the actual cost be $c+
 \(t=O(n)\)
 
 Let $S(d)$ denote the minimum number of nodes in the subtree rooted at a node of degree $d$.
-\(S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\)
-
+\(S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\).
 \(S(d)=F_{d+2},\quad d\in\bbN_0\)
-
 where $F_n$ is the Fibonacci sequence.
 \bpr
 Suppose a node $x$ has degree $d$ and children $y_1,\ldots,y_d$ indexed in order of the (latest) time they were attached to $x$ from the earliest to the latest.
@@ -1552,20 +1424,14 @@ Recall that we only link roots of equal degree. Thus, when $y_i$ is attached to 
 \(S(d)=1+\sum_{i=1}^dS(\max(0,i-2)),\quad d\in\bbN_0\)
 
 Solve $S$:
-\(S(0)=1\)
-
-\(S(1)=2\)
-
-\(S(d)=2+\sum_{i=0}^{d-2}S(i)\)
-
-\(S(d-1)=2+\sum_{i=0}^{d-3}S(i)\)
-
-\(S(d)-S(d-1)=S(d-2)\)
-
+\(S(0)=1\),
+\(S(1)=2\),
+\(S(d)=2+\sum_{i=0}^{d-2}S(i)\),
+\(S(d-1)=2+\sum_{i=0}^{d-3}S(i)\),
+\(S(d)-S(d-1)=S(d-2)\).
 \epr
-\(n\ge S(D)\)
-
-\(D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)\)
+\(n\ge S(D)\),
+\(D\le\abs{\log_{\frac{1+\sqrt{5}}{2}}n}=O(\log n)\).
 
 \tb{The time complexity of consolidation}
 
@@ -1724,7 +1590,6 @@ A prime $m$ is often a good choice.
 \tb{Multiplication method}
 
 \(h(k)=\floor{m(kA\mod 1)}\)
-
 where $A\in(0,1)$. This method can work without requiring a prime $m$. A common choice is
 \(A=\frac{\sqrt{5}-1}{2}\)
 
@@ -1732,22 +1597,18 @@ where $A\in(0,1)$. This method can work without requiring a prime $m$. A common 
 
 Suppose a key $s$ can be represented with a sequence of $l$ integers $s_0\ldots s_{l-1}$ (e.g., the ASCII code of each character of a string). We convert it into an integer $S(s)$ and then feed into an hash function for integers $h_I$, that is, $h(s)=h_I(S(s))$.
 \(S(s)=\sum_{i=0}^{l-1}s_ip^i\mod M\)
-
 where $p$ and $M$ are chosen integers.
 
 It can be computed iteratively:
-\(S_0=0\)
-
-\(S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]\)
-
-\(S(s)=S_l\)
+\(S_0=0\),
+\(S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]\).
+\(S(s)=S_l\).
 
 \tb{Probing function}
 
 \tb{Linear probing}
 
 \(p(h(k),i)=(h(k)+i)\mod m\)
-
 Linear probing has the disadvantage that once it hits a cluster during insertion:
 \bit
 \item The time complexity should be $O(c)$ where $c$ is length of the cluster it hits. Thus, the larger the cluster, the slower the performance.
@@ -1763,12 +1624,10 @@ Linear probing has the disadvantage that once it hits a cluster during insertion
 \tb{Double hashing}
 
 \(p(h(k),i)=(h(k)+i*h_2(k))\mod m\)
-
 where $h_2$ is a second hash function that must never evaluate to 0.
 
 A common choice of $h_2$ is
 \(h_2(k)=R-(k\mod R)\)
-
 If $m$ and $R$ have GCD more than one, we can only examine a portion of the indices. A common solution is using $R$ a prime number smaller than $m$.
 
 \tb{Rehashing}
