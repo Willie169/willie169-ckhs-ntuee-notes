@@ -90,6 +90,8 @@
 \item $U$：位能
 \end{itemize}
 \subsection{聲波}
+\sssc{假設}
+等熵。
 \subsubsection{純量}
 \begin{itemize}
 \item $p$：氣壓。
@@ -194,7 +196,7 @@ k &= |\mathbf{k}| = \frac{2\pi}{\lambda} \\
 波源共面且相距$b$之兩波至與波源面平行且距離$L\gg b$的屏幕上某距兩波源連線之中垂線在屏幕上的正射影距離為$y=L\tan\theta$之點的光程差$D$為：
 \[D = \sqrt{\left(y + \frac{b}{2}\right)^2 + L^2} - \sqrt{\left(y - \frac{b}{2}\right)^2 + L^2}\]
 可近似為：
-\[D\approx d\sin\theta=\frac{dy}{\sqrt{y^2+L^2}}\]
+\[D\approx b\sin\theta=\frac{by}{\sqrt{y^2+L^2}}\]
 \begin{proof}
 $D$作為$\frac{b}{2}$的函數馬克勞林展開至一階：
 \[\begin{aligned}
@@ -250,7 +252,7 @@ D &\approx \left(\sqrt{y^2 + L^2} + \frac{y\frac{b}{2}}{\sqrt{y^2 + L^2}}\right)
 \end{itemize}
 
 
-\section{正弦波（Sine wave）}
+\section{正弦波（Sinusoidal wave）}
 此指波形為正弦或其平移之波。
 \subsection{波函數}
 一個行進的正弦波的波函數可以表示成：
@@ -306,7 +308,7 @@ y &=A\cdot\sin(kx\pm\omega t+\varphi)\\
 \[\pdv{y}{t}+\pdv{y}{\mathbf{x}}\dv{\mathbf{x}}{t}=\dv{y}{t}=0\]
 \[\dv{\mathbf{x}}{t}=\frac{\omega}{\|\mathbf{k}\|}\hat{\mathbf{k}}\]
 \[\pdv{y}{t}=-\frac{\omega}{\|\mathbf{k}\|}\pdv{y}{\mathbf{x}}\cdot\hat{\mathbf{k}}\]
-\subsubsection{一維介質質點振動速度}
+\subsection{一維介質質點振動速度}
 波函數：
 \[y=A\cdot\sin(kx\pm\omega t+\varphi)\]
 令有興趣點與波同速度移動，即：$x=vt$。
@@ -1245,14 +1247,23 @@ T &= \sqrt{\frac{4L}{g}}
 Kinetic energy density:
 \[\dv{K}{x}=\frac{1}{2}\mu\qty(\pdv{y}{t})^2\]
 Potential energy density:
-\[\dv{U}{x}=\frac{1}{2}v^2\mu\qty(\pdv{y}{x})^2\]
+\[\dv{U}{x}=\frac{1}{2}F\qty(\pdv{y}{x})^2=\frac{1}{2}v^2\mu\qty(\pdv{y}{x})^2=\frac{1}{2}\mu\qty(\pdv{y}{t})^2\]
+Thus
+\[\dv{K}{x}=\dv{U}{x}\]
 Energy density:
-\[\dv{E}{x}=\dv{K}{x}+\dv{U}{x}\]
+\[\dv{E}{x}=\dv{K}{x}+\dv{U}{x}=\mu\qty(\pdv{y}{t})^2\]
 \begin{proof}
     \[\dd{K}=\frac{1}{2}\dd{m}\qty(\pdv{y}{t})^2\]
     \[\dv{K}{x}=\frac{1}{2}\mu\qty(\pdv{y}{t})^2\]
-    \[\dd{U}=\frac{1}{2}F\dd{x}\qty(\pdv{y}{x})^2\]
-    \[\dv{U}{x}=\frac{1}{2}v^2\mu\qty(\pdv{y}{x})^2\]
+    考慮一小段 $\dd{x}$，其長度增加量爲：
+    \[\ba
+    \dd{l}-\dd{x}&=\sqrt{\dd{x}^2+\dd{y}^2}-\dd{x}\\
+                 &=\dd{x}\qty(\sqrt{1+\qty(\pdv{y}{x})^2}-1)\\
+                 &=\dd{x}\qty(1+\frac{1}{2}\qty(\pdv{y}{x})^2-1)\\
+                 &=\frac{1}{2}\dd{x}\qty(\pdv{y}{x})^2
+               \ea\]
+               \[\dd{U}=F\qty(\dd{l}-\dd{x})=\frac{1}{2}F\dd{x}\qty(\pdv{y}{x})^2\]
+    \[\dv{U}{x}=\frac{1}{2}F\qty(\pdv{y}{x})^2\]
 \end{proof}
 \subsubsection{正弦繩波}
 設一條張緊的繩子上有一個弦繩波，波的位移函數 \( y(x,t) = A \sin(kx - \omega t) \)，則：
@@ -1431,7 +1442,7 @@ In the limiting cases of deep and shallow water, simplifying approximations to t
 \begin{longtable}[c]{|c|c|}
 \hline
 介質 & 聲速 (m/s)\\\hline\endhead
-乾燥空氣 & 331 + 0.6攝氏度\\\hline
+乾燥空氣（0°C 附近近似）& 331 + 0.6攝氏度\\\hline
 0°C氫氣 & 1286\\\hline
 0°C氦氣 & 972\\\hline
 0°C氧氣 & 317\\\hline
@@ -1456,12 +1467,10 @@ In the limiting cases of deep and shallow water, simplifying approximations to t
 \end{longtable}\FB
 \subsection {氣體介質之聲速}
 \subsubsection {方程}
-\[v^2 = \dv{p}{\rho}\]
-即：
-\[v^2=\frac{p_s}{\rho_s}\]
+\[v^2 = \dv{p}{\rho}=\frac{p_s}{\rho_s}=\frac{K_s}{\rho_0}\]
 \begin{proof}
 動量守恆：
-\[\dd{\rho \mathbf{v}} = 0\]
+\[\dd{(\rho \mathbf{v})} = 0\]
 故：
 \[\rho\dd{\mathbf{v}}=-\mathbf{v}\dd{rho}\]
 氣壓梯度力：
@@ -1469,8 +1478,6 @@ In the limiting cases of deep and shallow water, simplifying approximations to t
 故：
 \[\dd{p}=-\rho\dv{\mathbf{v}}{t}\cdot\dd{\mathbf{x}}=-\rho\dd{v}v=v^2\dd{\rho}\]
 \end{proof}
-\subsubsection {等熵體積模量}
-\[v = \sqrt{\dv{p}{\rho}}=\sqrt{\frac{K_s}{\rho_0}}\]
 \subsubsection {理想氣體}
 \[K_s=\gamma p_0\]
 \[v = \sqrt{\frac{\gamma p_0}{\rho_0}} = \sqrt{\frac{\gamma RT}{M}}\]
@@ -1515,7 +1522,7 @@ In the limiting cases of deep and shallow water, simplifying approximations to t
 \[ \pdv{y}{t}=-\pdv{y}{x}v \]
 \subsection {氣體介質之正弦聲波}
 \subsubsection{波函數}
-對於每一個維度，平均位移對聲壓之相位角移為$\frac{\pi}{2}$，即平均位移較聲壓（時間上）領先$\frac{1}{4}$週期，即聲壓較平均位移（空間上）快$\frac{\mathbf{\lambda}}{4}$，即：
+對於每一個維度，平均位移對聲壓之相位角移為$\frac{\pi}{2}$，即平均位移較聲壓（時間上）領先$\frac{1}{4}$週期，即聲壓較平均位移（空間上）快$\frac{\lambda}{4}$，即：
 \[\begin{aligned}
 p_s &= A \cdot \sin\qty(\mathbf{k} \cdot \mathbf{x} \pm \omega t + \varphi) \\
 y &= A \cdot \cos\qty(\mathbf{k} \cdot \mathbf{x} \pm \omega t + \varphi) 
