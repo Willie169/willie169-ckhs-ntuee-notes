@@ -22,8 +22,8 @@ captionpos=b,
 breaklines=true,
 breakatwhitespace=false
 }
-\setlist[itemize]{leftmargin=0.5em, labelsep=0.5em}
-\setlist[enumerate]{leftmargin=0.5em, labelsep=0.5em}
+\setlist[itemize]{leftmargin=1em, labelsep=0.5em}
+\setlist[enumerate]{leftmargin=1em, labelsep=0.5em}
 \title{NTUEE Data Structure 115 Final Cheat Sheet}
 \author{沈威宇}
 \date{\temtoday}
@@ -1557,20 +1557,6 @@ $h(k)=\floor{m(kA\mod 1)}$.
 where $A\in(0,1)$. This method can work without requiring a prime $m$. A common choice is
 $A=\frac{\sqrt{5}-1}{2}$.
 
-\tb{Bit mixing}
-
-This is the one often used in modern implementations. This method uses bitwise operations to mix bits of an integer. For example,
-\begin{lstlisting}[language=C++]
-uint64_t hash(uint64_t x) {
-  x ^= x >> 30;
-  x *= 0xbf58476d1ce4e5b9ULL;
-  x ^= x >> 27;
-  x *= 0x94d049bb133111ebULL;
-  x ^= x >> 31;
-  return x;
-}
-\end{lstlisting}
-
 \tb{Polynomial hashing}
 
 Suppose a key $s$ can be represented with a sequence of $l$ integers $s_0\ldots s_{l-1}$ (e.g., the ASCII code of each character of a string). We convert it into an integer $S(s)$ and then feed into an hash function for integers $h_I$, that is, $h(s)=h_I(S(s))$.
@@ -1580,19 +1566,6 @@ where $p$ and $M$ are chosen integers.
 
 It can be computed iteratively:
 $S_0=0$. $S_{i+1}=(pS_i+s_i)\mod M,\quad i\in[1,l-1]$. $S(s)=S_l$.
-
-\tb{FNV-1a (Fowler–Noll–Vo-1a)}
-
-\begin{lstlisting}[language=C++]
-uint64_t fnv1ahash(const char *str) {
-  uint64_t hash = 0xcbf29ce484222325ULL;
-  for (char *s = str; *s != '\0'; ++s) {
-    hash ^= *s;
-    hash *= 0x100000001b3ULL;
-  }
-  return hash;
-}
-\end{lstlisting}
 
 \tb{Probing function}
 
