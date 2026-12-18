@@ -1,19 +1,3 @@
-#include <stdlib.h>
-
-typedef struct Node {
-  int data;
-  struct Node *left;
-  struct Node *right;
-} Node;
-
-Node *createNode(int data) {
-  Node *n = (Node *)malloc(sizeof(Node));
-  n->data = data;
-  n->left = NULL;
-  n->right = NULL;
-  return n;
-}
-
 /*
  * Reconstruct a full binary tree from:
  *   P - preorder array (size num)
