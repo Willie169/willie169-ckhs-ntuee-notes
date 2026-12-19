@@ -1,11 +1,11 @@
 \documentclass[a4paper,12pt]{report}
 \input{LaTeX-ToolKit/template.tex}
 \begin{document}
-\title{熱力學}
+\title{Thermodynamics}
 \author{沈威宇}
 \date{\temtoday}
 \titletocdoc
-\chapter{熱力學（Thermodynamics）}
+\chapter{Thermodynamics (熱力學)}
 \section{熱力學系統、狀態與過程}
 \subsection{熱力學系統（Thermodynamic system）}
 指用於熱力學研究的有限宏觀區域，是熱力學的研究對象。它的外部空間被稱為這個系統（system）的環境（surrounding）。一個系統的邊界（boundary）將系統與它的外部隔開。這個邊界既可以是真實存在的，也可以是假想出來的，但必須將這個系統限制在一個有限空間裡。系統與其環境可以在邊界進行物質、功、熱或其它形式能量的傳遞。而熱力學系統可以從它的邊界（或邊界的一部分）所允許的傳遞類型進行分類。
@@ -14,11 +14,12 @@
 熱力學系統類型 & 物質傳遞 & 功傳遞 & 熱傳遞 \\ \hline\endhead
 \tb{開放系統（Open system）} & 可 & 可 & 可 \\ \hline
 \tb{密閉/封閉系統（Closed system）} & 不可 & 可 & 可 \\ \hline
-\tb{絕熱系統（Insulated system）} & 不可 & 可 & 不可 \\ \hline
+\tb{絕熱系統（Adiabatic/Insulated system）} & 不可 & 可 & 不可 \\ \hline
 \tb{力學孤立系統（Mechanically isolated system）} & 不可 & 不可 & 可 \\ \hline
 \tb{孤立系統（Isolated system）} & 不可 & 不可 & 不可 \\ \hline
 \end{longtable}
 \FB
+Isentropic (等熵) means adiabatic and zero entropy change.
 \subsection{熱力學狀態（Thermodynamic state）}
 \sssc{熱力學狀態（Thermodynamic state）}
 指一組描述熱力學系統的狀態。
@@ -124,7 +125,7 @@ $C$ (J K$^{-1}$ mol$^{-1}$)
 \item 定容莫耳熱容$C_V$：定容下，溫度升高$\mathrm{d}T$，吸收熱量$\delta Q$均轉變為系統內能，即$\delta Q = \mathrm{d}U$。
 \item 定壓莫耳熱容$C_p$：定壓下，溫度升高$\mathrm{d}T$，吸收熱量$\delta Q$部分轉變為系統內能，部分對外做體積功$\mathrm{d}W = p\mathrm{d}V$，即$\delta Q = \mathrm{d}U + p\mathrm{d}V$。
 \eit
-\subsubsection{絕熱指數（Adiabatic index）/等熵膨脹係數（Isentropic expansion factor）/熱容比（Heat capacity ratio）}
+\subsubsection{絕熱/等熵膨脹係數/指數（Adiabatic/Isentropic expansion factor/index）/熱容比（Heat capacity ratio）}
 $\gamma$
 \[\gamma = \frac{C_p}{C_V}\]
 \ssc{Mechanical equivalent of heat}
@@ -505,18 +506,25 @@ P(v) &= \sqrt{\frac{2}{\pi}}\frac{v^2}{a^3}e^{\frac{-v^2}{2a^2}},\quad 0<v<\inft
 \[\sqrt{\langle v^2 \rangle}=v_{rms} = \sqrt{3}a\]
 恰有一半的分子其速率$< v_{rms}$，一半的分子其速率$> v_{rms}$，即：
 \[\int_0^{v_{rms}} P(v) \,\mathrm{d}v = \int_{v_{rms}}^{\infty} P(v) \,\mathrm{d}v = \frac{1}{2}\]
+\sssc{Internal energy}
+\[U=\frac{3}{2}nRT\]
+\bpr
+\[U=nN_A\frac{1}{2}mv_{rms}^2=nN_A\frac{1}{2}m3\frac{k_BT}{m}=\frac{3}{2}nRT\]
+\epr
+Thus, internal energy of ideal gas depends solely on $T$.
+\sssc{Molar specific heat at constant volume and internal energy}
+\[\dd{U}=nC_V\dd{T}\]
+\bpr
+Since $U$ depends only on $T$,
+\[\dv{U}{T}=\qty(\dv{U}{T})_V=\qty(\frac{\delta Q}{\dd{T}})_V=nC_V\]
+\epr
 \subsubsection{最大可能速率/最概然速率/速率分布之眾數}
 \[v_p = \sqrt{2}a\]
 \subsubsection{平均速率}
 \[\langle v \rangle = \sqrt{\frac{8}{\pi}}a\]
 \subsubsection{平均相對速率}
 \[\langle \left|\vec{v_1} - \vec{v_2}\right| \rangle =v_{rel} = 4\sqrt{\frac{1}{\pi}}a\]
-\ssc{Mean free path}
-The mean free path $\lambda$ of a gas molecule of diameter $d$ and number of molecules per unit volume $N/V$ is its average path length between collisions and is given by:
-\[\lambda=\frac{1}{\sqrt{2}\pi d^2(N/V)}=\frac{kT}{\sqrt{2}\pi d^2p}\]
-The mean free path of air molecules at sea level is about 0.1 um. At an altitude of 100 km, the density of air has dropped to such an extent that the mean free path rises to about 16 cm. At 300 km, the mean free path is about 20 km.
 \ssc{氣體壓力}
-\sssc{氣體壓力}
 一體積$V$容器中氣體分子總數$N$、方均根速率$v_{\text{rms}}$、一個氣體分子的質量$m$、氣體碰撞對器壁造成的壓力$p$，則：
 \[p=\frac{Nmv_{\text{rms}}^{\pht{\text{rms}}2}}{3V}\]
 \begin{proof}\mbox{}\\
@@ -545,6 +553,7 @@ The mean free path of air molecules at sea level is about 0.1 um. At an altitude
 \ssc{道耳頓（分壓）定律（Dalton's law (of partial pressures)）}
 互不反應的理想氣體混合物，各組分氣體的分壓（partial pressure）等於總壓乘以其莫耳分率。
 \subsection{理想氣體方程式（Ideal gas law）}
+\subsubsection{理想氣體方程式（Ideal gas law）}
 由馬克思威-波茲曼分布與氣體壓力公式可得到理想氣體方程式：
 \[pV = Nk_BT = nRT \]
 其中：
@@ -572,6 +581,56 @@ Work done by an ideal gas at constant temperature from volume $V_i$ to $V_f$ is
 &=nRT\ln\frac{V_f}{V_i}
 \ea\]
 \epr
+\sssc{Molar specific heat at constant pressure and molar specific heat at constant volume}
+\[C_p-C_V=R\]
+\bpr
+\[(\delta Q)_p=nC_p\dd{T}\]
+\[(\dd{U})_p=(\delta Q)_p-p\dd{V}=nC_V\dd{T}\]
+\[n(C_p-C_V)\dd{T}=p\dd{V}\]
+\epr
+\sssc{Adiabatic expansion}
+In adiabatic expansion of ideal gas, the following quantities are constants:
+\[\ln p+\gamma\ln V\]
+\[\ln T+(\gamma-1)\ln V\]
+\[pV^{\gamma}\]
+\[TV^{\gamma-1}\]
+\bpr
+\[Q=0\]
+\[\dd{U}=-p\dd{V}=nC_V\dd{T}\]
+\[p\dd{V}+V\dd{p}=nR\dd{T}=n(C_p-C_V)\dd{T}\]
+\[n\dd{T}=-\frac{p}{C_V}\dd{V}=\frac{p\dd{V}+V\dd{p}}{C_p-C_V}\]
+\[-p(C_p-C_V)\dd{V}=pC_V\dd{V}+VC_V\dd{p}\]
+\[-pC_p\dd{V}=VC_V\dd{p}\]
+\[\frac{\dd{p}}{p}+\frac{C_p}{C_V}\frac{\dd{V}}{V}=\frac{\dd{p}}{p}+\gamma\frac{\dd{V}}{V}=0\]
+\[\ln p+\gamma\ln V=\tx{constant}=\ln(pV^{\gamma})=pVV{\gamma-1}=nRTV^{\gamma-1}\]
+\epr
+\ssc{通量（flux）}
+單位體積分子數$N$、平均速率$v$理想氣體的通量（單位面積單位時間通過該面的分子數）$f$為：
+\[f=\frac{Nv}{4}=N\sqrt{\frac{k_BT}{2\pi m}}=N\sqrt{\frac{RT}{2\pi M}}\]
+\ssc{Mean free path}
+The mean free path $\lambda$ of a gas molecule of diameter $d$ and number of molecules per unit volume $N/V$ is its average path length between collisions and is given by:
+\[\lambda=\frac{1}{\sqrt{2}\pi d^2(N/V)}=\frac{kT}{\sqrt{2}\pi d^2p}\]
+The mean free path of air molecules at sea level is about 0.1 um. At an altitude of 100 km, the density of air has dropped to such an extent that the mean free path rises to about 16 cm. At 300 km, the mean free path is about 20 km.
+\ssc{真實氣體}
+\sssc{理想氣體和真實氣體的比較}
+\begin{longtable}[c]{|c|c|c|}
+\hline
+& 理想氣體 & 真實氣體 \\\hline\endhead
+分子體積 & 無 & 有 \\\hline
+分子作用力 & 無 & 有 \\\hline
+分子碰撞 & 完全彈性 & 非完全彈性 \\\hline
+適用理想氣體方程式 & 是 & 否 \\\hline
+\end{longtable}\FB
+\sssc{凡得瓦方程式（Van der Waals equation）}
+真實氣體更接近凡得瓦方程式，其中$a$, $b$為與物質種類相關的係數：
+\[\qty(p + \frac{a}{V^2})\qty(V - b) = nRT\]
+\sssc{可壓縮性因子（Compressibility factor）}
+可壓縮性因子$Z$定義為：
+\[Z=\frac{pV}{nRT}\]
+\sssc{真實氣體的偏差}
+可壓縮性因子在低溫低壓時與壓力負相關，其餘情況與壓力正相關。
+
+真實氣體分子間作用力愈小及分子大小除以分子間距大小愈小，愈接近理想氣體，即愈高溫、低壓、低極性、無氫鍵、沸點低、分子量小、凡得瓦力小等愈接近理想氣體。
 \ssc{能量均分定理（Equipartition of energy theorem）}
 \sssc{能量均分定理（Equipartition of energy theorem）}
 描述在熱平衡狀態下，系統中的每個獨立的能量存儲模式（如平動、轉動、振動等）會依自由度均分能量，每個自由度平均會有 \( N \frac{1}{2} k_B T \) 的能量。考慮相對論效應的影響，該定理依然成立，但在量子效應的影響下失效。
@@ -605,29 +664,6 @@ Work done by an ideal gas at constant temperature from volume $V_i$ to $V_f$ is
 \item 低溫理想晶體：$C_V=0$
 \item 高溫理想晶體：$C_V=3R$
 \eit
-\ssc{通量（flux）}
-單位體積分子數$N$、平均速率$v$理想氣體的通量（單位面積單位時間通過該面的分子數）$f$為：
-\[f=\frac{Nv}{4}=N\sqrt{\frac{k_BT}{2\pi m}}=N\sqrt{\frac{RT}{2\pi M}}\]
-\ssc{真實氣體}
-\sssc{理想氣體和真實氣體的比較}
-\begin{longtable}[c]{|c|c|c|}
-\hline
-& 理想氣體 & 真實氣體 \\\hline\endhead
-分子體積 & 無 & 有 \\\hline
-分子作用力 & 無 & 有 \\\hline
-分子碰撞 & 完全彈性 & 非完全彈性 \\\hline
-適用理想氣體方程式 & 是 & 否 \\\hline
-\end{longtable}\FB
-\sssc{凡得瓦方程式（Van der Waals equation）}
-真實氣體更接近凡得瓦方程式，其中$a$, $b$為與物質種類相關的係數：
-\[\qty(p + \frac{a}{V^2})\qty(V - b) = nRT\]
-\sssc{可壓縮性因子（Compressibility factor）}
-可壓縮性因子$Z$定義為：
-\[Z=\frac{pV}{nRT}\]
-\sssc{真實氣體的偏差}
-可壓縮性因子在低溫低壓時與壓力負相關，其餘情況與壓力正相關。
-
-真實氣體分子間作用力愈小及分子大小除以分子間距大小愈小，愈接近理想氣體，即愈高溫、低壓、低極性、無氫鍵、沸點低、分子量小、凡得瓦力小等愈接近理想氣體。
 
 
 \sct{布朗運動（Brownian motion）與擴散（作用）（Diffusion）}
