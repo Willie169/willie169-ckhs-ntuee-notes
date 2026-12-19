@@ -80,7 +80,7 @@ $E_a$ (J)
 指用於熱力學研究的有限宏觀區域，是熱力學的研究對象。它的外部空間被稱為這個系統（system）的環境（surrounding）。一個系統的邊界（boundary）將系統與它的外部隔開。這個邊界既可以是真實存在的，也可以是假想出來的，但必須將這個系統限制在一個有限空間裡。系統與其環境可以在邊界進行物質、功、熱或其它形式能量的傳遞。
 \sssc{熱力學狀態（Thermodynamic state）}
 指一組描述熱力學系統的狀態。
-\sssc{狀態函數（State function）/狀態變數（State variable）}
+\sssc{狀態函數（State function）/狀態變數（State variable）/state property}
 是系統狀態的函數，其值僅取決於系統目前的狀態，而與系統如何到達該狀態的路徑無關。
 \sssc{熱力學平衡狀態}
 指除非被引發熱力學過程的熱力學操作中斷，否則將保持不變的熱力學狀態。
@@ -105,11 +105,11 @@ $E_a$ (J)
 孤立系統（Isolated system） & 不可 & 不可 & 不可 \\ \hline
 \end{longtable}
 \FB
-Isentropic (等熵) means adiabatic and zero entropy change.
+Isentropic (等熵) means adiabatic and reversible.
 \subsection{熱力學過程（Thermodynamic process）/熱力學路徑（Thermodynamic path）}
 \sssc{熱力學過程/熱力學路徑}
 指系統熱力學狀態改變的過程，系統的改變是由從初始熱力學平衡狀態到最終狀態的轉變來定義的，例如所有化學反應都是熱力學過程。在經典熱力學中實際過程常被忽略，但非平衡熱力學考慮的是系統狀態接近熱力學平衡的過程。
-\sssc{路徑函數（Path function）/過程函數（Process function）}
+\sssc{路徑函數（Path function）/過程函數（Process function）/process property}
 是系統從一個狀態變到另一個狀態的過程的函數。
 \sssc{熱力學循環（Thermodynamic cycle）}
 一熱力學系統經過一系列熱力學過程，最終回到初始狀態的過程。
@@ -446,25 +446,57 @@ The mean free path of air molecules at sea level is about 0.1 um. At an altitude
 
 
 
-\section{Entropy and the Second Law of Thermodynamics}
-\subsection{熱力學第二定律/熵增原理}
+\section{Entropy, the Second and Third Laws of Thermodynamics, Gibbs energy, and Helmholtz energy}
+\subsection{Entropy and the Second Law of Thermodynamics/熵增原理}
+\sssc{Entropy}
+An irreversible process is one that cannot be reversed by means of small changes in the environment. The direction in which an irreversible process proceeds is set by the change in entropy $\Delta S$ of the system undergoing the process.
+
+The entropy postulate states that, if an irreversible process occurs in a closed system, the entropy of the system always increases.
+
+Entropy $S$ is a state function of the system.
+
+The entropy change $\dd{S}$ of a reversible infinitesimal process is defined as
+\[\dd{S}=\frac{\delta Q}{T}\]
+This is called the Clausius definition.
+
+The entropy change $\dd{S}$ of a process from state $i$ to state $f$ is defined as the entropy change $\Delta S$ for any reversible process that takes the system between those same two states, that is,
+\[\Delta S=S_f-S_i=\int_i^f\frac{\dd{Q}}{T}\]
+An infinitesimal process is irreversible iff
+\[\dd{S}>\frac{\delta Q}{T}\]
+This is called the Clausius theorem.
+\[\dd{S}\ge\frac{\delta Q}{T}\]
+is called Clausius inequality.
+\subsubsection{熱力學第二定律/熵增原理}
+The second law of thermodynamics states that, if a process occurs in a closed system, the entropy of the system increases for irreversible processes, remains constant for reversible processes, and never decreases. In equation form,
+\[\dd{S}\ge0\]
 熱力學第二定律是古典物理唯一沒有可逆性的定律。
-\subsubsection{孤立系統熵增表述}
-對於一孤立系統：
-\[\mathrm{d}S \geq 0\]
 \subsubsection{克勞修斯表述（Clausius statement）}
 不可能把熱量從低溫物體傳遞到高溫物體而不產生其他影響。
 \subsubsection{克耳文-普朗克表述（Kelvin-Planck statement）}
 不可能從單一熱源吸收能量，使之完全變為有用功而不產生其他影響。
 \subsubsection{黑首保勞-肯南表述（Hatsopoulos-Keenan statement）}
 對於一個有給定能量，物質組成，參數的系統，存在這樣一個穩定的平衡態：其他狀態總可以通過可逆過程達到之。
-\subsection{克勞修斯定理（Clausius theorem）}
-對於一封閉系統，一個熱力學微分過程必然：
-\[\mathrm{d}S \geq \frac{\delta Q}{T}\]
-\bit
-\item \tb{不可逆過程}：$\mathrm{d}S > \frac{\delta Q}{T}$
-\item \tb{可逆過程}：$\mathrm{d}S = \frac{\delta Q}{T}$，此式又稱熵的克勞修斯定義。
-\eit
+\ssc{Applying to first law for reversible process}
+\sssc{Applying to first law for reversible process}
+For a reversible process of a closed system
+\[T\dd{S}=\dd{U}+p\dd{V}\]
+\bpr
+\[\dd{U}=\delta Q-\delta W\]
+\[T\dd{S}=\dd{U}+p\dd{V}\]
+\epr
+\sssc{Force due to entropy}
+Suppose a one-dimensional object has $\dd{U}=0$ and exert a force $F$ when undergoing length change $\dd{x}$ and the process is reversible.
+\[F=-T\dv{S}{x}\]
+\bpr
+\[p\dd{V}=-F\dd{x}=\delta Q=T\dd{S}\]
+\epr
+\sssc{Ideal gas}
+For a reversible process of a closed system of ideal gas
+\[\dd{S}=nR\frac{\dd{V}}{V}+nC_V\frac{\dd{T}}{T}\]
+\bpr
+\[p=\frac{nRT}{V}\]
+\[\dd{U}=nC_V\dd{T}\]
+\epr
 \ssc{吉布斯能（Gibbs energy）與亥姆霍茲能（Helmholtz energy）}
 \sssc{吉布斯能變化判斷定壓過程}
 對於定壓封閉系統：
