@@ -1803,11 +1803,33 @@ An orthogonal set of nonzero functions can be normalized to a unique orthonormal
 An orthogonal set $\calB=\{\varphi_n(x)\}_{n=1}^{\infty}$ is said to be complete or an orthogonal basis iff its a basis, that is, $(f,\varphi_n)=0$ for all $n$ iff $f=0$ $\mu$-a.e. on $I$.
 \sssc{Orthogonal series expansion or generalized Fourier series}
 Suppose $\calB=\{\varphi_n(x)\}_{n=1}^{\infty}$ is an orthogonal basis of $L^2(I)$. The orthogonal series expansion of a function $f\in L^2(I)$ is it expressed as a linear combination of functions in $\calB$.
+
+This does not guarantee convergence a.e.
 \sssc{Coefficients of orthogonal series expansion or generalized Fourier series}
 The $\varphi_n(x)$ term coefficient of the orthogonal series expansion of $f$ is given by
 \[c_n=\frac{(f,\varphi_n)}{\norm{\varphi_n}^2}\]
 Thus, the orthogonal series expansion of $f$ is
 \[f=\sum_{n=1}^{\infty}\frac{(f,\varphi_n)}{\norm{\varphi_n}^2}\varphi_n(x)\]
 \ssc{Fourier series}
-
+\sssc{Fourier series}
+The Fourier series of a function $f\in L^2((-p,p))$ for some $p\in\bbR_{>0}$ is the orthogonal series expansion of $f$ using the orthogonal basis:
+\[\{\cos(\frac{n\pi x}{p})\}_{n=0}^{\infty}\cup\{\sin(\frac{n\pi x}{p})\}_{n=1}^{\infty}\]
+that is
+\[f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\qty(a_n\cos(\frac{n\pi x}{p})+b_n\sin(\frac{n\pi x}{p}))\]
+where
+\[a_0=\frac{1}{p}\int_{-p}^pf(x)\dd{x}\]
+\[a_n=\frac{1}{p}\int_{-p}^pf(x)\cos(\frac{n\pi x}{p})\dd{x}\]
+\[b_n=\frac{1}{p}\int_{-p}^pf(x)\sin(\frac{n\pi x}{p})\dd{x}\]
+\bpr
+\[\norm{1}^2=\int_{-p}^p\dd{x}=2p\]
+\[\ba
+\norm{\cos(\frac{n\pi x}{p})}^2
+&=\int_{-p}^p\cos^2(\frac{n\pi x}{p})\dd{x}\\
+&=\int_{-p}^p\frac{\cos(\frac{2n\pi x}{p})+1}{2}\dd{x}\\
+&=p+\frac{1}{2}\frac{p}{2n\pi}\evlp(\sin(\frac{2n\pi x}{p}))_{-p}^p\\
+&=p+\frac{p}{n\pi}0\\
+&=p
+\ea\]
+\epr
+The formulas that give the coefficients are known as Euler formulas.
 \end{document}
