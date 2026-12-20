@@ -233,16 +233,6 @@ D &\approx \left(\sqrt{y^2 + L^2} + \frac{y\frac{b}{2}}{\sqrt{y^2 + L^2}}\right)
 \item 波節/節點（Node）：指反相，即完全破壞性干涉，的點。二維中或稱節線（Nodal line）。
 \item 波腹/腹點（Antinode）：指同相，即完全建設性干涉，的點。二維中或稱腹線（Antinodal line）。
 \end{itemize}
-\sssc{拍（Beat）}
-兩個波形相似波疊加後會呈現振幅大小變化週而復始，稱時域上最小的一段波形使得該波形結束後立即重複完全相同的波形為拍，稱拍的週期的倒數為拍頻 (beat frequency)，拍頻等於兩組分波頻率之差之絕對值。
-
-Let the two waves be:
-\[y_1(x,t)=A\sin(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)\]
-\[y_2(x,t)=A\sin(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t)\]
-Using
-\[\sin\alpha +\sin\beta = 2\sin\frac{\alpha +\beta}{2}\cos\frac{\alpha -\beta}{2}\]
-\[y_1+y_2=2A\sin(\frac{\omega_1+\omega_2}{2}\qty(\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\cos(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\]
-$\sin(\frac{\omega_1+\omega_2}{2}\qty(\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))$ is the fast carrier wave of angular frequency $\frac{\omega_1+\omega_2}{2}$, and $2A\cos(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))$ is the signed slow amplitude envelope wave of angular frequency $\frac{\abs{\omega_1-\omega_2}}{2}$, i.e., beat frequency.
 \sssc{干涉的應用}
 界面活性劑產生的泡沫呈現彩色、主動降噪（Active Noise Cancellation, ANC）等。
 
@@ -1556,6 +1546,8 @@ In the limiting cases of deep and shallow water, simplifying approximations to t
 \subsubsection{一維介質質點振動速度}
 令有興趣點與波同速度移動，即：$x=vt$。
 \[ \pdv{y}{t}=-\pdv{y}{x}v \]
+Thus
+\[p_s = \rho_0 v \pdv{y}{t}\]
 \subsection {正弦聲波}
 \subsubsection{波函數}
 對於每一個維度，平均位移對聲壓之相位角移為$\frac{\pi}{2}$，即平均位移較聲壓（時間上）領先$\frac{1}{4}$週期，即聲壓較平均位移（空間上）快$\frac{\lambda}{4}$，即：
@@ -1583,10 +1575,23 @@ y &=A_y\cdot\cos(kx+\omega t+\varphi)
 \subsubsection{特性聲波阻抗（Characteristic acoustic impedance）/（實）聲波阻抗/聲阻（Acoustic resistance）}
 \[\rho_0 v\]
 \subsection{聲波的能量/聲能（Sound energy）}
-\subsubsection{聲能密度}
-\[ u = \frac{p_s^{\pht{s}2}}{\rho v}\]
-\sssc{平均聲能密度/聲音強度（Sound intensity, Acoustic intensity）/聲強/音強}
-\[I= \langle  u\rangle = \frac{1}{2}\frac{A_p^2}{\rho v}=\frac{1}{2}\rho v\omega A_y^2=\frac{1}{2}A_pA_y\]
+Use the sinusoidal wave above.
+\subsubsection{Acoustic energy flux}
+\[\ba
+u&=p_s\pdv{y}{t}\\
+ &=\frac{p_s^{\pht{s}2}}{\rho v}\\
+ &=\rho v\qty(\pdv{y}{t})^2\\
+ &=\frac{A_p^2}{\rho v}\sin^2(kx+\omega t+\varphi)\\
+ &=\rho v(\omega A_y)^2\sin^2(kx+\omega t+\varphi)\\
+ &=\omega A_pA_y\sin^2(kx+\omega t+\varphi)
+\ea\]
+\sssc{平均聲能密度/聲音強度（(Sound/Acoustic) intensity）/聲強/音強}
+\[\ba
+I&=\langle  u\rangle\\
+ &=\frac{1}{2}\frac{A_p^2}{\rho v}\\
+ &=\frac{1}{2}\rho v\omega A_y^2\\
+ &=\frac{1}{2}\omega A_pA_y
+\ea\]
 \subsubsection{Sound power/Acoustic power}
 Sound power or acoustic power $P$ is the rate at which sound energy is emitted, reflected, transmitted or received, per unit time. $\langle P \rangle$ is often denoted $P$.
 
@@ -1600,6 +1605,60 @@ Sound power or acoustic power $P$ is the rate at which sound energy is emitted, 
 \subsubsection{音強級（Sound level/Intensity level）/響度（Loudness）與分貝（deci-Bell, dB）}
 \[\beta = 10\log\qty(\frac{I}{I_0})\]
 其中：$I_0=10^{-12}$ W/m$^2$；音強級$\beta$單位分貝（deci-Bell, dB），為無因次單位。
+\ssc{拍（Beat）}
+\sssc{拍（Beat）}
+兩個波形相似波疊加後會呈現振幅大小變化週而復始，稱時域上最小的一段波形使得該波形結束後立即重複完全相同的波形為拍，稱拍的週期的倒數為拍頻 (beat frequency)，拍頻等於兩組分波頻率之差之絕對值。
+
+Let the two waves be:
+\[y_1(x,t)=A\sin(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)\]
+\[y_2(x,t)=A\sin(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t)\]
+Using
+\[\sin\alpha +\sin\beta = 2\sin\frac{\alpha +\beta}{2}\cos\frac{\alpha -\beta}{2}\]
+\[y=y_1+y_2=2A\sin(\frac{\omega_1+\omega_2}{2}\qty(\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\cos(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\]
+\bit
+\item The fast carrier wave is of angular frequency $\frac{\omega_1+\omega_2}{2}$.
+\item The signed slow amplitude envelope/modulation wave is of angular frequency $\frac{\abs{\omega_1-\omega_2}}{2}$ and amplitude $2A$.
+\eit
+Since every other burst in the modulation pattern is inverted, each peak is replaced by a trough and vice versa. The envelope is perceived to have twice the frequency of the envelope wave.
+\sssc{Intensity}
+The acoustic energy flux is
+\[u=\rho vA^2\qty(\omega_1^2\cos^2(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)+\omega_2^2\cos(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t)+2\omega_1\omega_2\cos(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)\cos(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t))\]
+\[\left\langle\cos^2(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)\right\rangle=\frac{1}{2}\]
+\[\left\langle\cos^2(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t)\right\rangle=\frac{1}{2}\]
+Using
+\[\cos\alpha\cos\beta=\frac{1}{2}\qty(\cos(\alpha+\beta)+\cos(\alpha-\beta))\]
+\[2\omega_1\omega_2\cos(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)\cos(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t))=\omega_1\omega_2\qty(\cos((\omega_1+\omega_2)\qty(\frac{1}{\omega_1\omega_2}\mb{v}\cdot\mb{x}+t))+\cos((\omega_1-\omega_2)\qty(\frac{1}{\omega_1\omega_2}\mb{v}\cdot\mb{x}+t)))\]
+\[\left\langle2\omega_1\omega_2\cos(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)\cos(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t)\right\rangle=0\]
+\[I=\langle u\rangle=\frac{1}{2}\rho vA^2\qty(\omega_1^2+\omega_2^2)=I_1+I_2\]
+\sssc{Intensity under approximation}
+Let
+\[\omega_a=\frac{\omega_1+\omega_2}{2}\]
+Suppose $\omega_1\approx\omega_2\approx\omega_a$ such that
+\[y'=-A\omega_a\qty(\cos(\frac{1}{\omega_1}\mb{v}\cdot\mb{x}+\omega_1t)+\cos(\frac{1}{\omega_2}\mb{v}\cdot\mb{x}+\omega_2t))\]
+Using
+\[\cos\alpha+\cos\beta=2\cos(\frac{\alpha+\beta}{2})\cos(\frac{\alpha-\beta}{2})\]
+We have
+\[y'=-2A\omega_a\cos(\frac{\omega_1+\omega_2}{2}\qty(\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\cos(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\]
+The acoustic energy flux is
+\[\ba
+u
+&=\rho v(y')^2\\
+&=4\rho v(A\omega_a)^2\cos^2(\frac{\omega_1+\omega_2}{2}\qty(\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\cos^2(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))
+\ea\]
+The average acoustic energy flux over one period of fast carrying wave, called slow intensity envelope wave, is
+\[\ba
+I_e(t)
+&=4\rho v(A\omega_a)^2\left\langle\cos^2(\frac{\omega_1+\omega_2}{2}\qty(\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\right\rangle\cos^2(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\\
+&=2\rho v(A\omega_a)^2\cos^2(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))
+\ea\]
+Let $I_0$ be the acoustic intensity of single wave $y_1$ or $y_2$:
+\[I_0=\frac{1}{2}\rho v(A\omega_a)^2\]
+\[\ba
+I_e(t)
+&=4I_0\cos^2(\frac{\omega_1-\omega_2}{2}\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t))\\
+&=2I_0\qty(1+\cos(\qty(\omega_1-\omega_2)\qty(-\frac{\mb{v}\cdot\mb{x}}{\omega_1\omega_2}+t)))
+\ea\]
+We can observe that $I_e(tl$ has angular frequency $\abs{\omega_1-\omega_2}$, i.e., angular beat frequency, amplitude $4I_0$, and average $2I_0$.
 \subsection{波節與波腹}
 \begin{itemize}
 \item 聲壓節點或節線/波節：指聲壓始終為零的點，位於$\mathbf{k}\cdot\mathbf{x}$。相鄰兩波節的距離為$\frac{\lambda}{2}$。
