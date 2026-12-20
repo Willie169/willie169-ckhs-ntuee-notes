@@ -55,7 +55,7 @@ $W$ (J)
 \subsubsection{熱量（Heat）}
 $Q$ (J)。由於溫度差而在系統之間傳遞的能量，自系統外獲得為正。
 \sssc{熱通量（Heat/thermal flux）}
-$\mb{q}=\frac{\delta Q}{\delta t\delta V}$ (W/m$^2$)。由於溫度差而在系統之間傳遞的能量流，自系統外獲得為正。
+$\mb{q}=\nabla\qty(\frac{\delta Q}{\dd{t}})$ (W/m$^2$)。由於溫度差而在系統之間傳遞的能量流，自系統外獲得為正。
 \subsubsection{化學勢（Chemical potential）}
 \(\mu_i\) (J/個)。其它粒子數量與所有狀態函數不變下，單位該物質粒子變化的吉布斯自由能變化：
 \[\mu _{i}=\left({\frac {\partial G}{\partial N_{i}}}\right)_{N_{j\neq i},\tx{\ all other state functions}}\]
@@ -105,7 +105,10 @@ $E_a$ (J)
 孤立系統（Isolated system） & 不可 & 不可 & 不可 \\ \hline
 \end{longtable}
 \FB
-Isentropic (等熵) means adiabatic and reversible.
+\bit
+\item Isentropic (等熵) means adiabatic and reversible.
+\item Isothermal means constant-temperature.
+\eit
 \subsection{熱力學過程（Thermodynamic process）/熱力學路徑（Thermodynamic path）}
 \sssc{熱力學過程/熱力學路徑}
 指系統熱力學狀態改變的過程，系統的改變是由從初始熱力學平衡狀態到最終狀態的轉變來定義的，例如所有化學反應都是熱力學過程。在經典熱力學中實際過程常被忽略，但非平衡熱力學考慮的是系統狀態接近熱力學平衡的過程。
@@ -226,16 +229,16 @@ $\Delta H_f$，由成分元素的最常見或最穩定狀態化合成一莫耳�
 \ssc{熱傳導（Thermal conduction）}
 \sssc{Thermal conduction}
 Thermal conduction is the diffusion of thermal energy within one material or between materials in contact.
+\sssc{熱導率（Thermal conductivity）}
+$\kappa$ (W m$^{-1}$ K$^{-1}$)。定義為使得：
+\[\mb{q}=\nabla\qty(\frac{\delta Q}{\dd{t}})=-\kappa\nabla T.\]
+In one dimension:
+\[\mb{q}=\dv{}{x}\qty(\frac{\delta Q}{\dd{t}})=-\kappa \dv{T}{x}.\]
+\sssc{Thermal conduction rate}
+$\mb{q}$ times cross-sectional area $A$.
 \sssc{傅立葉定律（Fourier's law）}
 在時間$\Delta t$內通過有向截面$\mb{A}$的熱量$Q$為：
 \[Q=\int_0^{\Delta t}\int_A\mb{q}\cdot\dd{\mb{A}}\dd{t}.\]
-\sssc{熱導率（Thermal conductivity）}
-$\kappa$ (W m$^{-1}$ K$^{-1}$)。定義為使得：
-\[\mb{q}=\frac{\delta Q}{\delta t\delta V}=-\kappa\nabla T.\]
-In one dimension:
-\[\mb{q}=\frac{\delta Q}{\delta t\delta V}=-\kappa \dv{T}{x}.\]
-\sssc{Thermal conduction rate}
-$\mb{q}$ times cross-sectional area $A$.
 \sssc{Conduction through a composite slab}
 For a composite slab of cross-sectional area $A$ of two materials of thermal conductivity $\kappa_1,\kappa_2$ and thickness $L_1,L_2$ at steady state between cold reservoir of temperature $T_C$ and hot reservoir of temperature $T_H$, the temperature of interface between the two materials $T_x$ and the thermal conduction rate through the interface from second to first material $P_c$ are:
 \[P_c=\frac{\kappa_2A(T_H-T_X)}{L_2}=\frac{\kappa_1A(T_X-T_C)}{L_1}\]
@@ -275,9 +278,8 @@ Thermal radiation is electromagnetic radiation emitted by the thermal motion of 
 \eit
 \subsection{馬克思威-波茲曼分布（Maxwell-Boltzmann distribution）}
 \sssc{馬克思威-波茲曼分布}
-馬克思威-波茲曼分布描述理想氣體粒子在熱力學平衡狀態的速率機率分布。
+馬克思威-波茲曼分布描述理想氣體粒子在熱力學平衡狀態的速率機率分布。PDF $P(v)$ is
 \[\begin{aligned}
-P(v)&: \text{分子數占總分子數比例}\\
 a &= \sqrt{\frac{k_BT}{m}}\\
 P(v) &= \sqrt{\frac{2}{\pi}}\frac{v^2}{a^3}\exp(-\frac{v^2}{2a^2}),\quad 0<v<\infty
 \end{aligned}\]
@@ -473,7 +475,7 @@ The mean free path of air molecules at sea level is about 0.1 um. At an altitude
 
 
 
-\section{Entropy, the Second and Third Laws of Thermodynamics, Gibbs energy, and Helmholtz energy}
+\section{Entropy and the Second and Third Laws of Thermodynamics}
 \subsection{Entropy and the Second Law of Thermodynamics/熵增原理}
 \sssc{Entropy}
 An irreversible process is one that cannot be reversed by means of small changes in the environment. The direction in which an irreversible process proceeds is set by the change in entropy $\Delta S$ of the system undergoing the process.
@@ -524,6 +526,86 @@ For a reversible process of a closed system of ideal gas
 \[p=\frac{nRT}{V}\]
 \[\dd{U}=nC_V\dd{T}\]
 \epr
+\ssc{(Heat) engine (熱機)}
+\sssc{(Heat) engine (熱機)}
+An engine is a device that, operating in a cycle, absorbs energy as heat $Q$ from a high-temperature reservoir and does a certain amount of work $W$. The efficiency $\varepsilon$ of any­engine is defined as
+\[\varepsilon=\frac{W}{Q}\]
+\sssc{Reversible engine or ideal engine}
+An engine where all processes are reversible.
+\sssc{Carnot's theorem (卡諾定理), Carnot's rule or Carnot's law}
+Carnot's theorem states that:
+\bit
+\item all reversible heat engines operating between the same two thermal reservoirs are equally efficient, and
+\item all heat engines operating between the same two thermal reservoirs cannot have efficiencies greater than a reversible heat engine operating between the same reservoirs.
+\eit
+\sssc{Perfect engine}
+A perfect engine is an imaginary engine in which energy­absorbed as heat from the high-temperature reservoir is­converted completely to work. Such an engine would violate the second law of thermodynamics, which can be restated as follows: No series of processes is possible whose sole result is the absorption of energy as heat from a thermal reservoir and the complete conversion of this­energy to work.
+\sssc{Carnot engine}
+A Carnot engine is a reversible engine that absorbs energy as heat from a thermal reservoir at constant temperature $T_H$ and discharges energy as heat to a second thermal reservoir at a constant lower temperature $T_L$. It does the following reversible processes in cycle, called Carnot cycle:
+\bit
+\item Isothermal expansion at $T_H$: absorbs $Q_H$ from high-temperature reservoir, increases entropy by $\frac{Q_H}{T_H}$, and does positive work.
+\item Adiabatic (isentropic) expansion: $Q=0$, $\Delta S=0$, temperature drops from $T_H$ to $T_L$, and does positive work.
+\item Isothermal compression at $T_L$: discharges $Q_L$ to low-temperature reservoir, decreases entropy by $\frac{Q_L}{T_L}$, and does negative work.
+\item Adiabatic (isentropic) compression: $Q=0$, $\Delta S=0$, temperatures rises from $T_L$ to $T_H$, and does negative work.
+\eit
+Since it returns to the initial entropy after a cycle,
+\[\frac{Q_H}{T_H}=\frac{Q_L}{T_L}\]
+Since it returns to the initial internal energy after a cycle, the total work is:
+\[W=Q_H-Q_L>0\]
+Thus, the efficiency is
+\[\varepsilon=\frac{W}{Q_H}=1-\frac{Q_L}{Q_H}=1-\frac{T_L}{T_H}\]
+\ssc{Refrigerator}
+\sssc{Refrigerator}
+A refrigerator is a device that, operating in a cycle, has a certain amount of work $W$ done on it and absorbs energy as heat $Q$ from a low-temperature reservoir. The coefficient of performance $K$ of any­refrigerator is defined as
+\[K=\frac{Q}{W}\]
+\sssc{Reversible refrigerator or ideal refrigerator}
+An refrigerator where all processes are reversible.
+\sssc{Carnot's theorem equivalent}
+Carnot's theorem equivalent states that:
+\bit
+\item all reversible refrigerators operating between the same two thermal reservoirs have equal coefficients of performance, and
+\item all refrigerators operating between the same two thermal reservoirs cannot have coefficients of performance greater than a reversible refrigerator operating between the same reservoirs.
+\eit
+\sssc{Perfect refrigerator}
+A perfect refrigerator is an imaginary refrigerator in which energy­absorbed as heat from the low-temperature reservoir is­converted completely to heat discharged to a high-temperature reservoir with zero net work. Such an refrigerator would violate the second law of thermodynamics, which can be restated as follows: No series of processes is possible whose sole result is the transfer of energy from a reservoir at a given temperature to a reservoir at a higher temperature.
+\sssc{Carnot refrigerator}
+A Carnot refrigerator is a reversible refrigerator that absorbs energy as heat from a thermal reservoir at constant temperature $T_L$ and discharges energy as heat to a second thermal reservoir at a constant higher temperature $T_H$. It does the following reversible processes in cycle, called Carnot cycle:
+\bit
+\item Adiabatic (isentropic) expansion: $Q=0$, $\Delta S=0$, temperature drops from $T_H$ to $T_L$, and does positive work.
+\item Isothermal expansion at $T_L$: absorbs $Q_L$ from low-temperature reservoir, increases entropy by $\frac{Q_L}{T_L}$, and does positive work.
+\item Adiabatic (isentropic) compression: $Q=0$, $\Delta S=0$, temperatures rises from $T_L$ to $T_H$, and does negative work.
+\item Isothermal compression at $T_H$: discharges $Q_H$ to high-temperature reservoir, decreases entropy by $\frac{Q_H}{T_H}$, and does negative work.
+\eit
+Since it returns to the initial entropy after a cycle,
+\[\frac{Q_H}{T_H}=\frac{Q_L}{T_L}\]
+Since it returns to the initial internal energy after a cycle, the total work is:
+\[W=Q_L-Q_H<0\]
+Thus, the coefficient of performance is
+\[K=\frac{Q_L}{-W}=\frac{Q_L}{Q_H-Q_L}=\frac{T_L}{T_H-T_L}\]
+\ssc{Prove that Carnot theorem is implied by the second law}
+\sssc{Engine}
+
+
+
+\subsection{熱力學第三定律/絕對零度定律}
+當系統的溫度趨近於絕對零度（指絕對溫標（Absolute scale of temperature）/克耳文溫標（Kelvin scale of temperature）$0$ K）時，任何過程之熵變趨近於零，系統的熵趨近於該系統熵之最小值。
+\subsection{吉布斯-杜漢方程式（Gibbs-Duhem equation）}
+對於一系統：
+\[\displaystyle \sum _{i=1}^{n}N_{i}\mathrm {d} \mu _{i}=-S\mathrm {d} T+V\mathrm {d} p\]
+\subsection{絕熱等熵關係}
+對於絕熱等熵過程：
+\[pV^{\gamma}=\text{constant}\]
+\subsection{波茲曼熵公式（Boltzmann's entropy formula）}
+\[\begin{aligned}
+S_0&: \text{當系統的溫度趨近於絕對零度時的熵}\\
+\Omega&: \text{The number of real microstates corresponding to the system's macrostate}
+\end{aligned}\]
+\[S-S_0 = k_B \cdot \ln(\Omega)\]
+為熵的波茲曼定義。
+
+
+
+\sct{吉布斯能（Gibbs energy）與亥姆霍茲能（Helmholtz energy）}
 \ssc{吉布斯能（Gibbs energy）與亥姆霍茲能（Helmholtz energy）}
 \sssc{吉布斯能變化判斷定壓過程}
 對於定壓封閉系統：
@@ -553,38 +635,6 @@ For a reversible process of a closed system of ideal gas
 \[\qty(\frac{\partial\mu}{\partial p})_{\tx{all other state functions}}=\frac{V}{n}\]
 \[\qty(\frac{\partial\mu}{\partial T})_{\tx{all other state functions}}=S\]
 由此可以通過積分此二式和代入標準化學勢獲得任意已知狀態的化學勢。
-\subsection{卡諾定理（Carnot's theorem）}
-\subsubsection{表述}
-\bit
-\item 在相同的高溫熱源和低溫熱源間工作的一切可逆熱機的效率都相等。
-\item 在相同的高溫熱源和低溫熱源間工作的一切熱機中，不可逆熱機的效率不可能大於可逆熱機的效率。
-\eit
-可用熱力學第一定律和第二定律得出。
-\subsubsection{可逆熱機}
-可逆熱機的一種實作為卡諾熱機，即進行卡諾循環的熱機。卡諾循環步驟：
-\bit
-\item 可逆等溫膨脹：此等溫的過程中系統從高溫熱庫吸收了熱量且全部拿去作功。
-\item 等熵（可逆絕熱）膨脹：移開熱庫，系統對環境作功，其能量來自於本身的內能。
-\item 可逆等溫壓縮：此等溫的過程中系統向低溫熱庫放出了熱量。同時環境對系統作正功。
-\item 等熵（可逆絕熱）壓縮：移開低溫熱庫，此絕熱的過程系統對環境作負功，系統在此過程後回到原來的狀態。
-\item 可逆熱機的熱效率$\eta$只取決於始狀態的溫度$T_1$與末狀態的溫度$T_2$。令從環境中吸收的熱量$Q_1$和放出的熱量$Q_2$：
-\[\eta = \frac{\left|Q_1-Q_2\right|}{\left|Q_1\right|} = 1 - \frac{T_2}{T_1}\]
-\eit
-\subsection{熱力學第三定律/絕對零度定律}
-當系統的溫度趨近於絕對零度（指絕對溫標（Absolute scale of temperature）/克耳文溫標（Kelvin scale of temperature）$0$ K）時，任何過程之熵變趨近於零，系統的熵趨近於該系統熵之最小值。
-\subsection{吉布斯-杜漢方程式（Gibbs-Duhem equation）}
-對於一系統：
-\[\displaystyle \sum _{i=1}^{n}N_{i}\mathrm {d} \mu _{i}=-S\mathrm {d} T+V\mathrm {d} p\]
-\subsection{絕熱等熵關係}
-對於絕熱等熵過程：
-\[pV^{\gamma}=\text{constant}\]
-\subsection{波茲曼熵公式（Boltzmann's entropy formula）}
-\[\begin{aligned}
-S_0&: \text{當系統的溫度趨近於絕對零度時的熵}\\
-\Omega&: \text{The number of real microstates corresponding to the system's macrostate}
-\end{aligned}\]
-\[S-S_0 = k_B \cdot \ln(\Omega)\]
-為熵的波茲曼定義。
 
 
 
