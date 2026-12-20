@@ -279,16 +279,26 @@ Thermal radiation is electromagnetic radiation emitted by the thermal motion of 
 \[\begin{aligned}
 P(v)&: \text{分子數占總分子數比例}\\
 a &= \sqrt{\frac{k_BT}{m}}\\
-P(v) &= \sqrt{\frac{2}{\pi}}\frac{v^2}{a^3}e^{\frac{-v^2}{2a^2}},\quad 0<v<\infty
+P(v) &= \sqrt{\frac{2}{\pi}}\frac{v^2}{a^3}\exp(-\frac{v^2}{2a^2}),\quad 0<v<\infty
 \end{aligned}\]
 \subsubsection{方均根速率}
-\[\sqrt{\langle v^2 \rangle}=v_{rms} = \sqrt{3}a\]
-恰有一半的分子其速率$< v_{rms}$，一半的分子其速率$> v_{rms}$，即：
-\[\int_0^{v_{rms}} P(v) \,\mathrm{d}v = \int_{v_{rms}}^{\infty} P(v) \,\mathrm{d}v = \frac{1}{2}\]
-\sssc{Internal energy}
-\[U=\frac{3}{2}nRT\]
+\[v_{rms} =\sqrt{\langle v^2 \rangle}= \sqrt{3}a\]
 \bpr
-\[U=nN_A\frac{1}{2}mv_{rms}^2=nN_A\frac{1}{2}m3\frac{k_BT}{m}=\frac{3}{2}nRT\]
+\[\ba
+\langle v^2 \rangle
+&=\int_0^{\infty}v^2P(v)\dd{v}\\
+&=\int_0^{\infty}\sqrt{\frac{2}{\pi}}\frac{v^4}{a^3}\exp(-\frac{v^2}{2a^2})\dd{v},\quad t=\frac{v^2}{2a^2},\dd{t}=\frac{v\dd{v}}{a^2}\\
+&=\sqrt{\frac{1}{\pi}}4a^2\int_0^{\infty}t^{3/2}\exp(-t)\dd{t}\\
+&=\sqrt{\frac{1}{\pi}}4a^2\Gamma(\frac{5}{2})\\
+&=\sqrt{\frac{1}{\pi}}4a^2\frac{3}{2}\frac{1}{2}\Gamma(\frac{1}{2})\\
+&=\sqrt{\frac{1}{\pi}}4a^2\frac{3}{2}\frac{1}{2}\sqrt{\pi}\\
+&=3a^2
+\ea\]
+\epr
+\sssc{Internal energy}
+\[U=\frac{3}{2}Nk_BT\]
+\bpr
+\[U=N\frac{1}{2}mv_{rms}^2=N\frac{1}{2}m3\frac{k_BT}{m}=\frac{3}{2}Nk_BT\]
 \epr
 Thus, internal energy of ideal gas depends solely on $T$.
 \sssc{Molar specific heat at constant volume and internal energy}
@@ -298,15 +308,32 @@ Since $U$ depends only on $T$,
 \[\dv{U}{T}=\qty(\dv{U}{T})_V=\qty(\frac{\delta Q}{\dd{T}})_V=nC_V\]
 \epr
 \subsubsection{最大可能速率/最概然速率/速率分布之眾數}
-\[v_p = \sqrt{2}a\]
+\[\arg_v\max_vP(v)=v_p = \sqrt{2}a\]
+\bpr
+\[P'(v)=\sqrt{\frac{2}{\pi}}\frac{1}{a^3}\qty(2v-\frac{2v^3}{2a^2})\exp(-\frac{v^2}{2a^2})\]
+\[P(v)=0\Rightarrow 1=\frac{v^2}{2a^2}\Rightarrow v=\sqrt{2}a\]
+\epr
 \subsubsection{平均速率}
 \[\langle v \rangle = \sqrt{\frac{8}{\pi}}a\]
+\bpr
+\[\ba
+\langle v\rangle
+&=\int_0^{\infty}vP(v)\dd{v}\\
+&=\int_0^{\infty}\sqrt{\frac{2}{\pi}}\frac{v^3}{a^3}\exp(-\frac{v^2}{2a^2})\dd{v},\quad t=\frac{v^2}{2a^2},\dd{t}=\frac{v\dd{v}}{a^2}\\
+&=\sqrt{\frac{8}{\pi}}a\int_0^{\infty}t\exp(-t)\dd{t}\\
+&=\sqrt{\frac{8}{\pi}}a\evlp(-\exp(-t))_0^{\infty}\\
+&=\sqrt{\frac{8}{\pi}}a
+\ea\]
+\epr
 \subsubsection{平均相對速率}
-\[\langle \left|\vec{v_1} - \vec{v_2}\right| \rangle =v_{rel} = 4\sqrt{\frac{1}{\pi}}a\]
+\[\langle \left|\mb{v_1} - \mb{v_2}\right| \rangle =v_{rel} = 4\sqrt{\frac{1}{\pi}}a\]
+\bpr
+TODO
+\epr
 \ssc{氣體壓力}
 一體積$V$容器中氣體分子總數$N$、方均根速率$v_{\text{rms}}$、一個氣體分子的質量$m$、氣體碰撞對器壁造成的壓力$p$，則：
 \[p=\frac{Nmv_{\text{rms}}^{\pht{\text{rms}}2}}{3V}\]
-\begin{proof}\mbox{}\\
+\begin{proof}
 考慮正方體容器中，一個分子在平行於一邊長方向上的運動。令該方向速度分量 \( v_x \)，則這個分子與與其運動方向垂直的器壁碰撞時，產生動量變化：
 \[ \Delta p_x = 2mv_x \]
 由於在長度 \( L \) 的線段上運動，兩次碰撞同一器壁之間的行進距離為 \( 2L \)，所以單個分子的碰撞頻率為：
