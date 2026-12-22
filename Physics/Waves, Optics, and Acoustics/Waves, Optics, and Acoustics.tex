@@ -317,7 +317,7 @@ y &=A\cdot\sin(kx\pm\omega t+\varphi)\\
 \subsection{合成波振幅}
 令波$f(x,t)=A\cdot\sin\qty(\mathbf{k}\mathbf{x}-\omega t-\varphi_1)$與$g(x,t)=B\cdot\sin\qty(\mathbf{k}\mathbf{x}-\omega t-\varphi_2)$，合成波$f(t)+g(t)$振幅$C$：
 \[ C = \sqrt{A^2+B^2+2AB\cos\qty(\varphi_1-\varphi2)} \]
-\subsection{駐波（Standing wave）}
+\subsection{駐波（Standing wave） and resonance}
 \sssc{駐波（Standing wave）}
 駐波指兩個波數、頻率和振幅皆相同的正弦波相向行進干涉而成的合成波。
 
@@ -325,6 +325,30 @@ Let:
 \[y_1=A\sin(\mathbf{k}\cdot\mathbf{x}-\omega t+\varphi_1)\]
 \[y_2=A\sin(\mathbf{k}\cdot\mathbf{x}+\omega t+\varphi_2)\]
 \[y_1+y_2=2A\sin(\mathbf{k}\cdot\mathbf{x}+\frac{\varphi_1+\varphi_2}{2})\sin(\omega t+\frac{\varphi_2-\varphi_1}{2})\]
+\sssc{Normal modes}
+Consider a BVP of PDE
+\[v^2\pdv[2]{y}{x}=\pdv[2]{y}{t}\qc 0<x<L\]
+with positive constant $v$ and BC
+\[y(0,t)=y(L,t)=0\]
+\[y(x,0)=f(x)\]
+\[\evlv{\pdv{y}{t}}_{t=0}=g(x)\]
+We solve for a nonzero steady separable solution
+\[y(x,t)=X(x)T(t)\]
+\bpr
+\[v^2X''T=XT''\]
+Let
+\[\lambda=-\frac{X''}{X}=-\frac{T''}{v^2T}\]
+\[X''+\lambda X=0\]
+\[X(x)=c_1\cos(\sqrt{\lambda}x)+c_2\sin(\sqrt{\lambda}x)\]
+\[X(0)=X(L)=0\]
+\[c_1=0,c_2\sin(\sqrt{\lambda}L)=0\]
+\[\sqrt{\lambda}=\frac{n\pi}{L}\qc n\in\bbZ\]
+\[T''+v^2\lambda T=0\]
+\[T(t)=c_3\cos(\frac{n\pi v}{L}x)+c_4\sin(\frac{n\pi v}{L}x)\]
+
+
+\sum_{n=1}^{\infty}A_n\sin(\frac{n\pi}{L}x)
+
 \subsubsection{駐波性質}
 \begin{itemize}
 \item 波數與頻率：駐波的波數與頻率同其組分波。
@@ -341,6 +365,24 @@ Let:
 \item 第$i$諧音（Harmonic）：指頻率為基頻之$i$倍者。
 \item 第$i$泛音（Overtone）：指該給定情況下可能發生駐波的頻率中第$i+1$小者。
 \end{itemize}
+\subsubsection{共振/共鳴（Resonance）}
+共振指當外界傳入的波頻率等於物體的自然頻率，就可以產生駐波，減少能量的散逸。如：振動單擺，附近相同擺長的單擺也會跟著振動；以與容器中水波（兩端皆自由）自然頻率相同的頻率拍打水面會引起較大幅度的振動；芬地海灣的振動頻率恰同潮汐頻率故潮差較大；調諧質量阻尼器（Tuned mass damper）之自然頻率同主要結構，當主結構振動時會反向振動，使能量消散。
+\subsubsection{聲音共振}
+共振可將物體振動能量有效地轉換成聲波能量。如：琴弦或音叉振動時，若振動逕向四周散逸則聲音較小，若加上音箱則聲音較大，若振動頻率恰為音箱自然頻率之一，則更大。
+\subsubsection{天線共振}
+電磁波的波長與天線的長度匹配（例如四分之一波長或半波長），會產生共振，使高效地輻射或接收電磁波。
+\subsubsection{光學腔（optical cavity）/共振腔（resonating cavity）/光學共振器（optical resonator）/耦合器（coupler）}
+電磁波在腔體中多次反射，當某些頻率與腔體匹配時，會產生共振。
+\sssc{樂音之參數}
+\begin{itemize}
+\item 樂音係由樂器振動物之各自然頻率之正弦波組成，通常以基頻之振幅最大。
+\item 樂音之音調（Musical pitch）即其基頻，音色取決於各諧音疊加之波形。
+\item 響度、音調、音色（Timbre, tone color, or tone）為樂音之三要素。
+\end{itemize}
+\sssc{弦樂器原理}
+琴弓拉過提琴琴弦或指甲撥動吉他琴弦時所引發的振動實包含不同頻率，但僅弦線固有頻率相同者才會被共鳴放大。按壓吉他之琴衍（Fret）使可振動的弦長變短，改變固有頻率。弦樂器之弦經摩擦後溫度逐漸升高而膨脹鬆弛，使張力變小，故波速變慢，頻率變低，音調變低。
+\sssc{管樂器原理}
+吹氣所引發的空氣振動實包含不同頻率，但僅與樂管內空氣柱固有頻率相同者才會被共鳴放大。管樂器經吹奏者之熱氣吹入管內使氣柱溫度升高，故聲速變快，頻率變高，音調變高。
 
 
 
@@ -1744,30 +1786,6 @@ We can observe that $I_e(tl$ has angular frequency $\abs{\omega_1-\omega_2}$, i.
 \subsection{天空顏色}
 太陽光中短波長的藍光（約450 nm）比紅光（約650 nm）更容易被大氣瑞利散射，因此我們白天看到的天空是藍色的。黃昏與日出時，太陽接近地平線，陽光須經過更長的大氣層，藍光被大量散射，因此天空呈現紅色。
 
-
-\section{共振/共鳴（Resonance）}
-\subsection{自然頻率（Natural frequency）}
-一振動體的自然頻率指可在該振動體上形成駐波的特定頻率，一振動體可有許多自然頻率。
-\subsection{共振/共鳴}
-共振指當外界傳入的波頻率等於物體的自然頻率，就可以產生駐波，減少能量的散逸。如：振動單擺，附近相同擺長的單擺也會跟著振動；以與容器中水波（兩端皆自由）自然頻率相同的頻率拍打水面會引起較大幅度的振動；芬地海灣的振動頻率恰同潮汐頻率故潮差較大；調諧質量阻尼器（Tuned mass damper）之自然頻率同主要結構，當主結構振動時會反向振動，使能量消散。
-\subsection{聲音共振}
-共振可將物體振動能量有效地轉換成聲波能量。如：琴弦或音叉振動時，若振動逕向四周散逸則聲音較小，若加上音箱則聲音較大，若振動頻率恰為音箱自然頻率之一，則更大。
-\subsection{電磁波共振}
-\subsubsection{天線共振}
-電磁波的波長與天線的長度匹配（例如四分之一波長或半波長），會產生共振，使高效地輻射或接收電磁波。
-\subsubsection{光學腔（optical cavity）/共振腔（resonating cavity）/光學共振器（optical resonator）/耦合器（coupler）}
-電磁波在腔體中多次反射，當某些頻率與腔體匹配時，會產生共振。
-\ssc{樂音}
-\sssc{樂音之參數}
-\begin{itemize}
-\item 樂音係由樂器振動物之各自然頻率之正弦波組成，通常以基頻之振幅最大。
-\item 樂音之音調（Musical pitch）即其基頻，音色取決於各諧音疊加之波形。
-\item 響度、音調、音色（Timbre, tone color, or tone）為樂音之三要素。
-\end{itemize}
-\sssc{弦樂器原理}
-琴弓拉過提琴琴弦或指甲撥動吉他琴弦時所引發的振動實包含不同頻率，但僅弦線固有頻率相同者才會被共鳴放大。按壓吉他之琴衍（Fret）使可振動的弦長變短，改變固有頻率。弦樂器之弦經摩擦後溫度逐漸升高而膨脹鬆弛，使張力變小，故波速變慢，頻率變低，音調變低。
-\sssc{管樂器原理}
-吹氣所引發的空氣振動實包含不同頻率，但僅與樂管內空氣柱固有頻率相同者才會被共鳴放大。管樂器經吹奏者之熱氣吹入管內使氣柱溫度升高，故聲速變快，頻率變高，音調變高。
 
 
 \sct{實驗}
