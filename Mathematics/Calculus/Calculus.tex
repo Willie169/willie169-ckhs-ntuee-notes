@@ -4199,7 +4199,7 @@ Take limit $\lim_{N\to\infty}$, we obtain
 Second, consider the case where $\int_a^{\infty}f(x)\dd{x}$ is divergent. Since $f(x)$ is monotone. Either $\int_a^{\infty}f(x)\dd{x}=-\infty$ or $\int_a^{\infty}f(x)\dd{x}=\infty$. For the former, the supremum of $f(x)$ is non-positive, and $\sum_{k=a}^{\infty}f(k)=-\infty$. For the latter, there exists $x_0>a$ such that $f(x)>0$ for all $x\ge x_0$, and thus $\sum_{k=a}^{\infty}f(k)=\infty$.
 \epr
 \subsubsection{Alternating series test or Leibniz's test}
-If a series $\sum_{n=1}^{\infty}(-1)^{n-1}b_n$ satisfies that
+If a series $\sum_{n=1}^{\infty}(-1)^{n-d}b_n$ where $d$ is 0 or 1 satisfies that
 \[\lim_{n\to\infty}b_n=0\]
 and for some $m\in\bbN$, for all $n\in\bbN_{\ge m}$,
 \[b_n\geq b_{n+1}\geq 0,\]
@@ -4207,7 +4207,7 @@ then it is convergent, and for all $n\in\bbN_{\ge m}$,
 \[0\leq\abs{\sum_{k=n}^{\infty}(-1)^{k-1}b_k}\leq b_n,\]
 where the latter is called alternating series estimation theorem.
 \bpr
-Let
+Suppose $d=1$. Let
 \[c_1=b_1,\]
 \[c_n=b_{2n-1}-b_{2n-2},\quad n\in\bbN\land n>1,\]
 \[S_n=\sum_{k=1}^n(-1)^{k-1}b_k,\]
@@ -4226,12 +4226,12 @@ For odd $n$,
 \[\abs{\sum_{k=n}^{\infty}(-1)^{k-1}b_k}=-\sum_{k=n}^{\infty}(-1)^{k-1}b_k=-b_n+\sum_{k=n+1}^{\infty}(-1)^{k-1}b_k\geq -b_n.\]
 \epr
 \subsubsection{Series conditional convergence implies squared-index-multiplied-termed series divergence}
-For a real sequence $(a_n)_{n=1}^{\infty}$, if $\sum_{n=1}^{\infty}$ is conditionally convergent, then $\sum_{n=1}^{\infty}n^2a_n$ is divergent.
+For a real sequence $(a_n)_{n=1}^{\infty}$, if $\sum_{n=1}^{\infty}a_n$ is conditionally convergent, then $\sum_{n=1}^{\infty}n^2a_n$ is divergent.
 \bpr
 Prove by contradiction. Assume $\sum_{n=1}^{\infty}n^2a_n$ is convergent. Then $\lim_{n\to\infty}n^2a_n=0$. Hence there exists $N\in\bbN$ such that $n\ge N\implies\abs{n^2a_n}<1$, that is, $n\ge N\implies\abs{a_n}<\frac{1}{n^2}$. By comparison test, $\sum_{n=1}^{\infty}\frac{1}{n^2}$ is convergent, then $\sum_{n=1}^{\infty}\abs{a_n}$ is convergent, that is, $\sum_{n=1}^{\infty}a_n$ is absolutely convergent, which contradicts that $\sum_{n=1}^{\infty}a_n$ is conditionally convergent.
 \epr
 \subsubsection{Series conditional convergence can not determine index-multiplied-termed series divergence}
-For a real sequence $(a_n)_{n=1}^{\infty}$, the fact that $\sum_{n=1}^{\infty}$ is conditionally convergent can not determine whether $\sum_{n=1}^{\infty}na_n$ is conditionally convergent or divergent.
+For a real sequence $(a_n)_{n=1}^{\infty}$, the fact that $\sum_{n=1}^{\infty}a_n$ is conditionally convergent can not determine whether $\sum_{n=1}^{\infty}na_n$ is conditionally convergent or divergent.
 \bpr
 An example of conditionally convergent $\sum_{n=1}^{\infty}a_n$ with convergent $\sum_{n=1}^{\infty}na_n$ is
 \[a_n=\frac{(-1)^{n-1}}{n\ln n},\]
@@ -4241,7 +4241,7 @@ An example of conditionally convergent $\sum_{n=1}^{\infty}a_n$ with convergent 
 \[a_n=\frac{(-1)^{n-1}}{n},\]
 where $\sum_{n=1}^{\infty}a_n$ is convergent by alternating series test and $\sum_{n=1}^{\infty}na_n=\sum_{n=1}^{\infty}(-1)^{n-1}$ is divergent since $\lim_{n\to\infty}a_n$ is divergent.
 \epr
-\subsubsection{(d'Alembert's ratio or Cauchy) ratio test}
+\subsubsection{(d'Alembert's or Cauchy) ratio test}
 \ben
 \item If $\limsup_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}}<1$, then the series $\sum_{n=1}^{\infty}a_n$ is absolutely convergent.
 \item If $\liminf_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}}>1$, then the series $\sum_{n=1}^{\infty}a_n$ is divergent.
@@ -4261,15 +4261,15 @@ For the second statement,
 thus $\sum_{n=1}^{\infty}a_n$ is divergent.
 \epr
 \subsubsection{Ratio test for power series}
-Suppose that the power series $\sum_{n=0}^{\infty}c_n(x-a)^n$ satisfies $c_n\ne0$ for all $n$. If $\lim_{n\to\infty}\abs{c_n/c_{n+1}}$ exists in $\bar{\bbR}_{\ge0}$, then it is equal to the radius of convergence of $\sum_{n=0}^{\infty}c_n(x-a)^n$.
+Suppose that the power series $\sum_{n=0}^{\infty}c_n(x-a)^n$ satisfies $c_n\ne0$ for all $n$. If $\lim_{n\to\infty}\abs{\frac{c_n}{c_{n+1}}}$ exists in $\bar{\bbR}_{\ge0}$, then it is equal to the radius of convergence of $\sum_{n=0}^{\infty}c_n(x-a)^n$.
 \bpr
 If
-\[L\coloneq\lim_{n\to\infty}\abs{c_n/c_{n+1}}\in\bar{\bbR}_{>0},\]
+\[L\coloneq\lim_{n\to\infty}\abs{\frac{c_n}{c_{n+1}}}\in\bar{\bbR}_{>0},\]
 \[\lim_{n\to\infty}\abs{\frac{c_{n+1}(x-a)^{n+1}}{c_n(x-a)^n}}=\frac{|x-a|}{L}.\]
 Use ratio test. For $|x-a|<L$, $\frac{|x-a|}{L}<1$, thus the series is convergent. For $|x-a|>L$, $\frac{|x-a|}{L}>1$, thus the series is divergent.
 
 If
-\[\lim_{n\to\infty}\abs{c_n/c_{n+1}}=0,\]
+\[\lim_{n\to\infty}\abs{\frac{c_n}{c_{n+1}}}=0,\]
 for all $x\ne a$,
 \[\lim_{n\to\infty}\abs{\frac{c_{n+1}(x-a)^{n+1}}{c_n(x-a)^n}}=\infty.\]
 Use ratio test. For all $x\ne a$, the series is divergent.
@@ -4296,31 +4296,31 @@ For the second statement,
 Thus $\sum_{n=1}^{\infty}a_n$ is divergent.
 \epr
 \subsubsection{Raabe's test or Rabbe–Duhamel test}
-For a series $\sum_{n=1}^{\infty}a_n$ of positive terms, define
-\[R_n=n\qty(\frac{a_n}{a_{n+1}}-1)\]
+For a series $\sum_{n=1}^{\infty}a_n$, define
+\[R_n=n\qty(\abs{\frac{a_n}{a_{n+1}}}-1)\]
 \bit
 \item If $\limsup_{n\to\infty}R_n<1$, then the series diverges.
 \item If $\liminf_{n\to\infty}R_n>1$, then the series absolutely converges.
 \item Otherwise, the test is inconclusive.
 \eit
 \bpr
-Case $\limsup_{n\to\infty}R_n<0$: $a_{n+1}\ge a_n$ for sufficiently large $n$, so the series diverges.
+Case $\limsup_{n\to\infty}R_n<0$: $\abs{a_{n+1}}\ge\abs{a_n}$ for sufficiently large $n$, so the series diverges.
 
 Case $0\le\limsup_{n\to\infty}R_n<1$: There exists $R<1$ and $N\in\bbN$ such that $R_n\le R$ for all $n\ge N$, that is,
-\[\frac{a_n}{a_{n+1}}\le\qty(1+\frac{R}{n})\le e^{\frac{R}{n}}.\]
+\[\abs{\frac{a_n}{a_{n+1}}}\le\qty(1+\frac{R}{n})\le e^{\frac{R}{n}}.\]
 Thus
-\[a_{n+1}\ge a_ne^{-\frac{R}{n}}\]
+\[\abs{a_{n+1}}\ge\abs{a_n}e^{-\frac{R}{n}}\]
 This implies that
-\[a_{n+1}\ge a_Ne^{-R\sum_{i=N}^ni^{-1}}\ge ca_Ne^{-R\ln n}=ca_Nn^{-R}\]
+\[\abs{a_{n+1}}\ge\abs{a_N}e^{-R\sum_{i=N}^ni^{-1}}\ge c\abs{a_N}e^{-R\ln n}=c\abs{a_N}n^{-R}\]
 Since $R<1$, by p-series test, the series diverges.
 
 Case $\liminf_{n\to\infty}R_n>1$: There exists $R>1$ and $N\in\bbN$ such that $R_n\ge R$ for all $n\ge N$, that is,
-\[\frac{a_n}{a_{n+1}}\ge1+\frac{R}{n}\]
+\[\abs{\frac{a_n}{a_{n+1}}}\ge1+\frac{R}{n}\]
 Thus
-\[\ln a_n-\ln a_{n+1}\ge\ln(1+\frac{R}{n})\]
-\[\ln a_{n+1}\le\ln a_N-\sum_{i=N}^n\ln(1+\frac{R}{i})\le -R\ln N+O(1)\]
+\[\ln|a_n|-\ln|a_{n+1}|\ge\ln(1+\frac{R}{n})\]
+\[\ln|a_{n+1}|\le\ln|a_N|-\sum_{i=N}^n\ln(1+\frac{R}{i})\le -R\ln N+O(1)\]
 This implies that
-\[a_{n+1}\le cN^{-R}\]
+\[|a_{n+1}|\le cN^{-R}\]
 Since $R>1$, by p-series test, the series absolutely converges.
 \epr
 \subsubsection{Riemann series theorem or Riemann rearrangement theorem}
@@ -4386,9 +4386,8 @@ by squeeze theorem, the new sequence has limit $\infty$.
 \subsubsection{Cauchy–Hadamard theorem}
 For any given power series $\sum_{n=0}^{\infty}c_n(x-a)^n$, let
 \[L=\limsup_{n\to\infty}\sqrt[n]{\abs{c_n}}\in\bar{\bbR}_{\geq 0},\]
-then,
+then its radius of convergence is,
 \[R=\bcs\infty,\quad&L=0\\\frac{1}{L},\quad&L\in\bbR_{>0}\\0,\quad&L=\infty\ecs,\]
-called radius of convergence, is such that the series is absolute convergent if $|x-a|<R$ and divergent if $|x-a|>R$, and if $R=0$, the series is absolutely convergent at $x=a$ and divergent elsewhere.
 \bpr
 Let $r=|x-a|$.
 \[\limsup_{n\to\infty}\sqrt[n]{\abs{c_n(x-a)^n}}=\bcs Lr,\quad&r\neq 0\\0,\quad&r=0\ecs.\]
