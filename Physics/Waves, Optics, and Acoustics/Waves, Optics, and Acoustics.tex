@@ -319,8 +319,46 @@ y &=A\cdot\sin(kx\pm\omega t+\varphi)\\
 \[ C = \sqrt{A^2+B^2+2AB\cos\qty(\varphi_1-\varphi2)} \]
 \subsection{駐波（Standing wave） and resonance}
 \sssc{駐波（Standing wave）}
-駐波指兩個波數、頻率和振幅皆相同的正弦波相向行進干涉而成的合成波。
+Consider a BVP of PDE the wave equation
+\[v^2\pdv[2]{y}{x}=\pdv[2]{y}{t}\qc 0<x<L\]
+with positive constant $v$ and boundary conditions:
+\[y(0,t)=y(L,t)=0\]
+\[y(x,0)=f(x)\]
+\[\evlv{\pdv{y}{t}}_{t=0}=g(x)\]
+The steady separable solution
+\[y(x,t)=X(x)T(t)\]
+is
+\[y(x,t)=\sym_{n=1}^{\infty}\sin(\frac{n\pi}{L}x)\qty(\frac{2}{L}\int_0^Lf(x)\sin(\frac{n\pi}{L}x)\dd{x}\cos(\frac{n\pi v}{L}t)+\frac{2}{n\pi v}\int_0^Lg(x)\sin(\frac{n\pi}{L}x)\dd{x}\sin(\frac{n\pi v}{L}t))\]
+\bpr
+\[v^2X''T=XT''\]
+Let
+\[\lambda=-\frac{X''}{X}=-\frac{T''}{v^2T}\]
+\[X''+\lambda X=0\]
+\[X(x)=c_1\cos(\sqrt{\lambda}x)+c_2\sin(\sqrt{\lambda}x)\]
+\[X(0)=X(L)=0\]
+\[c_1=0,c_2\sin(\sqrt{\lambda}L)=0\]
+\[\sqrt{\lambda}=\frac{n\pi}{L}\qc n\in\bbZ\]
+\[T''+v^2\lambda T=0\]
+\[T(t)=c_3\cos(\frac{n\pi v}{L}x)+c_4\sin(\frac{n\pi v}{L}x)\]
+Denote $c_2c_3$ and $c_2c_4$ for an $n$ as $A_n,B_n$ respectively.
+\[y(x,t)=\sym_{n=1}^{\infty}\sin(\frac{n\pi}{L}x)\qty(A_n\cos(\frac{n\pi v}{L}t)+B_n\sin(\frac{n\pi v}{L}t))\]
+\[y(x,0)=\sym_{n=1}^{\infty}A_n\sin(\frac{n\pi}{L}x)=f(x)\]
+This is a half-range expansion for $f$ in a sine series. Thus
+\[A_n=\frac{2}{L}\int_0^Lf(x)\sin(\frac{n\pi}{L}x)\dd{x}\]
+\[\evlv{\pdv{y}{t}}_{t=0}=\sym_{n=1}^{\infty}B_n\frac{n\pi v}{L}\sin(\frac{n\pi}{L}x)=g(x)\]
+Diving by $\frac{L}{n\pi v}$ is a half-range expansion for $g\frac{L}{n\pi v}$ in a sine series. Thus
+\[B_n=\frac{2}{n\pi v}\int_0^Lg(x)\sin(\frac{n\pi}{L}x)\dd{x}\]
+Thus, the general solution is
+\[y(x,t)=\sym_{n=1}^{\infty}\sin(\frac{n\pi}{L}x)\qty(\frac{2}{L}\int_0^Lf(x)\sin(\frac{n\pi}{L}x)\dd{x}\cos(\frac{n\pi v}{L}t)+\frac{2}{n\pi v}\int_0^Lg(x)\sin(\frac{n\pi}{L}x)\dd{x}\sin(\frac{n\pi v}{L}t))\]
+\epr
+Each
+\[y_n(x,t)=\sin(\frac{n\pi}{L}x)\qty(\frac{2}{L}\int_0^Lf(x)\sin(\frac{n\pi}{L}x)\dd{x}\cos(\frac{n\pi v}{L}t)+\frac{2}{n\pi v}\int_0^Lg(x)\sin(\frac{n\pi}{L}x)\dd{x}\sin(\frac{n\pi v}{L}t))\]
+is a standing wave or a normal mode.
 
+$y_1$ is ca
+
+
+駐波指兩個波數、頻率和振幅皆相同的正弦波相向行進干涉而成的合成波。
 
 Let:
 \[y_1=A\sin(\mathbf{k}\cdot\mathbf{x}-\omega t+\varphi_1)\]
