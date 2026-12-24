@@ -1,11 +1,11 @@
 \documentclass[a4paper,12pt]{report}
 \input{LaTeX-ToolKit/template.tex}
 \begin{document}
-\title{Linear Algebra and Functional Analysis}
+\title{Linear Algebra}
 \author{沈威宇}
 \date{\temtoday}
 \titletocdoc
-\chapter{Linear Algebra (線性代數) and Functional Analysis (泛函分析)}
+\chapter{Linear Algebra (線性代數)}
 \section{Vector Space and Functional}
 \subsection{General}
 \subsubsection{Vector space (向量空間) or Linear space (線性空間)}
@@ -243,9 +243,28 @@ Given a vector space $V$, if there exists a basis $B$ of $V$, and that either $B
 \bpr
 Let $\abs{B}=n$. By basis is minimal spanning set, a minimal spanning set has dimension $n$ and is a basis.
 \epr
-\sssc{Subset is linearly independent iff its image of an isomorphism is linearly independent}
-Let $T: U\to V$ be an isomorphism. A subset $S$ of $U$ is linearly independent iff $T(S)$ is linearly independent.
-TODO
+\sssc{Subset is linearly independent if its image of a linear map is linearly independent}
+Let $T: U\to V$ be a linear map. A subset $S$ of $U$ is linearly independent if $T(S)$ is linearly independent.
+\bpr
+Let
+\[S=\{u_1,\ldots,u_n\}\]
+\[\sum_{i=1}^na_iu_i=0_U\]
+Then
+\[T(\sum_{i=1}^na_iu_i)=0_V\]
+\[\sum_{i=1}^na_iT(u_i)=0_V\]
+If $S$ is linearly dependent, there is not-all-zero solution for $a_i$, then $T(S)$ is linearly dependent.
+\epr
+\sssc{Subset is linearly independent iff its image of an injective linear map is linearly independent}
+Let $T: U\to V$ be an injective linear map. A subset $S$ of $U$ is linearly independent iff $T(S)$ is linearly independent.
+\bpr
+Let
+\[S=\{u_1,\ldots,u_n\}\]
+\[\sum_{i=1}^na_iT(u_i)=0_V\]
+\[T(\sum_{i=1}^na_iu_i)=0_V\]
+By injectivity,
+\[\sum_{i=1}^na_iu_i=0_U\]
+If $T(S)$ is linearly dependent, there is not-all-zero solution for $a_i$, then $S$ is linearly dependent.
+\epr
 \sssc{Coordinate vector}
 For an $n$-dimensional vector space $V$ over field $F$ and a chosen ordered basis $\calB=(v_1,\ldots,v_n)$, every vector $v\in V$ can be represented as an $n$-scalar ordered tuple $(x_1,x_2,\ldots,x_n)$ where $x_1,\ldots,x_n\in F$ are such that
 \[v=\sum_{j=1}^mx_jv_j\]
@@ -396,11 +415,6 @@ This implies that $\langle x,x\rangle$ is a real number.
 Every inner product space has an induced norm called canonical norm and is often assumed to be equipped defined by
 \[\norm{x}=\sqrt{\langle x,x\rangle}\]
 The inner product space over $\bbC$ is also called unitary space.
-\subsubsection{Inner product is bilinear form}
-An inner product is a bililinear form. TODO
-\bpr
-TODO
-\epr
 \subsubsection{Orthonormal basis (正交基)}
 An orthonormal basis for an inner product space $V$ with finite dimension is a basis for $V$ such that for $e,f$ in it:
 \[\langle e,f \rangle = \begin{cases}1, & \text{if } e=f,\\0, & \text{if } e\neq f.\end{cases}\]
@@ -1420,17 +1434,6 @@ Solve row by row from the top. The top row gives $y_1=b_1$. For each following r
 Second, solve $Ux=y$, called backward substitution. Let $x=(x_1,\ldots,x_n)^\top$. If $m<n$, $x_{m+1},\ldots,x_n$ are free variables. Solve row by row from the bottom. The bottom row gives $x_m$ as a function of the free variables. For each following row $i$, substituting results of rows below gives $x_i$ as a function of the free variables.
 \subsubsection{Solving a system of linear equations using an LU decomposition with partial pivot}
 The system $Ax=b$ can be rewritten as $LUx=Pb$. Solve it using the LU decomposition $LU$.
-\subsection{Flop count of various procedure}
-Each floating point operation (flop) is an arithmetic operation of floating numbers. Suppose we have a system $Ax=b$ of floating numbers with $A$ being an $n\times n$ invertible matrix. The approximate flop counts are:
-\bit
-\item computing the LU decomposition of $A$: $\frac{2}{3}n^3$.
-\item solving the system using Gaussian elimination: $\frac{2}{3}n^3$.
-\item solving the system given the LU decomposition of $A$: $2n^2$.
-\item calculating the inverse of $A$: $2n^3$
-\eit
-\bpr
-TODO
-\epr
 \section{Matrix Analysis (矩陣分析)}
 \subsection{Eigenvector or characteristic vector, eigenvalue, characteristic value, or characteristic root, and characteristic polynomial}
 \subsubsection{Eigenvector or characteristic vector, and eigenvalue, characteristic value, or characteristic root}
