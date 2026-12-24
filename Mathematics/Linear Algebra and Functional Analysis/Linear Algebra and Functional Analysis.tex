@@ -27,8 +27,6 @@ When the field is the real numbers, the vector space is called a real vector spa
 A linear combination of a series of vectors $(v_1,\ldots,v_n)$ in a vector space $V$ over a field $F$ is any vector of the form
 \[\sum_{i=1}^nc_iv_i\]
 where $(c_1,\ldots,c_n)$ is a series of scalars in $F$ called coefficients.
-\subsubsection{Isomorphism (同構)}
-Vector spaces $X$ and $Y$ are called isomorphic if there exists a mapping $f\colon X\to Y$ between them such that $f$ is bijective and continuous and $f^{-1}$ is continuous, written as \( X \cong Y \), and $f$ is called a isomorphism between them.
 \subsubsection{Division}
 For nonzero vector $a$ and vector $b$ in a vector space such that for some scalar $s$, $sa=b$, $\frac{b}{a}\coloneq s$.
 \subsubsection{Affine space (仿射空間)}
@@ -46,13 +44,13 @@ that has the following properties.
 \item Free and transitive action: \[\forall a\in A\colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
 \item Existence of one-to-one translations \[\forall v\in \ora{A} \colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
 \end{enumerate}
-\subsubsection{Linear map (線性映射)/operator/transformation}
+\subsubsection{Linear (map/transformation)}
 A map $T\colon V\to W$ between vector spaces $V$ and $W$ over field $F$ is linear iff for any $u,v\in V$ and scalar $c$, the following two conditions are satisfied:
 \bit
 \item Preservation of vector addition:
-  \[T(u+v)=T(u)+T(v)\]
+\[T(u+v)=T(u)+T(v)\]
 \item Preservation of scalar multiplication:
-  \[T(cu)=cT(u)\]
+\[T(cu)=cT(u)\]
 \eit
 The space of linear operators from $V$ to $W$ is a vector space, denoted as $L(V,W)$.
 
@@ -68,6 +66,18 @@ For any linear map $T\colon V\to W$, $u,v\in V$, and scalars $a,b$,
 \bpr
 \[T(au+bv)=T(au)+T(bv)=aT(u)+bT(v)\]
 \epr
+\subsubsection{(Linear) isomorphism (同構)}
+Vector spaces $X$ and $Y$ are called isomorphic iff there exists a bijective linear map $f\colon X\to Y$, written as \( X \cong Y \), and $f$ is called a isomorphism between them.
+\sssc{Composition of linear maps is linear map}
+Composition $ST$ of linear maps $S\colon U\to V,\,T\colon V\to W$ is a linear map.
+\bpr
+\[ST(u+v)=S(T(u)+T(v))=ST(u)+ST(v)\]
+\[ST(cu)=S(cT(u))=cST(u)\]
+\epr
+\sssc{Inverse of isomorphism is isomorphism}
+TODO
+\sssc{Linear operator}
+A linear map whose codomain is its domain.
 \subsubsection{Invertible map (可逆映射)}
 A map $T\colon V\to W$ is Invertible if and only if it is bijective. The unique inverse of $T$, called $T^{-1}$, is defined to be:
 \[T^{-1}\colon W\to V;\,\forall v\in V\colon T(v)\mapsto v=T^{-1}(T(v)).\]
@@ -914,6 +924,7 @@ for all $v\in V$.
 
 Consequently, $L(V,W)$ is a vector space of dimension $mn$.
 \bpr
+TODO
 Since $C$ is a basis, $a_{ij}$ are unique.
 
 Write $v$ as a linear combination of $v_1,\ldots,v_m$. By linearity of $T$, we have
@@ -1145,6 +1156,18 @@ For any $m\times n$ matrix $\mathbf{A}$:
 \[\rank(\mathbf{A})+\dim(\ker(\mathbf{A}^{\top}))=m\]
 \bpr
 Apply rank-nullity theorem on $A^{\top}$.
+\epr
+\sssc{Linear map is injective iff null space is zero space}
+A linear map $T\colon V\to W$ is injective iff its null space is $\{0_V\}$.
+\bpr
+Only if:
+\[T(u)=T(v)\iff u=v\]
+Thus
+\[T(v)=0_W=T(0_V)\iff v=0_V\]
+If:
+\[T(v)=0_W\iff v=0_V\]
+Thus
+\[T(u)=T(v)\iff T(u-v)=0_W\iff u-v=0_V\iff u=v\]
 \epr
 \subsubsection{Full rank (滿秩) and rank deficiency (秩虧)}
 For any $m\times n$ matrix $\mb{A}$:
