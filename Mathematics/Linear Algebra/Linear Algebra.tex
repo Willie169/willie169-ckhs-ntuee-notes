@@ -273,15 +273,15 @@ We denote coordinate vector of $v$ relative to $\calB$ or $\calB$-coordinate vec
 $x_i$ is called the $i$th component of $[v]_{\calB}$.
 \sssc{Coordinate transformation}
 For an $n$-dimensional vector space $V$ over field $F$, let $\calA=(u_1,\ldots,u_n),\calB=(v_1,\ldots,v_n)$ be two ordered basis, and
-\[A=\begin{bmatrix}[u_1]_{\calB} & \cdots & [u_n]_{\calB}\end{bmatrix},\]
+\[\Phi_{\calA\to\calB}=\begin{bmatrix}[u_1]_{\calB} & \cdots & [u_n]_{\calB}\end{bmatrix},\]
 called the change-of-basis matrix of $\calA\to\calB$,
-\[B=\begin{bmatrix}[v_1]_{\calA} & \cdots & [v_n]_{\calA}\end{bmatrix},\]
+\[\Phi_{\calB\to\calA}=\begin{bmatrix}[v_1]_{\calA} & \cdots & [v_n]_{\calA}\end{bmatrix},\]
 called the change-of-basis matrix of $\calB\to\calA$.
 
 Then,
-\[A^{-1}=B,B^{-1}=A\]
+\[\Phi_{\calA\to\calB}^{-1}=\Phi_{\calB\to\calA},\Phi_{\calB\to\calA}^{-1}=\Phi_{\calA\to\calB}\]
 and for any vector $v\in V$,
-\[[v]_{\calB}=A[v]_{\calA},[v]_{\calA}=B[v]_{\calB}\]
+\[[v]_{\calB}=\Phi_{\calA\to\calB}[v]_{\calA},[v]_{\calA}=\Phi_{\calB\to\calA}[v]_{\calB}\]
 \subsubsection{Bilinear form (雙線性形式)}
 Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\colon V\times V\rightarrow \mathbb{K}$ is a bilinear form on the space if:
 \begin{enumerate}
@@ -326,7 +326,7 @@ Take a basis and divide every element with its norm.
 When such a basis $S$ is chosen as the standard basis, its elements are called standard (unit/basis) vectors and often denoted with $\mb{e}_1,\mb{e}_2,\ldots$ if the basis is ordered, and $[v]_S$ is often denoted as $v$.
 
 For a basis $\calB=(v_1,\ldots)$ and standard ordered basis $E$, the matrix
-\[B=\begin{bmatrix}[v_1]_E & \cdots \end{bmatrix}\]
+\[\Phi_{\calB}=\begin{bmatrix}[v_1]_E & \cdots \end{bmatrix}\]
 is called the change-of-basis matrix of $\calB$.
 \subsubsection{Orientation}
 The orientation of a vector space is the arbitrary choice of which ordered bases are "positively" oriented and which are "negatively" oriented.
@@ -943,7 +943,7 @@ A Vandermonde matrix $\mathbf{V}$ is:
 \[V_{i,j}=\alpha_i^{\pht{i}j-1}\]
 An $n\times n$ Vandermonde matrix $\mathbf{V}$ satisfies:
 \[\det(V)=\prod _{1\leq i<j\leq n}(\alpha _{j}-\alpha _{i})\]
-\ssc{Linear map and matrix}
+\ssc{Matrix representation of linear map}
 \sssc{Linear map and matrix are isomorphic in finite-dimensional vector spaces with chosen ordered basis}
 Let $V,W$ be finite-dimensional vector spaces of dimensions $m,n$ over a field $F$. Then, $L(V,W)$ and $F^{n\times m}$ are isomorphic.
 
@@ -975,7 +975,14 @@ $f$ is injective: If $f(S)=f(T)$, since $a_{ij}$ are unique, $S(v_j)=T(v_j)$ for
 
 $f^{-1}$ as constructed is the inverse of $f$: Every $v\in V$ has a unique $[v]_B$, so $f^{-1}(A)$ is well-defined for all $A\in F^{n\times m}$. By construction, $f(f(^{-1})(A))=A$. Thus $f$ is surjective and $f^{-1}$ is the inverse of $f$.
 \epr
-$f(T)$ is called the $B\to C$-matrix of $T$ and denoted $[T]_{B\to C}$. If $B$ is the standard basis, $f(T)$ is called the $C$-matrix of $T$ and denoted $[T]_C$. If $B,C$ are standard bases, $f(T)$ is called the standard matrix of $T$.
+$f(T)$ is called the matrix representation of $T$ with respect to $B\to C$ or $B\to C$-matrix of $T$ denoted $[T]_{B\to C}$. If $T$ is a linear operator and $B=C$, $f(T)$ is called the matrix representation of $T$ with respect to $C$ or $C$-matrix of $T$ and denoted $[T]_C$. If $B,C$ are standard bases, $f(T)$ is called the standard matrix of $T$.
+\sssc{Coordinate transformation}
+\[[T]_{A\to C}=[T]_{B\to C}\Phi_{A\to B}\]
+\bpr
+\[[v]_{B}=\Phi_{A\to B}[v]_{A}\]
+For all $v\in V$,
+\[[T(v)]_C=[T]_{A\to C}[v]_A=[T]_{B\to C}[v]_B=[T]_{B\to C}\Phi_{A\to B}[v]_A\]
+\epr
 \sssc{Composition of linear map}
 For two linear maps $S\colon U\to V,T\colon V\to W$, let
 \[A=[S]_{\calA\to\calB},B=[T]_{\calB\to\calC}\]
