@@ -178,17 +178,8 @@ Then
 \[\sum_{i=1}^na_iT(u_i)=0_V\]
 If $S$ is linearly dependent, there is not-all-zero solution for $a_i$, then $T(S)$ is linearly dependent.
 \epr
-\subsubsection{Subset is linearly independent iff its image of an injective linear map is linearly independent}
-Let $T: U\to V$ be an injective linear map. A subset $S$ of $U$ is linearly independent iff $T(S)$ is linearly independent.
-\bpr
-Let
-\[S=\{u_1,\ldots,u_n\}\]
-\[\sum_{i=1}^na_iT(u_i)=0_V\]
-\[T(\sum_{i=1}^na_iu_i)=0_V\]
-By injectivity,
-\[\sum_{i=1}^na_iu_i=0_U\]
-If $T(S)$ is linearly dependent, there is not-all-zero solution for $a_i$, then $S$ is linearly dependent.
-\epr
+\subsubsection{Orientation}
+The orientation of a vector space is the arbitrary choice of which ordered bases are "positively" oriented and which are "negatively" oriented.
 \subsubsection{Coordinate vector}
 For an $n$-dimensional vector space $V$ over field $F$ and a chosen ordered basis $\calB=(v_1,\ldots,v_n)$, every vector $v\in V$ can be represented as an $n$-scalar ordered tuple $(x_1,x_2,\ldots,x_n)$ where $x_1,\ldots,x_n\in F$ are such that
 \[v=\sum_{j=1}^mx_jv_j\]
@@ -206,6 +197,19 @@ Then,
 \[\Phi_{\calA\to\calB}^{-1}=\Phi_{\calB\to\calA},\Phi_{\calB\to\calA}^{-1}=\Phi_{\calA\to\calB}\]
 and for any vector $v\in V$,
 \[[v]_{\calB}=\Phi_{\calA\to\calB}[v]_{\calA},[v]_{\calA}=\Phi_{\calB\to\calA}[v]_{\calB}\]
+\subsubsection{Function space as vector space}
+Let $S$ be a set and $V$ be a vector space over some field $F$. Then, the set of all functions with domain $S$ and codomain $V$ is a vector space over $F$.
+\subsubsection{Parallel}
+Two nonzero vectors $u,v$ in a vector space over field $F$ are called to be parallel iff there exists a scalar $x\in F$ such that $xu=v$, denoted as $u\parallel v$.
+\subsubsection{Dot product (點積)}
+For two ordered $n$-tuple $\mathbf{a}=(a_1,a_2,\dots,a_n)$ and $\mathbf{b}=(b_1,b_2,\dots,b_n)$, their dot product $\mb{a}\cdot\mb{b}$ is defined as:
+\[\mathbf{a}\cdot\mathbf{b}=\sum_{i=1}^n a_ib_i.\]
+\subsubsection{Elementwise product}
+For two ordered $n$-tuple $\mb{u}=(u_1,\ldots,u_n)$ and $\mb{v}=(v_1,\ldots,v_n)$, their elementwise product $\mb{u}\odot\mb{v}$ is defined as
+\[\mb{u}\odot\mb{v}=(u_1v_1,\ldots,u_nv_n).\]
+\subsubsection{Balanced set (平衡集), circled set, or disk set}
+Let $X$ be a vector space over a field $\mathbb{K}$ equipped with an absolute value function $|\cdot |$. A subset $S$ of $X$ is called a balanced set or balanced if:
+\[\forall a\in\mathbb{K}\text{ s.t. }|a|\leq 1\colon aS\subseteq S.\]
 \subsection{Linear map}
 \subsubsection{Linear (map/transformation)}
 A map $T\colon V\to W$ between vector spaces $V$ and $W$ over field $F$ is linear iff for any $u,v\in V$ and scalar $c$, the following two conditions are satisfied:
@@ -265,6 +269,34 @@ Hence
 \epr
 \subsubsection{Composition of isomorphisms is isomorphism}
 Composition $ST$ of isomorphisms $S\colon U\to V,\,T\colon V\to W$ is an isomorphism.
+\subsubsection{Subset is linearly independent iff its image of an injective linear map is linearly independent}
+Let $T: U\to V$ be an injective linear map. A subset $S$ of $U$ is linearly independent iff $T(S)$ is linearly independent.
+\bpr
+Let
+\[S=\{u_1,\ldots,u_n\}\]
+\[\sum_{i=1}^na_iT(u_i)=0_V\]
+\[T(\sum_{i=1}^na_iu_i)=0_V\]
+By injectivity,
+\[\sum_{i=1}^na_iu_i=0_U\]
+If $T(S)$ is linearly dependent, there is not-all-zero solution for $a_i$, then $S$ is linearly dependent.
+\epr
+\subsubsection{(Algebraic) dual (對偶) (vector) (space)}
+Given any vector space $V$ over a field $F$, the dual space $V^*$ is defined as the set of all linear maps $\varphi\colon V\to F$. The dual space $V^*$ itself thus becomes a vector space over $F$ when equipped with an addition and scalar multiplication satisfying that for any $\varphi ,\psi \in V^*$, for any $x\in V$, for any $a\in F$,
+\[(\varphi+\psi)(x)=\varphi (x)+\psi (x),\]
+\[(a\varphi )(x)=a\left(\varphi (x)\right).\]
+Element in dual is called covector.
+\subsubsection{Continuous dual (space)}
+Given any vector space $V$ over a field $F$, the continuous dual space $V'$ is defined as the set of all continuous linear maps $\varphi\colon V\to F$. The continuous dual space $V'$ itself thus becomes a vector space over $F$ when equipped with an addition and scalar multiplication satisfying that for any $\varphi ,\psi \in V'$, for any $x\in V$, for any $a\in F$,
+\[(\varphi+\psi)(x)=\varphi (x)+\psi (x),\]
+\[(a\varphi )(x)=a\left(\varphi (x)\right).\]
+\subsubsection{Transpose, dual map, or adjoint of linear map}
+For two vector spaces $X,Y$ and a linear map $T\colon X\to Y$, the transpose, dual map, or adjoint of $T$ is defined as the unique map $^tT\colon Y^*\to X^*$, which is a linear map, such that for all $x\in X$, for all $y\in Y^*$,
+\[\langle y,T(x)\rangle=\langle^tT(y),x\rangle.\]
+If $T$ is continuous, the restriction of $^tT$ to $W'$ has range $V'$ and is continuous.
+\subsubsection{Strong dual (space)}
+A strong dual space is a continuous dual space of a TVS equipped with the strong (dual) topology, also called topology of uniform convergence on bounded subsets. Suppose $X$ is a TVS over field $F$ and $\mathcal{B}$ is a family of bounded subsets of $X$ such that every bounded subset of $X$ is a subset of some $B\in\mathcal{B}$. Define the family $T$ of seminorms $\|\cdot\|_B$ on $X'$ for all $x'\in X'$ as
+\[T=\{\|x'\|_B\coloneq\sup_{x\in B}|x'(x)|\mid B\in\mathcal{B}\}.\]
+The strong dual topology is defined as the topology generated by $T$, and thus $B'$ is a LCTVS.
 \subsection{Functional analysis}
 \subsubsection{Functional}
 A functional is a function from a vector space into the field of real or complex numbers. For a vector space $X$, $x\in X$ and a functional on $f$ on $X$, $f(x)$ is also denoted as $\langle f,x\rangle$ or $fx$.
@@ -312,41 +344,15 @@ Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\c
 \item $\forall u,v,w\in V\colon B(u+v,w)=B(u,w)+B(v,w)$.
 \item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(\lambda u,v)=\lambda B(u,v)$.
 \end{enumerate}
-\subsection{Affine space (仿射空間)}
-\subsubsection{Affine space}
-An affine space is a point set $A$ together with a vector space $\ora{A}$, and a transitive and free action of the additive group of $\ora{A}$ on the set $A$. The vector space $\ora{A}$ is said to be associated to the affine space, and its elements are called vectors, translations, or sometimes free vectors.
-
-Explicitly, the definition above means that the action is a mapping, generally denoted as an addition,
-\[\begin{aligned}
-& A\times\ora{A}\to A\\
-& (a,v)\mapsto a+v
-\end{aligned}\]
-that has the following properties.
-\begin{enumerate}
-\item Right identity: \[\forall a\in A\colon a+0=a,\quad\tx{where $ 0$ is the zero vector in $\ora{A}$}\]
-\item Associativity: \[\forall v,w\in \ora{A},\forall a\in A,\;(a+v)+w=a+(v+w)\]
-\item Free and transitive action: \[\forall a\in A\colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
-\item Existence of one-to-one translations \[\forall v\in \ora{A} \colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
-\end{enumerate}
-\subsubsection{Affine map (仿射映射)}
-Given two affine spaces $A$ and $B$ whose associated vector spaces are $\mathscr{A}$ and $\mathscr{B}$, an affine map from $A$ to $B$ is a map $f\colon A\to B$ such that
-\[\begin{aligned}
-&\mathscr{f}\colon\mathscr{A}\to\mathscr{B}\\
-&b-a\mapsto f(b)-f(a)
-\end{aligned}\]
-is a well-defined linear map.
-\subsubsection{Affine combination}
-An affine combination is a linear combination of points of an affine space or vector space where all coefficients sum up to 1.
-\subsubsection{Convex combination}
-A convex combination is a linear combination of points of an affine space or vector space where all coefficients are non-negative and sum up to 1.
-
-
+\subsubsection{Support of functional}
+For a function $f\colon U\subseteq\bbR^n\to\bbR$ (or $\bbC$), the support of it, denoted as $\supp(f)$, is defined as
+\[\supp(f)=\closure(\{x\in U\mid f(x)\neq 0\}).\]
+If $\supp(f)$ is a compact set, $f$ is called with compact support. If $\supp(f)$ is a compact subset of a set $V\subseteq U$, $f$ is called with compact support on $V$.
+\subsection{Topological vector space (TVS)}
 \subsubsection{Topological vector space (TVS) (拓樸向量空間)}
 A topological vector space $X$ is a vector space over a topological field $\mathbb{K}$, such that vector addition $X\times X\to X$ and scalar multiplication $\mathbb{K}\times X \to X$ are continuous functions.
-\subsubsection{Orientation}
-The orientation of a vector space is the arbitrary choice of which ordered bases are "positively" oriented and which are "negatively" oriented.
-\subsubsection{Function space as vector space}
-Let $S$ be a set and $V$ be a vector space over some field $F$. Then, the set of all functions with domain $S$ and codomain $V$ is a vector space over $F$.
+\subsubsection{Von Neumann bounded or bounded}
+Suppose $X$ is a topological vector space over a field $\mathbb{K}$ equipped with an absolute value function $|\cdot |$. A subset $B$ of $X$ is called von Neumann bounded (or bounded) in $X$ if for every neighborhood $V$ of the origin, there exists a real $r>0$ such that $B\subseteq sV$ for all scalars $s$ satisfying $|s|\geq r$.
 \subsubsection{Locally convex topological vector space (LCTVS) or locally convex space}
 A locally convex topological vector space (LCTVS) $(X,\mathcal{T})$ is a TVS whose topology is generated by a family of seminorms $P$ on it such that:
 \[\bigcap_{p\in P}\{x\colon p(x)=0\}=\{0\}\]
@@ -354,74 +360,9 @@ That is, $\mathcal{T}$ is generated by a basis $\{U_{\epsilon,x}\}_{\epsilon\in\
 \[U_{\epsilon,0}=\{y\in X\colon \forall p\in P\colon p(y)<\epsilon\}.\]
 \[U_{\epsilon,x}=\{y\in X\colon y-x\in U_{\epsilon,0}\}.\]
 This definition implies that a LCTVS is necessarily a Hausdorff space (T2 space).
-\subsubsection{Dot product (點積)}
-The dot product of two vectors $\mathbf{a}=(a_1,a_2,\dots,a_n)$ and $\mathbf{b}=(b_1,b_2,\dots,b_n)$ is defined as:
-\[\mathbf{a}\cdot\mathbf{b}=\sum_{i=1}^n a_ib_i.\]
-\subsubsection{Von Neumann bounded or bounded}
-Suppose $X$ is a topological vector space over a field $\mathbb{K}$. A subset $B$ of $X$ is called von Neumann bounded (or bounded) in $X$ if for every neighborhood $V$ of the origin, there exists a real $r>0$ such that $B\subseteq sV$ for all scalars $s$ satisfying $|s|\geq r$.
-\subsubsection{Convex set (凸集)}
-Let $S$ be a vector space or an affine space over some ordered field. A subset $C$ of $S$ is convex if, for all $x$ and $y$ in $C$, the line segment connecting $x$ and $y$ is included in $C$.
-\subsubsection{(Algebraic) dual (對偶) (vector) (space)}
-Given any vector space $V$ over a field $F$, the dual space $V^*$ is defined as the set of all linear maps $\varphi\colon V\to F$. The dual space $V^*$ itself thus becomes a vector space over $F$ when equipped with an addition and scalar multiplication satisfying that for any $\varphi ,\psi \in V^*$, for any $x\in V$, for any $a\in F$,
-\[(\varphi+\psi)(x)=\varphi (x)+\psi (x),\]
-\[(a\varphi )(x)=a\left(\varphi (x)\right).\]
-Element in dual is called covector.
-\subsubsection{Continuous dual (space)}
-Given any vector space $V$ over a field $F$, the continuous dual space $V'$ is defined as the set of all continuous linear maps $\varphi\colon V\to F$. The continuous dual space $V'$ itself thus becomes a vector space over $F$ when equipped with an addition and scalar multiplication satisfying that for any $\varphi ,\psi \in V'$, for any $x\in V$, for any $a\in F$,
-\[(\varphi+\psi)(x)=\varphi (x)+\psi (x),\]
-\[(a\varphi )(x)=a\left(\varphi (x)\right).\]
-\subsubsection{Transpose, dual map, or adjoint of linear map}
-For two vector spaces $X,Y$ and a linear map $T\colon X\to Y$, the transpose, dual map, or adjoint of $T$ is defined as the unique map $^tT\colon Y^*\to X^*$, which is a linear map, such that for all $x\in X$, for all $y\in Y^*$,
-\[\langle y,T(x)\rangle=\langle^tT(y),x\rangle.\]
-If $T$ is continuous, the restriction of $^tT$ to $W'$ has range $V'$ and is continuous.
-\subsubsection{Strong dual (space)}
-A strong dual space is a continuous dual space of a TVS equipped with the strong (dual) topology, also called topology of uniform convergence on bounded subsets. Suppose $X$ is a TVS over field $F$ and $\mathcal{B}$ is a family of bounded subsets of $X$ such that every bounded subset of $X$ is a subset of some $B\in\mathcal{B}$. Define the family $T$ of seminorms $\|\cdot\|_B$ on $X'$ for all $x'\in X'$ as
-\[T=\{\|x'\|_B\coloneq\sup_{x\in B}|x'(x)|\mid B\in\mathcal{B}\}.\]
-The strong dual topology is defined as the topology generated by $T$, and thus $B'$ is a LCTVS.
-\subsubsection{Coordinate system (座標/坐標系統)}
-A coordinate system is a system that uses one or more numbers, or coordinates, to uniquely determine the points on a manifold.
-\subsubsection{Flat, hyperplane, or affine subspace (仿射子空間)}
-A flat or an affine subspace of an affine space is a subspace of it that is an affine space.
-\subsubsection{Hypersurface}
-A hypersurface is a $(n-1)$-dimensional manifold that is a subspace of an $n$-dimensional manifold.
-\subsubsection{Parallel (平行)}
-Two nonzero vectors $u,v$ in a vector space over field $F$ are called to be parallel if there exists a scalar $x\in F$ such that $xu=v$, denoted as $u\parallel v$.
-
-Two affine subspaces are called to be parallel if the direction spaces of them $D,E$ satisfies:
-\[D\subseteq E\lor E\subseteq D,\]
-denoted as $D\parallel E$.
-\subsubsection{Coplanar}
-Multiple elements of a vector or affine space are called coplanar if they are in the same 2D affine subspace.
-\subsubsection{Elementwise multiplication}
-For two vectors consists of scalar components $\mb{u}=(u_1,\ldots,u_n)$ and $\mb{v}=(v_1,\ldots,v_n)$, their elementwise multiplication, denoted as $\mb{u}\odot\mb{v}$, is defined as
-\[\mb{u}\odot\mb{v}=(u_1v_1,\ldots,u_nv_n).\]
-\subsubsection{Affine independence}
-For an affine space $U$ associated with vector space $V$, $u_0,u_1,\ldots,u_n\in U$ are affinely independent iff $(u_1-u_0),(u_2-u_0),\ldots,(u_n-u_0)$ are linearly independent in $V$.
-\subsubsection{Simplex}
-A $k$-simplex or $k$-dimensional simplex in an affine space $U$ is a set
-\[\{\sum_{i=0}^k\theta_iu_i\mid\sum_{i=0}^k\theta_i=1\land\theta_0,\theta_1,\ldots,\theta_k\in\bbR_{\ge 0}\},\]
-where
-\[u_0,u_1,\ldots,u_k\in U\]
-are affine independent and called vertices of the simplex.
-\subsubsection{Support of functional}
-For a function $f\colon U\subseteq\bbR^n\to\bbR$ (or $\bbC$), the support of it, denoted as $\supp(f)$, is defined as
-\[\supp(f)=\closure(\{x\in U\mid f(x)\neq 0\}).\]
-If $\supp(f)$ is a compact set, $f$ is called with compact support. If $\supp(f)$ is a compact subset of a set $V\subseteq U$, $f$ is called with compact support on $V$.
-\subsubsection{Standard, unit, or probability simplex}
-The standard, unit, or probability $k$-simplex is the simplex in $\bbR^{k+1}$ whose vertices are the unit vectors of each axis, that is, the set
-\[\{(p_0,p_1,\ldots,p_k)\mid\sum_{i=0}^kp_i=1\land p_0,p_1,\ldots,p_k\in\bbR_{\ge0}\}.\]
-\subsubsection{Rectangle}
-An open rectangle in $\mathbb{R}^n$ is the product of $n$ open intervals.
-
-An closed rectangle in $\mathbb{R}^n$ is the product of $n$ closed intervals.
-
-Rectangle may refer to either, or product of $n$ intervals, or product of $n$ intervals satisfying certain constraints, depending on context, and often the case they make no non-trivial difference if not specified.
-\subsubsection{Balanced set (平衡集), circled set, or disk set}
-Let $X$ be a vector space over a field $\mathbb{K}$ with an absolute value function $|\cdot |$. A subset $S$ of $X$ is called a balanced set or balanced if:
-\[\forall a\in\mathbb{K}\text{ s.t. }|a|\leq 1\colon aS\subseteq S.\]
-
-
 \subsection{Normed space}
+\subsubsection{Normed space}
+A vector space equipped with a norm.
 \subsubsection{Standard basis}
 For a normed finite-dimensional vector space, a basis consisting of unit vectors must exist.
 \bpr
@@ -478,7 +419,51 @@ that is a Complete metric space (aka Cauchy space).
 \subsubsection{Unit vector (單位向量) or normalized vector}
 A unit vector or a normalized vector in a normed vector space is a vector of norm 1, denoted by a lowercase letter with a circumflex or hat, as in $\hat{\mathbf{v}}$ (pronounced "v-hat"). The unit vector or normalized vector $\hat{\mathbf{u}}$ of a nonzero vector $\mathbf{u}$ in a normed vector space equipped with a norm $\|\cdot\|$ is defined as:
 \[\hat{\mathbf{u}}=\frac{\mathbf{u}}{\|\mathbf{u}\|}.\]
-\subsection{Inner product space and orthogonality}
+\subsection{Affine space (仿射空間)}
+\subsubsection{Affine space}
+An affine space is a point set $A$ together with a vector space $\ora{A}$, and a transitive and free action of the additive group of $\ora{A}$ on the set $A$. The vector space $\ora{A}$ is said to be associated to the affine space, and its elements are called vectors, translations, or sometimes free vectors.
+
+Explicitly, the definition above means that the action is a mapping, generally denoted as an addition,
+\[\begin{aligned}
+& A\times\ora{A}\to A\\
+& (a,v)\mapsto a+v
+\end{aligned}\]
+that has the following properties.
+\begin{enumerate}
+\item Right identity: \[\forall a\in A\colon a+0=a,\quad\tx{where $ 0$ is the zero vector in $\ora{A}$}\]
+\item Associativity: \[\forall v,w\in \ora{A},\forall a\in A,\;(a+v)+w=a+(v+w)\]
+\item Free and transitive action: \[\forall a\in A\colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
+\item Existence of one-to-one translations \[\forall v\in \ora{A} \colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
+\end{enumerate}
+\subsubsection{Affine map (仿射映射)}
+Given two affine spaces $A$ and $B$ whose associated vector spaces are $\mathscr{A}$ and $\mathscr{B}$, an affine map from $A$ to $B$ is a map $f\colon A\to B$ such that
+\[\begin{aligned}
+&\mathscr{f}\colon\mathscr{A}\to\mathscr{B}\\
+&b-a\mapsto f(b)-f(a)
+\end{aligned}\]
+is a well-defined linear map.
+\subsubsection{Affine combination}
+An affine combination is a linear combination of points of an affine space or vector space where all coefficients sum up to 1.
+\subsubsection{Convex combination}
+A convex combination is a linear combination of points of an affine space or vector space where all coefficients are non-negative and sum up to 1.
+\subsubsection{Convex set (凸集)}
+Let $S$ be a vector space or an affine space over some ordered field. A subset $C$ of $S$ is convex if, for all $x$ and $y$ in $C$, the line segment connecting $x$ and $y$ is included in $C$.
+\subsubsection{Flat, hyperplane, or affine subspace (仿射子空間)}
+A flat or an affine subspace of an affine space is a subspace of it that is an affine space.
+\subsubsection{Coplanar}
+Multiple elements of a vector or affine space are called coplanar if they are in the same two-dimensional affine subspace.
+\subsubsection{Affine independence}
+For an affine space $U$ associated with vector space $V$, $u_0,u_1,\ldots,u_n\in U$ are affinely independent iff $(u_1-u_0),(u_2-u_0),\ldots,(u_n-u_0)$ are linearly independent in $V$.
+\subsubsection{Simplex}
+A $k$-simplex or $k$-dimensional simplex in an affine space $U$ is a set
+\[\{\sum_{i=0}^k\theta_iu_i\mid\sum_{i=0}^k\theta_i=1\land\theta_0,\theta_1,\ldots,\theta_k\in\bbR_{\ge 0}\},\]
+where
+\[u_0,u_1,\ldots,u_k\in U\]
+are affine independent and called vertices of the simplex.
+\subsubsection{Standard, unit, or probability simplex}
+The standard, unit, or probability $k$-simplex is the simplex in $\bbR^{k+1}$ whose vertices are the unit vectors of each axis, that is, the set
+\[\{(p_0,p_1,\ldots,p_k)\mid\sum_{i=0}^kp_i=1\land p_0,p_1,\ldots,p_k\in\bbR_{\ge0}\}.\]
+\subsection{Inner product space}
 \subsubsection{Inner product space (內積空間)}
 A bar over a scalar denotes the complex conjugate of it. An inner product space is a vector space $V$ over the real or complex field $F$ together with an inner product $\langle \cdot ,\cdot \rangle$ (also denoted $(\cdot,\cdot)$), that is, a map
 \[\langle \cdot ,\cdot \rangle \colon V\times V\to F\]
@@ -493,21 +478,30 @@ This implies that $\langle x,x\rangle$ is a real number.
 \eit
 Every inner product space has an induced norm called canonical norm and is often assumed to be equipped defined by
 \[\norm{x}=\sqrt{\langle x,x\rangle}\]
+We will assume this norm.
+
 The inner product space over $\bbC$ is also called unitary space.
-\subsubsection{Orthonormal basis (正交基)}
-An orthonormal basis for an inner product space $V$ with finite dimension is a basis for $V$ such that for $e,f$ in it:
-\[\langle e,f \rangle = \begin{cases}1, & \text{if } e=f,\\0, & \text{if } e\neq f.\end{cases}\]
+\subsubsection{Orthogonal (正交) vectors}
+Two vectors are orthogonal iff their inner product is zero.
+\subsubsection{Orthogonal basis}
+A basis such that every two distinct vectors in it are orthogonal.
+\subsubsection{Orthonormal basis}
+An orthogonal basis such that every vector in it has a norm of one.
 \subsubsection{Orthogonal complement (正交補)}
-An orthogonal complement of a subspace $W$ of a vector space $V$ equipped with a bilinear form $B$ is the set $W^{\perp }$ of all vectors in $V$ that are orthogonal to every vector in $W$, of which $v\in V$ is orthogonal to $w\in V$ if and only if $B(v,w)=0$.
+An orthogonal complement of a subspace $W$ of an inner product space $V$ is the set $W^{\perp}$ of all vectors in $V$ that are orthogonal to every vector in $W$.
 \subsubsection{Orthographic projection (正射影)}
 An orthographic on a subset $U$ of a vector space $V$ is a projection $P\colon V\to U$  such that 
 \[ \forall v\in V\colon v - P(v)\in U^*\]
 where $U^*$ is the orthogonal complement of \( U \).
 \subsubsection{Hilbert space (希爾伯特空間)}
 A Hilbert space is a real or complex inner product space that is also a complete metric space with respect to the distance function induced by the inner product.
+\subsubsection{Gram matrix, Gramian matrix, or Gramian}
+For $n$ vectors $v_1,v_2,\ldots,v_n$ in an inner product space, the Gram matrix, Gramian matrix, or Gramian $G$ is defined as an $n\times n$ matrix where
+\[G_{ij}=\langle v_i,v_j\rangle.\]
+The Gram determinant or Gramian is the determinant of the Gram matrix.
 \subsubsection{Angle (夾角) between two vectors}
 Given two vectors $u,v$ in an inner product space, the angle $\theta$ between than is defined as
-\[\theta=\arccos(u\cdot v).\]
+\[\theta=\arccos(|\langle u,w\rangle|).\]
 \subsubsection{Principal angles (主夾角) between two subspaces}
 Given two subspaces $U,W$ of an inner product space with $\dim(U)=k\leq\dim(W)=m$, there exists then a sequence of $k$ angles $0\leq\theta_1\leq\theta_2\leq\ldots\leq\theta_k\leq\frac{\pi}{2}$ called the principal angles between $U$ and $W$, the first one defined as
 \[\theta_1\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\right\}=\angle(u_1\in U,w_1\in W),\]
@@ -515,10 +509,6 @@ The vectors $u_1$ and $w_1$ are the corresponding principal vectors.
 
 The other principal angles and vectors are then defined recursively via
 \[\theta_i\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\land \forall j\in\mathbb{N}\land j<i\colon\langle u_i,u_j\rangle=\langle w_i,w_j\rangle=0\right\}=\angle(u_i\in U,w_i\in W).\]
-\subsubsection{Gram matrix, Gramian matrix, or Gramian}
-For $n$ vectors $v_1,v_2,\ldots,v_n$ in an inner product space, the Gram matrix, Gramian matrix, or Gramian $G$ is defined as an $n\times n$ matrix where
-\[G_{ij}=\langle v_i,v_j\rangle.\]
-The Gram determinant or Gramian is the determinant of the Gram matrix.
 \subsubsection{Euclidean vector space}
 A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$. The norm-induced metric $d(v,w)=\|v-w\|$ is called the Euclidean distance
 \subsubsection{Euclidean affine space (歐幾里德仿射空間) or Euclidean space (歐幾里得空間)}
