@@ -7,7 +7,7 @@
 \titletocdoc
 \chapter{Linear Algebra (線性代數)}
 \section{Vector Space and Functional}
-\subsection{General}
+\subsection{Vector space}
 \subsubsection{Vector space (向量空間) or Linear space (線性空間)}
 A vector space over a field $F$, whose elements are called scalars, is a set $V$, whose elements are called vectors, together with a binary operation over $V\times V$, called (vector) addition and denoted as $+$, and a binary function over $F\times V$, called scalar multiplication and denoted by concatenation, that satisfy the following eight axioms, for every $u,v,w$ in $V$, and $a,b$ in $F$,
 \begin{enumerate}
@@ -29,82 +29,6 @@ A linear combination of a series of vectors $(v_1,\ldots,v_n)$ in a vector space
 where $(c_1,\ldots,c_n)$ is a series of scalars in $F$ called coefficients.
 \subsubsection{Division}
 For nonzero vector $a$ and vector $b$ in a vector space such that for some scalar $s$, $sa=b$, $\frac{b}{a}\coloneq s$.
-\subsubsection{Affine space (仿射空間)}
-An affine space is a point set $A$ together with a vector space $\ora{A}$, and a transitive and free action of the additive group of $\ora{A}$ on the set $A$. The vector space $\ora{A}$ is said to be associated to the affine space, and its elements are called vectors, translations, or sometimes free vectors.
-
-Explicitly, the definition above means that the action is a mapping, generally denoted as an addition,
-\[\begin{aligned}
-& A\times\ora{A}\to A\\
-& (a,v)\mapsto a+v
-\end{aligned}\]
-that has the following properties.
-\begin{enumerate}
-\item Right identity: \[\forall a\in A\colon a+0=a,\quad\tx{where $ 0$ is the zero vector in $\ora{A}$}\]
-\item Associativity: \[\forall v,w\in \ora{A},\forall a\in A,\;(a+v)+w=a+(v+w)\]
-\item Free and transitive action: \[\forall a\in A\colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
-\item Existence of one-to-one translations \[\forall v\in \ora{A} \colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
-\end{enumerate}
-\subsubsection{Linear (map/transformation)}
-A map $T\colon V\to W$ between vector spaces $V$ and $W$ over field $F$ is linear iff for any $u,v\in V$ and scalar $c$, the following two conditions are satisfied:
-\bit
-\item Preservation of vector addition:
-\[T(u+v)=T(u)+T(v)\]
-\item Preservation of scalar multiplication:
-\[T(cu)=cT(u)\]
-\eit
-The space of linear operators from $V$ to $W$ is a vector space, denoted as $L(V,W)$.
-
-Composition of linear maps is also denoted as concatenation.
-\sssc{Properties of linear maps}
-For any linear map $T\colon V\to W$,
-\[T(0)=0\]
-\bpr
-\[T(0)=T(0+0)=2T(0)\]
-\epr
-For any linear map $T\colon V\to W$, $u,v\in V$, and scalars $a,b$,
-\[T(au+bv)=aT(u)+bT(v)\]
-\bpr
-\[T(au+bv)=T(au)+T(bv)=aT(u)+bT(v)\]
-\epr
-\subsubsection{(Linear) isomorphism (同構)}
-Vector spaces $X$ and $Y$ are called isomorphic iff there exists a bijective linear map $f\colon X\to Y$, written as \( X \cong Y \), and $f$ is called a isomorphism between them.
-\sssc{Composition of linear maps is linear map}
-Composition $ST$ of linear maps $S\colon U\to V,\,T\colon V\to W$ is a linear map.
-\bpr
-\[ST(u+v)=S(T(u)+T(v))=ST(u)+ST(v)\]
-\[ST(cu)=S(cT(u))=cST(u)\]
-\epr
-\sssc{Inverse of isomorphism is isomorphism}
-Let $T\colon U\to V$ be an isomorphism. Then $T^{-1}\colon V\to U$ is an isomorphism.
-\bpr
-Prove
-\[T^{-1}(v_1+v_2)=T^{-1}(v_1)+T^{-1}(v_2)\]
-Let
-\[T^{-1}(v_1)=u_1\]
-\[T^{-1}(v_2)=u_2\]
-Then
-\[T(u_1)=v_1\]
-\[T(u_2)=v_2\]
-\[T(u_1+u_2)=v_1+v_2\]
-Hence
-\[T^{-1}(v_1+v_2)=u_1+u_2\]
-Prove
-\[T^{-1}(cv)=cT^{-1}(v)\]
-Let
-\[u=T^{-1}(v)\]
-Then
-\[T(u)=v\]
-\[cT(u)=cv\]
-Hence
-\[T^{-1}(cv)=cT^{-1}(v)\]
-\epr
-\sssc{Composition of isomorphisms is isomorphism}
-Composition $ST$ of isomorphisms $S\colon U\to V,\,T\colon V\to W$ is an isomorphism.
-\sssc{Linear operator}
-A linear map whose codomain is its domain.
-\subsubsection{Invertible map (可逆映射)}
-A map $T\colon V\to W$ is Invertible if and only if it is bijective. The unique inverse of $T$, called $T^{-1}$, is defined to be:
-\[T^{-1}\colon W\to V;\,\forall v\in V\colon T(v)\mapsto v=T^{-1}(T(v)).\]
 \subsubsection{Linear subspace, vector subspace, or subspace}
 A linear subspace of a vector space $V$ over field $F$ is a nonempty subset $W\subseteq V$ that is
 \bit
@@ -116,7 +40,7 @@ Nonempty and closed under scalar multiplication implies contains the zero vector
 A subspace that contains only zero vector is called zero subspace, and a subspace that is not a zero subspace is called a nonzero subspace.
 \subsubsection{Linear span, linear hull, or span}
 A span of a subset $S$, denoted as $\Span(S)$ or $\langle S\rangle$, of a vector space $V$ is the smallest linear subspace containing $S$, and it is called that $S$ is a generating/spanning set of $\Span(S)$ and $S$ generates/spans $\Span(S)$. If $\Span(S)=V$, $S$ is called a generating/spanning set.
-\sssc{Span of nonempty subset is subspace}
+\subsubsection{Span of nonempty subset is subspace}
 Let $V$ be a vector space over $F$, and $S$ be a nonempty subset of $V$. Then $\Span(S)$ is a linear subspace of $V$.
 \bpr
 Let $S=\{s_1,\ldots,s_n\}$ and $W=\Span(S)$.
@@ -187,7 +111,7 @@ Given a vector space $V$, if there exists a basis $B$ of $V$, and that either $B
 \bpr
 Assume that $(u_1,\ldots,u_m)$ and $(v_1,\ldots,v_n)$ are two bases of vector space $V$. Since the existence of the coefficients and the fact that $u_1,\ldots,u_m,v_1,\ldots,v_n$ are nonzero, $u_1,\ldots,u_m\in\Span(\{v_1,\ldots,v_n\})$ and $v_1,\ldots,v_n\in\Span(\{u_1,\ldots,u_m\})$. By Steinitz exchange lemma, $m\le n$ and $n\le m$. Thus $m=n$.
 \epr
-\sssc{Dimension, Hamel dimension, or algebraic dimension}
+\subsubsection{Dimension, Hamel dimension, or algebraic dimension}
 The dimension of a vector space $V$, denoted as $\dim(V)$, is defined as the cardinality of the bases of it.
 
 The dimension of an affine space $V$, denoted as $\dim(V)$, is defined as the dimension of its associated vector space.
@@ -196,7 +120,7 @@ Let $V$ be an $n$-dimensional vector space. For any linearly independent set of 
 \bpr
 For $m=n$, we claim that $\Span(\{v_1,\ldots,v_n\})=V$, thus $\{v_1,\ldots,v_n\}$ is a basis. For $m<n$, since $S\coloneq\Span(\{v_1,\ldots,v_m\})$ is of dimension $m<n$, choose any $v_{m+1}\in V\setminus S$. Assume for contradiction that $\{v_1,\ldots,v_{m+1}\}$ is linearly dependent, we can write $v_{m+1}$ as a linear combination of $v_1,\ldots,v_m$, which means $v_{m+1}\in S$, which contradicts $v_{m+1}\in V\notin S$. Thus $\{v_1,\ldots,v_{m+1}\}$ is linearly independent. We can repeat until $n$ such that $\Span(\{v_1,\ldots,v_n\})=V$.
 \epr
-\sssc{Linearly independent set of dimension cardinality is a basis}
+\subsubsection{Linearly independent set of dimension cardinality is a basis}
 Given a vector space $V$, if there exists a basis $B$ of $V$, and that either $B$ is finite (proven below) or axiom of choice is assumed (not proven here), then any linearly independent subset of $V$ with the same cardinality of $B$ is a basis of $V$.
 \bpr
 Assume that $S$ is a basis, $T$ is a linear independent set, and $\abs{S}=\abs{T}=n$. Since $S$ is a basis, for every $v\in T$, $v\in\Span(S)=V$. By spanning set element exchange theorem,
@@ -205,14 +129,14 @@ Exchange one-by-one gives
 \[\Span(S)=\Span(T)\]
 Thus, $T$ is a basis.
 \epr
-\sssc{Subspace dimension theorem}
+\subsubsection{Subspace dimension theorem}
 A linear subspace $U$ of a finite-dimensional vector space $V$ has at most $\dim(V)$ dimensions. Moreover, if $\dim(U)=\dim(V)$, $U=V$.
 \bpr
 First statement: Let $\dim(V)=n$. Assume for contradiction that $S$ is a basis for $U$ with cardinality $m>n$. Take $T$ a subset of $S$ with cardinality $n$. By linearly independent set of dimension cardinality is a basis, $\Span(T)=V\supseteq U\supseteq\Span(S)$. Since $S\setminus T\ne\varnothing$ and $S$ is linearly independent, $\Span(T)$ must be a proper subset of $\Span(S)$, contradicting that $\Span(T)$ is a super set of $\Span(S)$.
 
 Second statement: Let $u$ be basis of $U$. Since $U\subseteq V$, $u\subseteq V$. By linearly independent set of dimension cardinality is a basis, $u$ is a basis of $V$. Therefore $U=\Span(u)=V$.
 \epr
-\sssc{Basis equivalences}
+\subsubsection{Basis equivalences}
 For a subset of a vector space $V$, the followings are equivalent
 \ben
 \item It is a basis.
@@ -229,7 +153,7 @@ $4\implies 1$: Let $V$ has dimension $n$. By subspace dimension theorem, a linea
 
 $2\implies 4$: Let $S$ be a linearly independent spanning set and $\abs{S}=n$. Assume that $T$ is a linearly independent set with cardinality $m\ge n$. By spanning set element exchange theorem and that $T\subseteq\Span(S)=V$, there exists a subset $U$ of $T$ of cardinality $n$ such that $\Span(U)=\Span(S)=V$. By linearly independent set is minimum spanning set, $T=U$. Thus, $m=n$. Thus $n$ is the maximum cardinality of linearly independent set.
 \epr
-\sssc{(Basis) reduction theorem}
+\subsubsection{(Basis) reduction theorem}
 Let $V$ be an $n$-dimensional vector space. For any finite generating set $S$ of $V$, if $\abs{S}=n$, it is a basis; otherwise, there exists an $n$-vector subset $T$ of $S$ that is linearly independent, and any such $T$ is a basis of $V$.
 \bpr
 By basis is minimal spanning set, $\abs{S}\ge n$, and $\abs{S}=n$ implies that $S$ is a basis.
@@ -238,12 +162,12 @@ Let $S'=S\setminus\{0\}$, and $m=\abs{S'}$. It's obvious that $\Span(S)'=\Span(S
 
 Case $m>n$: Take a basis $T$. By spanning set element exchange theorem and that $S\subseteq\Span(T)=V$, there exists a subset $U$ of $S$ of cardinality $n$ such that $\Span(U)=\Span(T)=V$. $U$ is a basis.
 \epr
-\sssc{Spanning set whose cardinality is dimension is basis}
+\subsubsection{Spanning set whose cardinality is dimension is basis}
 Given a vector space $V$, if there exists a basis $B$ of $V$, and that either $B$ is finite (proven below) or axiom of choice is assumed (not proven here), then any spanning set of $V$ with the same cardinality of $B$ is a basis of $V$.
 \bpr
 Let $\abs{B}=n$. By basis is minimal spanning set, a minimal spanning set has dimension $n$ and is a basis.
 \epr
-\sssc{Subset is linearly independent if its image of a linear map is linearly independent}
+\subsubsection{Subset is linearly independent if its image of a linear map is linearly independent}
 Let $T: U\to V$ be a linear map. A subset $S$ of $U$ is linearly independent if $T(S)$ is linearly independent.
 \bpr
 Let
@@ -254,7 +178,7 @@ Then
 \[\sum_{i=1}^na_iT(u_i)=0_V\]
 If $S$ is linearly dependent, there is not-all-zero solution for $a_i$, then $T(S)$ is linearly dependent.
 \epr
-\sssc{Subset is linearly independent iff its image of an injective linear map is linearly independent}
+\subsubsection{Subset is linearly independent iff its image of an injective linear map is linearly independent}
 Let $T: U\to V$ be an injective linear map. A subset $S$ of $U$ is linearly independent iff $T(S)$ is linearly independent.
 \bpr
 Let
@@ -265,13 +189,13 @@ By injectivity,
 \[\sum_{i=1}^na_iu_i=0_U\]
 If $T(S)$ is linearly dependent, there is not-all-zero solution for $a_i$, then $S$ is linearly dependent.
 \epr
-\sssc{Coordinate vector}
+\subsubsection{Coordinate vector}
 For an $n$-dimensional vector space $V$ over field $F$ and a chosen ordered basis $\calB=(v_1,\ldots,v_n)$, every vector $v\in V$ can be represented as an $n$-scalar ordered tuple $(x_1,x_2,\ldots,x_n)$ where $x_1,\ldots,x_n\in F$ are such that
 \[v=\sum_{j=1}^mx_jv_j\]
 We denote coordinate vector of $v$ relative to $\calB$ or $\calB$-coordinate vector of $v$ as
 \[[v]_{\calB}=[x_1,x_2,\ldots,x_n]^{\top}=(x_1,x_2,\ldots,x_n)=\langle x_1,x_2,\ldots,x_n\rangle\]
 $x_i$ is called the $i$th component of $[v]_{\calB}$.
-\sssc{Coordinate transformation}
+\subsubsection{Coordinate transformation}
 For an $n$-dimensional vector space $V$ over field $F$, let $\calA=(u_1,\ldots,u_n),\calB=(v_1,\ldots,v_n)$ be two ordered basis, and
 \[\Phi_{\calA\to\calB}=\begin{bmatrix}[u_1]_{\calB} & \cdots & [u_n]_{\calB}\end{bmatrix},\]
 called the change-of-basis matrix of $\calA\to\calB$,
@@ -282,25 +206,74 @@ Then,
 \[\Phi_{\calA\to\calB}^{-1}=\Phi_{\calB\to\calA},\Phi_{\calB\to\calA}^{-1}=\Phi_{\calA\to\calB}\]
 and for any vector $v\in V$,
 \[[v]_{\calB}=\Phi_{\calA\to\calB}[v]_{\calA},[v]_{\calA}=\Phi_{\calB\to\calA}[v]_{\calB}\]
-\subsubsection{Bilinear form (雙線性形式)}
-Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\colon V\times V\rightarrow \mathbb{K}$ is a bilinear form on the space if:
-\begin{enumerate}
-\item $\forall u,v,w\in V\colon B(u+v,w)=B(u,w)+B(v,w)$.
-\item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(\lambda u,v)=\lambda B(u,v)$.
-\item $\forall u,v,w\in V\colon B(u,v+w)=B(u,v)+B(u,w)$.
-\item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(u,\lambda v)=\lambda B(u,v)$.
-\end{enumerate}
-\subsubsection{Symmetric bilinear form (對稱雙線性形式)}
-Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\colon V\times V\rightarrow \mathbb{K}$ is a symmetric bilinear form on the space if:
-\begin{enumerate}
-\item $\forall u,v\in V\colon B(u,v)=B(v,u)$.
-\item $\forall u,v,w\in V\colon B(u+v,w)=B(u,w)+B(v,w)$.
-\item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(\lambda u,v)=\lambda B(u,v)$.
-\end{enumerate}
-\subsubsection{Topological vector space (TVS) (拓樸向量空間)}
-A topological vector space $X$ is a vector space over a topological field $\mathbb{K}$, such that vector addition $X\times X\to X$ and scalar multiplication $\mathbb{K}\times X \to X$ are continuous functions.
-\subsubsection{Functional (泛函)}
+\subsection{Linear map}
+\subsubsection{Linear (map/transformation)}
+A map $T\colon V\to W$ between vector spaces $V$ and $W$ over field $F$ is linear iff for any $u,v\in V$ and scalar $c$, the following two conditions are satisfied:
+\bit
+\item Preservation of vector addition:
+\[T(u+v)=T(u)+T(v)\]
+\item Preservation of scalar multiplication:
+\[T(cu)=cT(u)\]
+\eit
+The space of linear operators from $V$ to $W$ is a vector space, denoted as $L(V,W)$.
+
+Composition of linear maps is also denoted as concatenation.
+\subsubsection{Linear operator}
+A linear map whose codomain is its domain.
+\subsubsection{(Linear) isomorphism (同構)}
+Vector spaces $X$ and $Y$ are called isomorphic iff there exists a bijective linear map $f\colon X\to Y$, written as \( X \cong Y \), and $f$ is called a isomorphism between them.
+\subsubsection{Properties of linear maps}
+For any linear map $T\colon V\to W$,
+\[T(0)=0\]
+\bpr
+\[T(0)=T(0+0)=2T(0)\]
+\epr
+For any linear map $T\colon V\to W$, $u,v\in V$, and scalars $a,b$,
+\[T(au+bv)=aT(u)+bT(v)\]
+\bpr
+\[T(au+bv)=T(au)+T(bv)=aT(u)+bT(v)\]
+\epr
+\subsubsection{Composition of linear maps is linear map}
+Composition $ST$ of linear maps $S\colon U\to V,\,T\colon V\to W$ is a linear map.
+\bpr
+\[ST(u+v)=S(T(u)+T(v))=ST(u)+ST(v)\]
+\[ST(cu)=S(cT(u))=cST(u)\]
+\epr
+\subsubsection{Inverse of isomorphism is isomorphism}
+Let $T\colon U\to V$ be an isomorphism. Then $T^{-1}\colon V\to U$ is an isomorphism.
+\bpr
+Prove
+\[T^{-1}(v_1+v_2)=T^{-1}(v_1)+T^{-1}(v_2)\]
+Let
+\[T^{-1}(v_1)=u_1\]
+\[T^{-1}(v_2)=u_2\]
+Then
+\[T(u_1)=v_1\]
+\[T(u_2)=v_2\]
+\[T(u_1+u_2)=v_1+v_2\]
+Hence
+\[T^{-1}(v_1+v_2)=u_1+u_2\]
+Prove
+\[T^{-1}(cv)=cT^{-1}(v)\]
+Let
+\[u=T^{-1}(v)\]
+Then
+\[T(u)=v\]
+\[cT(u)=cv\]
+Hence
+\[T^{-1}(cv)=cT^{-1}(v)\]
+\epr
+\subsubsection{Composition of isomorphisms is isomorphism}
+Composition $ST$ of isomorphisms $S\colon U\to V,\,T\colon V\to W$ is an isomorphism.
+\subsection{Functional analysis}
+\subsubsection{Functional}
 A functional is a function from a vector space into the field of real or complex numbers. For a vector space $X$, $x\in X$ and a functional on $f$ on $X$, $f(x)$ is also denoted as $\langle f,x\rangle$ or $fx$.
+\subsubsection{Sublinear function (亞線性函數) or quasi-seminorm (準半範數)}
+Let $p\colon X\to\mathbb{R}$ be a function on a vector space $X$ over the field $\mathbb{K}$, which is either $\mathbb{R}$ or $\mathbb{C}$. $p$ is called a sublinear function or quasi-seminorm if it satisfies the following conditions:
+\begin{enumerate}
+\item Subadditivity/Triangle inequality:\[\forall x,y\in X\colon p(x+y)\leq p(x)+p(y).\]
+\item Nonnegative homogeneity: \[\forall x\in X,r\geq 0\colon p(rx)=rp(x).\]
+\end{enumerate}
 \subsubsection{Seminorm (半範數)}
 Given a vector space $X$ over a ordered field $F$, a seminorm on $X$ is a real-valued function $p\colon X\to\mathbb{R}$ with the following conditions, where $|s|$ denotes the usual absolute value of a scalar $s$:
 \begin{enumerate}
@@ -318,87 +291,43 @@ A norm on $X$ is a seminorm $p\colon X\to\mathbb{R}$ with the following properti
 \item Positive definiteness/Positiveness/Point-separating: \[\forall x\in X\colon p(x)=0\implies x=0\]
 \end{itemize}
 A vector $x$ such that $p(x)=1$ is called an unit vector.
-\subsubsection{Standard basis}
-For a normed finite-dimensional vector space, a basis consisting of unit vectors must exist.
-\bpr
-Take a basis and divide every element with its norm.
-\epr
-When such a basis $S$ is chosen as the standard basis, its elements are called standard (unit/basis) vectors and often denoted with $\mb{e}_1,\mb{e}_2,\ldots$ if the basis is ordered, and $[v]_S$ is often denoted as $v$.
-
-For a basis $\calB=(v_1,\ldots)$ and standard ordered basis $E$, the matrix
-\[\Phi_{\calB}=\begin{bmatrix}[v_1]_E & \cdots \end{bmatrix}\]
-is called the change-of-basis matrix of $\calB$.
-\subsubsection{Orientation}
-The orientation of a vector space is the arbitrary choice of which ordered bases are "positively" oriented and which are "negatively" oriented.
-\subsubsection{Sublinear function (亞線性函數) or quasi-seminorm (準半範數)}
-Let $p\colon X\to\mathbb{R}$ be a function on a vector space $X$ over the field $\mathbb{K}$, which is either $\mathbb{R}$ or $\mathbb{C}$. $p$ is called a sublinear function or quasi-seminorm if it satisfies the following conditions:
-\begin{enumerate}
-\item Subadditivity/Triangle inequality:\[\forall x,y\in X\colon p(x+y)\leq p(x)+p(y).\]
-\item Nonnegative homogeneity: \[\forall x\in X,r\geq 0\colon p(rx)=rp(x).\]
-\end{enumerate}
-\subsubsection{Operator norm or induced norm}
-For normed vector spaces $V,W$, the vector space of linear operators $L(V,W)$ is equipped with a norm $\|\cdot\|_L$ called operator norm or induced norm defined as, for $A\in L(V,W)$,
-\[\|A\|_L=\sup_{\|v\|_V\le 1}\|A(v)\|_W.\]
-\subsubsection{Absolutely continuous function (絕對連續函數)}
-Function $f\colon I\subseteq\mathbb{R}\to\mathbb{R}$ is absolutely continuous on $I$ if for every positive number $\varepsilon$, there is a positive number $\delta$ such that, for every finite sequence of pairwise disjoint sub-intervals $(x_k,y_k)$ of $I$ with $x_k<y_k\in I$ and cardinality $N$,
-\[\sum_{k=1}^N(y_k-x_k)<\delta\implies\sum_{k=1}^N|f(y_k)-f(x_k)|<\varepsilon.\]
-The collection of all absolutely continuous functions on $I$ is denoted $\operatorname {AC} (I)$.
-\subsubsection{Bounded linear operator (有界線性運算子)}
-A linear operator $T\colon X\to Y$ between two normed spaces $X$ and $Y$ is called bounded iff there exists some $M>0$ such that
-\[\forall x\in X\colon\norm{T(x)}_Y\leq M\norm{x}_X.\]
-The smallest such $M$ is called the operator norm of $L$ and denoted by $\norm{T}$.
-\sssc{Linear operator is bounded iff Lipschitz continuous iff continuous iff continuous at 0}
-A linear operator $T\colon X\to Y$ between two normed spaces $X$ and $Y$ is bounded iff Lipschitz continuous iff continuous iff continuous at 0.
-\bpr
-Lipschitz continuous implies continuous, and continuous implies continuous at 0, so we will show that bounded implies Lipschitz continuous, and continuous at 0 implies bounded.
-
-Bounded implies Lipschitz continuous: Since $T$ is linear,
-\[\norm{T(x)-T(y)}_Y=\norm{T(x-y)}_Y\le M\norm{x-y}_X\]
-Continuous at 0 implies bounded: Since $T$ is linear, $T(0)=0$. There exists $\delta>0$ such that
-\[\norm{x}_X<\delta\implies\norm{T(x)}_Y<1\]
-For any $x\ne 0$, define
-\[u=\frac{\delta}{2\norm{x}_X}x\]
-Then
-\[\norm{u}_X=\frac{\delta}{2}<\delta\]
-Since $T$ is linear,
-\[T(u)=\frac{\delta}{2\norm{x}_X}T(x)\]
-Hence,
-\[\frac{\delta}{2\norm{x}_X}\norm{T(x)}_Y=\norm{T(u)}_Y<1\]
-which implies
-\[\norm{T(x)}_Y<\frac{2}{\delta}\norm{x}_X\]
-The same inequality also holds for $x=0$. Hence $T$ is bounded with $M=\frac{2}{\delta}$.
-\epr
-\sssc{Function space as vector space}
-Let $S$ be a set and $V$ be a vector space over some field $F$. Then, the set of all functions with domain $S$ and codomain $V$ is a vector space over $F$.
-\subsubsection{Uniform norm, sup norm, supremum norm, Chebyshev norm, infinity norm, or max norm}
-Uniform norms are defined on the function space of bounded functions valued in a normed space. The uniform norm of bounded function $f\colon X\to(Y,\|\|_Y)$ is defined by
-\[\|f\|_{\infty}=\sup_{x\in X}\|f(x)\|_Y.\]
 \subsubsection{Hahn–Banach theorem (哈恩-巴拿赫定理)}
 Let $p\colon X\to\mathbb{R}$ be a sublinear functional on a vector space $X$ over the field $\mathbb{K}$, which is either $\mathbb{R}$ or $\mathbb{C}$. If $f\colon M\to\mathbb{K}$ is a linear functional on a vector subspace $M$ such that
 \[\forall m\in M\colon f(m)\leq p(m),\]
 then there exists a linear functional $F\colon X\to\mathbb{K}$ such that
 \[\forall m\in M\colon F(m)=f(m),\]
 \[\forall x\in X\colon F(x)\leq p(x).\]
-\subsubsection{p-norm (p-範數)}
-The $p$-norm of a $n$-dimensional vector $x=((x_i)_{i=1}^n)$ is defined to be
-\[\|x\|_p=\qty(\sum_{i=1}^n|x_i|^p)^{\frac{1}{p}},\quad p\in\mathbb{N}_{\infty},\]
-where the $\infty$-norm is
-\[\|x\|_{\infty}=\max_{i=1}^n|x_i|.\]
-The 1-norm is also called Manhattan norm (曼哈頓範數); the 2-norm is also called Euclidean norm (歐幾里德範數).
-\subsubsection{Locally convex topological vector space (LCTVS) or locally convex space}
-A locally convex topological vector space (LCTVS) $(X,\mathcal{T})$ is a TVS whose topology is generated by a family of seminorms $P$ on it such that:
-\[\bigcap_{p\in P}\{x\colon p(x)=0\}=\{0\}\]
-That is, $\mathcal{T}$ is generated by a basis $\{U_{\epsilon,x}\}_{\epsilon\in\mathbb{R}_{\geq 0},x\in X}$ of neighborhoods defined to be:
-\[U_{\epsilon,0}=\{y\in X\colon \forall p\in P\colon p(y)<\epsilon\}.\]
-\[U_{\epsilon,x}=\{y\in X\colon y-x\in U_{\epsilon,0}\}.\]
-This definition implies that a LCTVS is necessarily a Hausdorff space (T2 space).
-\subsubsection{Banach space (巴拿赫空間)}
-A Banach space is a normed vector space $(X,\|{\cdot }\|)$ with induced metric $d$
-\[d(x,y)=\|x-y\|,\quad \forall x,y\in X\]
-that is a Complete metric space (aka Cauchy space).
-\subsubsection{Dot product (點積)}
-The dot product of two vectors $\mathbf{a}=(a_1,a_2,\dots,a_n)$ and $\mathbf{b}=(b_1,b_2,\dots,b_n)$ is defined as:
-\[\mathbf{a}\cdot\mathbf{b}=\sum_{i=1}^n a_ib_i.\]
+\subsubsection{Bilinear form}
+Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\colon V\times V\rightarrow \mathbb{K}$ is a bilinear form on the space if:
+\begin{enumerate}
+\item $\forall u,v,w\in V\colon B(u+v,w)=B(u,w)+B(v,w)$.
+\item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(\lambda u,v)=\lambda B(u,v)$.
+\item $\forall u,v,w\in V\colon B(u,v+w)=B(u,v)+B(u,w)$.
+\item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(u,\lambda v)=\lambda B(u,v)$.
+\end{enumerate}
+\subsubsection{Symmetric bilinear form}
+Let $V$ be a vector space of dimension $n$ over a field $\mathbb{K}$. A map $B\colon V\times V\rightarrow \mathbb{K}$ is a symmetric bilinear form on the space if:
+\begin{enumerate}
+\item $\forall u,v\in V\colon B(u,v)=B(v,u)$.
+\item $\forall u,v,w\in V\colon B(u+v,w)=B(u,w)+B(v,w)$.
+\item $\forall u,v\in V,\lambda\in \mathbb{K}\colon B(\lambda u,v)=\lambda B(u,v)$.
+\end{enumerate}
+\subsection{Affine space (仿射空間)}
+\subsubsection{Affine space}
+An affine space is a point set $A$ together with a vector space $\ora{A}$, and a transitive and free action of the additive group of $\ora{A}$ on the set $A$. The vector space $\ora{A}$ is said to be associated to the affine space, and its elements are called vectors, translations, or sometimes free vectors.
+
+Explicitly, the definition above means that the action is a mapping, generally denoted as an addition,
+\[\begin{aligned}
+& A\times\ora{A}\to A\\
+& (a,v)\mapsto a+v
+\end{aligned}\]
+that has the following properties.
+\begin{enumerate}
+\item Right identity: \[\forall a\in A\colon a+0=a,\quad\tx{where $ 0$ is the zero vector in $\ora{A}$}\]
+\item Associativity: \[\forall v,w\in \ora{A},\forall a\in A,\;(a+v)+w=a+(v+w)\]
+\item Free and transitive action: \[\forall a\in A\colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
+\item Existence of one-to-one translations \[\forall v\in \ora{A} \colon \tx{the mapping }\ora{A}\to A\colon v\mapsto a+v\tx{ is a bijection.}\]
+\end{enumerate}
 \subsubsection{Affine map (仿射映射)}
 Given two affine spaces $A$ and $B$ whose associated vector spaces are $\mathscr{A}$ and $\mathscr{B}$, an affine map from $A$ to $B$ is a map $f\colon A\to B$ such that
 \[\begin{aligned}
@@ -406,8 +335,28 @@ Given two affine spaces $A$ and $B$ whose associated vector spaces are $\mathscr
 &b-a\mapsto f(b)-f(a)
 \end{aligned}\]
 is a well-defined linear map.
-\subsubsection{Affine transformation (仿射變換)}
-An affine transformation is a bijection from an affine space onto itself that is an affine map.
+\subsubsection{Affine combination}
+An affine combination is a linear combination of points of an affine space or vector space where all coefficients sum up to 1.
+\subsubsection{Convex combination}
+A convex combination is a linear combination of points of an affine space or vector space where all coefficients are non-negative and sum up to 1.
+
+
+\subsubsection{Topological vector space (TVS) (拓樸向量空間)}
+A topological vector space $X$ is a vector space over a topological field $\mathbb{K}$, such that vector addition $X\times X\to X$ and scalar multiplication $\mathbb{K}\times X \to X$ are continuous functions.
+\subsubsection{Orientation}
+The orientation of a vector space is the arbitrary choice of which ordered bases are "positively" oriented and which are "negatively" oriented.
+\subsubsection{Function space as vector space}
+Let $S$ be a set and $V$ be a vector space over some field $F$. Then, the set of all functions with domain $S$ and codomain $V$ is a vector space over $F$.
+\subsubsection{Locally convex topological vector space (LCTVS) or locally convex space}
+A locally convex topological vector space (LCTVS) $(X,\mathcal{T})$ is a TVS whose topology is generated by a family of seminorms $P$ on it such that:
+\[\bigcap_{p\in P}\{x\colon p(x)=0\}=\{0\}\]
+That is, $\mathcal{T}$ is generated by a basis $\{U_{\epsilon,x}\}_{\epsilon\in\mathbb{R}_{\geq 0},x\in X}$ of neighborhoods defined to be:
+\[U_{\epsilon,0}=\{y\in X\colon \forall p\in P\colon p(y)<\epsilon\}.\]
+\[U_{\epsilon,x}=\{y\in X\colon y-x\in U_{\epsilon,0}\}.\]
+This definition implies that a LCTVS is necessarily a Hausdorff space (T2 space).
+\subsubsection{Dot product (點積)}
+The dot product of two vectors $\mathbf{a}=(a_1,a_2,\dots,a_n)$ and $\mathbf{b}=(b_1,b_2,\dots,b_n)$ is defined as:
+\[\mathbf{a}\cdot\mathbf{b}=\sum_{i=1}^n a_ib_i.\]
 \subsubsection{Von Neumann bounded or bounded}
 Suppose $X$ is a topological vector space over a field $\mathbb{K}$. A subset $B$ of $X$ is called von Neumann bounded (or bounded) in $X$ if for every neighborhood $V$ of the origin, there exists a real $r>0$ such that $B\subseteq sV$ for all scalars $s$ satisfying $|s|\geq r$.
 \subsubsection{Convex set (凸集)}
@@ -429,16 +378,8 @@ If $T$ is continuous, the restriction of $^tT$ to $W'$ has range $V'$ and is con
 A strong dual space is a continuous dual space of a TVS equipped with the strong (dual) topology, also called topology of uniform convergence on bounded subsets. Suppose $X$ is a TVS over field $F$ and $\mathcal{B}$ is a family of bounded subsets of $X$ such that every bounded subset of $X$ is a subset of some $B\in\mathcal{B}$. Define the family $T$ of seminorms $\|\cdot\|_B$ on $X'$ for all $x'\in X'$ as
 \[T=\{\|x'\|_B\coloneq\sup_{x\in B}|x'(x)|\mid B\in\mathcal{B}\}.\]
 The strong dual topology is defined as the topology generated by $T$, and thus $B'$ is a LCTVS.
-\subsubsection{Well-defined (定義良好)/Unambiguous (不模糊的)}
-A well-defined expression or unambiguous expression is an expression whose definition assigns it a unique interpretation or value. Otherwise, the expression is said to be not well defined, ill defined or ambiguous.
-\subsubsection{Affine combination}
-An affine combination is a linear combination of points where all coefficients sum up to 1.
-\subsubsection{Convex combination}
-A convex combination is a linear combination of points where all coefficients are non-negative and sum up to 1.
 \subsubsection{Coordinate system (座標/坐標系統)}
 A coordinate system is a system that uses one or more numbers, or coordinates, to uniquely determine the points on a manifold.
-\subsubsection{Projection (投影)}
-A (vector) projection $\proj_UP$ onto a subset $U$ of a vector space $V$ is a linear operator $P\colon V\to U$ such that $P^2=P$,  called idempotency (冪等性). For a normed space, the norm of a project is called a scalar projection and denoted as $\comp_UP$.
 \subsubsection{Flat, hyperplane, or affine subspace (仿射子空間)}
 A flat or an affine subspace of an affine space is a subspace of it that is an affine space.
 \subsubsection{Hypersurface}
@@ -454,9 +395,6 @@ Multiple elements of a vector or affine space are called coplanar if they are in
 \subsubsection{Elementwise multiplication}
 For two vectors consists of scalar components $\mb{u}=(u_1,\ldots,u_n)$ and $\mb{v}=(v_1,\ldots,v_n)$, their elementwise multiplication, denoted as $\mb{u}\odot\mb{v}$, is defined as
 \[\mb{u}\odot\mb{v}=(u_1v_1,\ldots,u_nv_n).\]
-\subsubsection{Unit vector (單位向量) or normalized vector}
-A unit vector or a normalized vector in a normed vector space is a vector of norm 1, denoted by a lowercase letter with a circumflex or hat, as in $\hat{\mathbf{v}}$ (pronounced "v-hat"). The unit vector or normalized vector $\hat{\mathbf{u}}$ of a nonzero vector $\mathbf{u}$ in a normed vector space equipped with a norm $\|\cdot\|$ is defined as:
-\[\hat{\mathbf{u}}=\frac{\mathbf{u}}{\|\mathbf{u}\|}.\]
 \subsubsection{Affine independence}
 For an affine space $U$ associated with vector space $V$, $u_0,u_1,\ldots,u_n\in U$ are affinely independent iff $(u_1-u_0),(u_2-u_0),\ldots,(u_n-u_0)$ are linearly independent in $V$.
 \subsubsection{Simplex}
@@ -478,7 +416,69 @@ An open rectangle in $\mathbb{R}^n$ is the product of $n$ open intervals.
 An closed rectangle in $\mathbb{R}^n$ is the product of $n$ closed intervals.
 
 Rectangle may refer to either, or product of $n$ intervals, or product of $n$ intervals satisfying certain constraints, depending on context, and often the case they make no non-trivial difference if not specified.
-\ssc{Inner product space and orthogonality}
+\subsubsection{Balanced set (平衡集), circled set, or disk set}
+Let $X$ be a vector space over a field $\mathbb{K}$ with an absolute value function $|\cdot |$. A subset $S$ of $X$ is called a balanced set or balanced if:
+\[\forall a\in\mathbb{K}\text{ s.t. }|a|\leq 1\colon aS\subseteq S.\]
+
+
+\subsection{Normed space}
+\subsubsection{Standard basis}
+For a normed finite-dimensional vector space, a basis consisting of unit vectors must exist.
+\bpr
+Take a basis and divide every element with its norm.
+\epr
+When such a basis $S$ is chosen as the standard basis, its elements are called standard (unit/basis) vectors and often denoted with $\mb{e}_1,\mb{e}_2,\ldots$ if the basis is ordered, and $[v]_S$ is often denoted as $v$.
+
+For a basis $\calB=(v_1,\ldots)$ and standard ordered basis $E$, the matrix
+\[\Phi_{\calB}=\begin{bmatrix}[v_1]_E & \cdots \end{bmatrix}\]
+is called the change-of-basis matrix of $\calB$.
+\subsubsection{Operator norm or induced norm}
+For normed vector spaces $V,W$, the vector space of linear operators $L(V,W)$ is equipped with a norm $\|\cdot\|_L$ called operator norm or induced norm defined as, for $A\in L(V,W)$,
+\[\|A\|_L=\sup_{\|v\|_V\le 1}\|A(v)\|_W.\]
+\subsubsection{Bounded linear operator (有界線性運算子)}
+A linear operator $T\colon X\to Y$ between two normed spaces $X$ and $Y$ is called bounded iff there exists some $M>0$ such that
+\[\forall x\in X\colon\norm{T(x)}_Y\leq M\norm{x}_X.\]
+The smallest such $M$ is called the operator norm of $L$ and denoted by $\norm{T}$.
+\subsubsection{Linear operator is bounded iff Lipschitz continuous iff continuous iff continuous at 0}
+A linear operator $T\colon X\to Y$ between two normed spaces $X$ and $Y$ is bounded iff Lipschitz continuous iff continuous iff continuous at 0.
+\bpr
+Lipschitz continuous implies continuous, and continuous implies continuous at 0, so we will show that bounded implies Lipschitz continuous, and continuous at 0 implies bounded.
+
+Bounded implies Lipschitz continuous: Since $T$ is linear,
+\[\norm{T(x)-T(y)}_Y=\norm{T(x-y)}_Y\le M\norm{x-y}_X\]
+Continuous at 0 implies bounded: Since $T$ is linear, $T(0)=0$. There exists $\delta>0$ such that
+\[\norm{x}_X<\delta\implies\norm{T(x)}_Y<1\]
+For any $x\ne 0$, define
+\[u=\frac{\delta}{2\norm{x}_X}x\]
+Then
+\[\norm{u}_X=\frac{\delta}{2}<\delta\]
+Since $T$ is linear,
+\[T(u)=\frac{\delta}{2\norm{x}_X}T(x)\]
+Hence,
+\[\frac{\delta}{2\norm{x}_X}\norm{T(x)}_Y=\norm{T(u)}_Y<1\]
+which implies
+\[\norm{T(x)}_Y<\frac{2}{\delta}\norm{x}_X\]
+The same inequality also holds for $x=0$. Hence $T$ is bounded with $M=\frac{2}{\delta}$.
+\epr
+\subsubsection{Uniform norm, sup norm, supremum norm, Chebyshev norm, infinity norm, or max norm}
+Uniform norms are defined on the function space of bounded functions valued in a normed space. The uniform norm of bounded function $f\colon X\to(Y,\|\|_Y)$ is defined by
+\[\|f\|_{\infty}=\sup_{x\in X}\|f(x)\|_Y.\]
+\subsubsection{p-norm (p-範數)}
+The $p$-norm of a $n$-dimensional vector $x=((x_i)_{i=1}^n)$ is defined to be
+\[\|x\|_p=\qty(\sum_{i=1}^n|x_i|^p)^{\frac{1}{p}},\quad p\in\mathbb{N}_{\infty},\]
+where the $\infty$-norm is
+\[\|x\|_{\infty}=\max_{i=1}^n|x_i|.\]
+The 1-norm is also called Manhattan norm (曼哈頓範數); the 2-norm is also called Euclidean norm (歐幾里德範數).
+\subsubsection{Banach space (巴拿赫空間)}
+A Banach space is a normed vector space $(X,\|{\cdot }\|)$ with induced metric $d$
+\subsubsection{Projection (投影)}
+A (vector) projection $\proj_UP$ onto a subset $U$ of a vector space $V$ is a linear operator $P\colon V\to U$ such that $P^2=P$,  called idempotency (冪等性). For a normed space, the norm of a project is called a scalar projection and denoted as $\comp_UP$.
+\[d(x,y)=\|x-y\|,\quad \forall x,y\in X\]
+that is a Complete metric space (aka Cauchy space).
+\subsubsection{Unit vector (單位向量) or normalized vector}
+A unit vector or a normalized vector in a normed vector space is a vector of norm 1, denoted by a lowercase letter with a circumflex or hat, as in $\hat{\mathbf{v}}$ (pronounced "v-hat"). The unit vector or normalized vector $\hat{\mathbf{u}}$ of a nonzero vector $\mathbf{u}$ in a normed vector space equipped with a norm $\|\cdot\|$ is defined as:
+\[\hat{\mathbf{u}}=\frac{\mathbf{u}}{\|\mathbf{u}\|}.\]
+\subsection{Inner product space and orthogonality}
 \subsubsection{Inner product space (內積空間)}
 A bar over a scalar denotes the complex conjugate of it. An inner product space is a vector space $V$ over the real or complex field $F$ together with an inner product $\langle \cdot ,\cdot \rangle$ (also denoted $(\cdot,\cdot)$), that is, a map
 \[\langle \cdot ,\cdot \rangle \colon V\times V\to F\]
@@ -497,9 +497,6 @@ The inner product space over $\bbC$ is also called unitary space.
 \subsubsection{Orthonormal basis (正交基)}
 An orthonormal basis for an inner product space $V$ with finite dimension is a basis for $V$ such that for $e,f$ in it:
 \[\langle e,f \rangle = \begin{cases}1, & \text{if } e=f,\\0, & \text{if } e\neq f.\end{cases}\]
-\subsubsection{Balanced set (平衡集), circled set, or disk set}
-Let $X$ be a vector space over a field $\mathbb{K}$ with an absolute value function $|\cdot |$. A subset $S$ of $X$ is called a balanced set or balanced if:
-\[\forall a\in\mathbb{K}\text{ s.t. }|a|\leq 1\colon aS\subseteq S.\]
 \subsubsection{Orthogonal complement (正交補)}
 An orthogonal complement of a subspace $W$ of a vector space $V$ equipped with a bilinear form $B$ is the set $W^{\perp }$ of all vectors in $V$ that are orthogonal to every vector in $W$, of which $v\in V$ is orthogonal to $w\in V$ if and only if $B(v,w)=0$.
 \subsubsection{Orthographic projection (正射影)}
@@ -596,7 +593,7 @@ where $\mb{i}=(1,0,0)$, $\mb{j}=(0,1,0)$, $\mb{k}=(0,0,1)$.
 \[(\mathbf{A}\times\mathbf{B})\times\mathbf{C}=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{B}\cdot\mathbf{C})\mathbf{A}.\]
 \subsubsection{Scalar triple product}
 \[[\mb{a},\mb{b},\mb{c}]=\det(\mb{a},\mb{b},\mb{c})=\mb{a}\cdot(\mb{b}\times\mb{c})\]
-\sssc{Lami's theorem (拉密定理)}
+\subsubsection{Lami's theorem (拉密定理)}
 Let $u,v,w\in\bbR^3$ be three nonzero vectors such that $u+v+w=0$. Then they are coplanar, and let $\alpha,\beta,\gamma$ be the angle directly opposite to the vectors, they can form a triangle by connecting head to end, and
 \[\frac{\sin\alpha}{|u|}=\frac{\sin\beta}{|v|}=\frac{\sin\gamma}{|w|}\]
 \section{Matrix (矩陣)}
@@ -727,7 +724,7 @@ Elementary row operations include:
 \item Row interchange/swap/switch (交換): Interchanging two rows $i,j$, denoted as $R_i\leftrightarrow R_j$.
 \eit
 If one matrix can be transformed to another through a sequence of elementary row operations, the two matrices are called row-equivalent.
-\sssc{Elementary column operations}
+\subsubsection{Elementary column operations}
 Elementary column operations are defined the same as row replaced with column and $R$ replaced with $C$.
 
 If one matrix can be transformed to another through a sequence of elementary column operations, the two matrices are called column-equivalent.
@@ -808,7 +805,7 @@ For two matrices $X\in\bbC^{p\times q},Y\in\bbC^{q\times r}$,
 \[(XY)^{*}=Y^{*}X^{*}\]
 For an index set of matrices $\mathbf{A}\colon[1,n]\cap\bbN\to\bbC^{\bbN\times\bbN};\;i\mapsto\mathbf{A}(i)$ such that $\mathbf{A}(i)\mathbf{A}(i+1)$ is defined for all $i\in[1,n)\cap\bbN$,
 \[\qty(\prod_{i=1}^n\mathbf{A}(i))^*=\prod_{i=1}^n\qty(\mathbf{A}(n-i+1))^*\]
-\ssc{Inverse}
+\subsection{Inverse}
 \subsubsection{Inverse (反方陣、逆方陣、反矩陣或逆矩陣), multiplicative inverse (乘法反方陣), or reciprocal}
 The inverse of an $n\times n$ matrix $\mathbf{A}$ is an $n\times n$ matrix $\mathbf{A}^{-1}$ such that:
 \[\mathbf{A}\mathbf{A}^{-1}=\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}\]
@@ -933,7 +930,7 @@ For $i>j$,
 \eit
 Thus $(AB)_{ij}=0$.
 \epr
-\sssc{Triangular square matrix determinant}
+\subsubsection{Triangular square matrix determinant}
 The determinant of a diagonal matrix, an upper triangular square matrix, or a lower triangular square matrix equals the product of its diagonal entries.
 \bpr
 Expand over a row or column with only one nonzero entry.
@@ -943,8 +940,8 @@ A Vandermonde matrix $\mathbf{V}$ is:
 \[V_{i,j}=\alpha_i^{\pht{i}j-1}\]
 An $n\times n$ Vandermonde matrix $\mathbf{V}$ satisfies:
 \[\det(V)=\prod _{1\leq i<j\leq n}(\alpha _{j}-\alpha _{i})\]
-\ssc{Matrix representation of linear map}
-\sssc{Linear map and matrix are isomorphic in finite-dimensional vector spaces with chosen ordered basis}
+\subsection{Matrix representation of linear map}
+\subsubsection{Linear map and matrix are isomorphic in finite-dimensional vector spaces with chosen ordered basis}
 Let $V,W$ be finite-dimensional vector spaces of dimensions $m,n$ over a field $F$. Then, $L(V,W)$ and $F^{n\times m}$ are isomorphic.
 
 Moreover, given arbitrary chosen ordered bases $B=(v_1,\ldots,v_m)$ for $V$ and $C=(w_1,\ldots,w_n)$ for $W$, for any $T\in L(V,W)$, each $T(v_j)$ can be represented as
@@ -976,21 +973,21 @@ $f$ is injective: If $f(S)=f(T)$, since $a_{ij}$ are unique, $S(v_j)=T(v_j)$ for
 $f^{-1}$ as constructed is the inverse of $f$: Every $v\in V$ has a unique $[v]_B$, so $f^{-1}(A)$ is well-defined for all $A\in F^{n\times m}$. By construction, $f(f(^{-1})(A))=A$. Thus $f$ is surjective and $f^{-1}$ is the inverse of $f$.
 \epr
 $f(T)$ is called the matrix representation of $T$ with respect to $B\to C$ or $B\to C$-matrix of $T$ denoted $[T]_{B\to C}$. If $T$ is a linear operator and $B=C$, $f(T)$ is called the matrix representation of $T$ with respect to $C$ or $C$-matrix of $T$ and denoted $[T]_C$. If $B,C$ are standard bases, $f(T)$ is called the standard matrix of $T$.
-\sssc{Coordinate transformation}
+\subsubsection{Coordinate transformation}
 \[[T]_{A\to C}=[T]_{B\to C}\Phi_{A\to B}\]
 \bpr
 \[[v]_{B}=\Phi_{A\to B}[v]_{A}\]
 For all $v\in V$,
 \[[T(v)]_C=[T]_{A\to C}[v]_A=[T]_{B\to C}[v]_B=[T]_{B\to C}\Phi_{A\to B}[v]_A\]
 \epr
-\sssc{Composition of linear map}
+\subsubsection{Composition of linear map}
 For two linear maps $S\colon U\to V,T\colon V\to W$, let
 \[A=[S]_{\calA\to\calB},B=[T]_{\calB\to\calC}\]
 for any bases $\calA,\calB,\calC$, then
 \[BA=[T\circ S]_{\calA\to\calC}\]
-\sssc{Inverse as linear map is inverse as matrix}
+\subsubsection{Inverse as linear map is inverse as matrix}
 A linear map $T$ between two finite-dimensional vector spaces is bijective iff its $\calB\to\calC$-matrix $A$ is injective for any bases $\calB,\calC$, in which case the $\calC,\calB$-matrix of $T^{-1}$ is $A^{-1}$.
-\sssc{Transpose as linear map is transpose as matrix}
+\subsubsection{Transpose as linear map is transpose as matrix}
 For a linear map $T$ between two finite-dimensional vector spaces with $\calB\to\calC$-matrix $A$ for any bases $\calB,\calC$, let $\calB^*,\calC^*$ be $\calB,\calC$ with all elements taken dual, then the $\calC^*,\calB^*$-matrix of the transpose (aka dual map or adjoint) $^tT$ is $A^{\top}$.
 \subsection{System of Linear Equations (線性方程組)}
 \subsubsection{System of equations (方程組)}
@@ -1192,7 +1189,7 @@ This proves that any vector \(\mathbf{u}\) that is a solution of \(\mathbf{Ax} =
 
 Hence, the column space of \(\mathbf{X}\) is the null space of \(\mathbf{A}\). Therefore, the nullity of \(\mathbf{A}\) is \(n - r\). Since \(r\) is the rank of \(\mathbf{A}\), it follows that \(\text{rank}(\mathbf{A}) + \ker(\mathbf{A}) = n\).
 \end{proof}
-\sssc{Kernel extension theorem}
+\subsubsection{Kernel extension theorem}
 For a linear map $T\colon U\to V$,
 \[\dim(\im(T))+\dim(\ker(T))=\dim(U)\]
 \bpr
@@ -1204,7 +1201,7 @@ For any $m\times n$ matrix $\mathbf{A}$:
 \bpr
 Apply rank-nullity theorem on $A^{\top}$.
 \epr
-\sssc{Linear map is injective iff null space is zero space}
+\subsubsection{Linear map is injective iff null space is zero space}
 A linear map $T\colon V\to W$ is injective iff its null space is $\{0_V\}$.
 \bpr
 Only if:
@@ -1265,7 +1262,7 @@ Counterexample for left kernel:
 \[B=\begin{bmatrix}1&0\\1&0\end{bmatrix}\]
 $B$ is obtained by adding row 1 of $A$ to row 2, but $\ker(A^\top)=\Span\qty{\begin{bmatrix}0\\1\end{bmatrix}}$ and $\ker(B^\top)=\Span\qty{\begin{bmatrix}1\\-1\end{bmatrix}}$ are different.
 \epr
-\sssc{Nonzero row of reduced row echelon form is basis of row space}
+\subsubsection{Nonzero row of reduced row echelon form is basis of row space}
 The nonzero rows of the reduced row echelon form $R$ of a matrix $A$ constitute a basis for the row space of $A$.
 \bpr
 The nonzero rows of $R$ are clearly linaerly independent since their leading entries are the only nonzero entry in the column. And clearly they are also spainng set of $\Row(R)=\Row(A)$.
@@ -1446,7 +1443,7 @@ The system $Ax=b$ can be rewritten as $LUx=Pb$. Solve it using the LU decomposit
 Let $T\colon V\to V$ be a linear operator over an $n$-dimensional vector space $V$ over a field $F$. A nonzero vector $v\in V$ such that
 \[\exists\lambda\in F\colon T(v)=\lambda v\]
 is called an eigenvector or characteristic vector of $T$, and $\lambda$ is called the corresponding eigenvalue, characteristic value, or characteristic root of $v$.
-\sssc{Eigenspace}
+\subsubsection{Eigenspace}
 For an eigenvalue $\lambda$, the set of solution $v\in V$ of
 \[T(v)-\lambda v=0\]
 is called the eigenspace of $T$ corresponding to the eigenvalue $\lambda$.
@@ -1454,9 +1451,9 @@ is called the eigenspace of $T$ corresponding to the eigenvalue $\lambda$.
 Let $A\in F^{n\times n}$ be the $\calB\to\calC$-matrix of $T$ for any bases $\calB,\calC$. The equation is
 \[(A-\lambda I_n)[v]_B=0\]
 The eigenspace with respect to $\calB$ is the null space of $A-\lambda_n$.
-\sssc{Geometric multiplicity (GM)}
+\subsubsection{Geometric multiplicity (GM)}
 The geometric multiplicity (GM) of an eigenvalue is the dimension of the eigenspace corresponding to it, which is at least 1 by the definition of eigenvalue.
-\sssc{Basic properties}
+\subsubsection{Basic properties}
 \bit
 \item $v$ is an eigenvector implies $av$ is an eigenvector corresponding to the same eigenvalue for any nonzero scalar $a\in F$. Thus, the dimenstion of an eigenspace is at least 1.
 \bpr
@@ -1496,20 +1493,20 @@ Thus the system
 \[(\lambda I-A)v=0\]
 is dependent. Thus there exists nonzero solution of it.
 \epr
-\sssc{Algebraic multiplicity (AM)}
+\subsubsection{Algebraic multiplicity (AM)}
 The multiplicity or algebraic multiplicity (AM) of an eigenvalue is its multiplicity as a root of the characteristic equation.
 
 Since the characteristic polynomial has degree $n$, the sum of the algebraic multiplicities of eigenvalues is less than or equal to $n$.
-\sssc{Triangular matrix}
+\subsubsection{Triangular matrix}
 The eigenvalues of an upper or lower triangular matrix are its diagonal entries. Moreover, the multiplicity of an eigenvalue is the number of occurrences of it in the diagonal entries.
 \bpr
 For an triangular matrix $A$,
 \[\det(\lambda I_n-A)=\prod_{j=1}^n(\lambda-a_{jj})\]
 \epr
-\sssc{Similar matrix}
+\subsubsection{Similar matrix}
 Two square matrices $A$ and $B$ are called similar iff there exists invertible matrix $P$ such that
 \[B=P^{-1}AP\]
-\sssc{Eigenvalue of similar matrix}
+\subsubsection{Eigenvalue of similar matrix}
 Let $A$ and $B=P^{-1}AP$ be similar. Then they have the same characteristic polynomial.
 \bpr
 \[\ba
@@ -1559,11 +1556,11 @@ If:
 For a square matrix $A$ and its characteristic polynomial $p_A$, the Cayley–Hamilton theorem states that:
 \[p_A(A)=0\]
 \subsection{Diagonalization (對角化)}
-\sssc{Diagonalization}
+\subsubsection{Diagonalization}
 An $n\times n$ matrix $A$ is called diagonalizable iff there exists an $n\times n$ diagonal matrix $D$ and $n\times n$ invertible matrix $P$ such that:
 \[A=PDP^{-1}\]
 The diagonalization of $A$ is that equation or the process of finding $D$.
-\sssc{Diagonalization theorem}
+\subsubsection{Diagonalization theorem}
 An $n\times n$ matrix $A$ is diagonalizable iff there exists $n$ linearly independent eigenvectors $(v_1,\ldots,v_n)$, which is implied by but does not imply that $A$ has $n$ distinct eigenvalue.
 \bpr
 If:
@@ -1589,13 +1586,13 @@ then the $i$th column of $P$ is an eigenvector of $A$ corresponding to $d_{ii}$,
 The $i$th column of $P$ is $Pe_i$.
 \[AP{-1}e_i=PDe_i=d_{ii}Pe_i\]
 \epr
-\sssc{Algorithm for matrix diagonalization}
+\subsubsection{Algorithm for matrix diagonalization}
 To construct the diagonalization of a diagonalizable $n\times n$ matrix $A$, solve its characteristic equation to obtain its eigenvalues, for each eigenvalue $\lambda_i$ of $A$, solve
 \[(A-\lambda_iI_n)v=0\]
 to obtain a basis $\calB_i$ of the eigenspace corresponding to $\lambda_i$, for each vector $v$ in $\calB_i$, take an undecided column $j$ of $P$ and assign $v$ to it, and assign $\lambda_i$ to $d_{jj}$. After the iteration, every column of $P$ is decided, and we obtain $P$ and $D$ such that
 \[A=PDP^{-1}\]
 This process and form is called eigendecomposition (also known as eigenvalue decomposition or EVD).
-\sssc{Exponentiation of diagonalizable matrix}
+\subsubsection{Exponentiation of diagonalizable matrix}
 If $D$ is a $n\times n$ diagonal matrix, $P$ is an $n\times n$ invertible matrix, and
 \[A=PDP^{-1}\]
 then
