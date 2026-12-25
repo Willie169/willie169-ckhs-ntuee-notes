@@ -113,45 +113,28 @@ $x^3=px+q$的判別式為：
 x&=e^{\frac{i2\pi k}{3}}\sqrt[3]{\frac{q}{2}+\sqrt{\frac{q^2}{4}-\frac{p^3}{27}}}+e^{-\frac{i2\pi k}{3}}\sqrt[3]{\frac{q}{2}-\sqrt{\frac{q^2}{4}-\frac{p^3}{27}}},\quad k=0,1,2\\
 &=e^{\frac{i2\pi k}{3}}\sqrt[3]{\frac{q}{2}+\sqrt{\frac{-\Delta}{108}}}+e^{-\frac{i2\pi k}{3}}\sqrt[3]{\frac{q}{2}-\sqrt{\frac{-\Delta}{108}}},\quad k=0,1,2
 \eam
-\subsection{單變數實多項式函數的導函數}
-\[\frac{\mathrm{d}}{\mathrm{d}x}x^n = n \cdot x^{n-1}\]
-\begin{proof}
-\bma
-\frac{\mathrm{d}}{\mathrm{d}x}x^n &= \lim_{\Delta x \to 0} \frac{(x + \Delta x)^n - x^n}{\Delta x}\\
-&= \lim_{\Delta x \to 0}\frac{\qty(\sum_{k=0}^{n} \binom{n}{k} x^{n-k} (\Delta x)^k) - x^n}{\Delta x}\\
-&= \lim_{\Delta x \to 0}\frac{\sum_{k=1}^{n} \binom{n}{k} x^{n-k} (\Delta x)^k}{\Delta x}\\
-&= \lim_{\Delta x \to 0}\sum_{k=1}^{n} \binom{n}{k} x^{n-k} (\Delta x)^{k-1}\\
-&= n x^{n-1}
-\eam
-\end{proof}
-\subsection{多項式插值法（Polynomial Interpolation）}
-給定：
-\[A=\{a_k\mid k\in\mathbb{N}_0\land k\leq n\}\subseteq\mathbb{R}\text{\ s.t.\ }\forall i\neq j\colon a_i\neq a_j,\]
-\[B=\{b_k\mid k\in\mathbb{N}_0\land k\leq n\}\subseteq\mathbb{R},\]
-多項式插值法指找​​到一個次數最多為 $n$ 的多項式 $p(x)$ 使得：
-\[\forall k\in\mathbb{N}_0\land k\leq n\colon p(a_k)=b_k\]
-的方法。
-\subsubsection{牛頓插值法（Newton's Polynomial）}
-定義差商（divided difference）：
-\[\begin{cases}
-f[a_i]=b_i,\quad& i\in\mathbb{N}_0\land i\leq n,\\
-f[a_i,a_{i+1}]=\frac{f[a_{i+1}]-f[a_i]}{a_{i+1}-a_i},\quad& i\in\mathbb{N}_0\land i\leq n-1,\\
-f[(a_i)_{i=j}^k]=\frac{f[(a_i)_{i=i+1}^k]-f[(a_i)_{i=j}^{k-1}]}{a_k-a_j},\quad j<k\leq n\land j,k\in\mathbb{N}_0.
-\end{cases}\]
-則：
+\subsection{Polynomial Interpolation}
+\subsubsection{Polynomial Interpolation}
+Given $n+1$ points $\{(a_k,b_k)\}_{k=0}^n$ where $a_k$ are distinct, we want to find a polynomial $p(x)$ of degree $n$ such that for all $k$
+\[p(a_k)=b_k\]
+\subsubsection{Newton's interpolating polynomial}
+Define divided differences:
+\[f[a_i]=b_i\]
+\[f[a_i,a_{i+1}]=\frac{f[a_{i+1}]-f[a_i]}{a_{i+1}-a_i}\]
+\[f[(a_i)_{i=j}^k]=\frac{f[(a_i)_{i=i+1}^k]-f[(a_i)_{i=j}^{k-1}]}{a_k-a_j}\]
+Then
 \[p(x)=\sum_{k=0}^nf[(a_i)_{i=0}^k]\prod_{i=0}^{k-1}(x-a_i).\]
-\subsubsection{拉格朗日插值法（Lagrange Polynomial）}
-\textbf{標準形式}：
-定義基函數（base function）：
-\[\ell_k(x)=\prod_{a\in A\setminus\{a_k\}}\frac{x-a}{a_k-a}\]
-則：
-\[p(x)=\sum_{k=0}^nb_k\ell_k(x).\]
-\textbf{重心形式（Barycentric form）}：
-定意權重（weight）：
+\subsubsection{Lagrange interpolating polynomial}
+Define base functions:
+\[\ell_k(x)=\prod_{\substack{j=0\\j\ne k}}^n\frac{x-a_j}{a_k-a_j}\]
+Then
+\[p(x)=\sum_{k=0}^nb_k\ell_k(x)\]
+\subsubsection{Lagrange interpolating polynomial - barycentric form}
+Define weights:
 \[w_k=\prod_{a_i\in A\setminus\{a_k\}}\frac{1}{a_k-a_i}\]
-則：
+Then
 \[p(x)=\begin{cases}
-\frac{\sum_{k=0}^n\frac{b_kw_k}{x-a_k}}{\sum_{k=0}^n\frac{w_k}{x-a_k}},\quad& x\notin A.\\
-b_k,\quad x=a_k\in A.
+\frac{\sum_{k=0}^n\frac{b_kw_k}{x-a_k}}{\sum_{k=0}^n\frac{w_k}{x-a_k}},\quad&\nexists k\colon a_k=x\\
+b_k,\quad&x=a_k.
 \end{cases}\]
 \end{document}
