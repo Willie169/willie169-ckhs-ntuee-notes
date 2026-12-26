@@ -412,10 +412,10 @@ where the $\infty$-norm is
 The 1-norm is also called Manhattan norm (曼哈頓範數); the 2-norm is also called Euclidean norm (歐幾里德範數).
 \subsubsection{Banach space (巴拿赫空間)}
 A Banach space is a normed vector space $(X,\|{\cdot }\|)$ with induced metric $d$
-\subsubsection{Projection (投影)}
-A (vector) projection $\proj_UP$ onto a subset $U$ of a vector space $V$ is a linear operator $P\colon V\to U$ such that $P^2=P$,  called idempotency (冪等性). For a normed space, the norm of a project is called a scalar projection and denoted as $\comp_UP$.
 \[d(x,y)=\|x-y\|,\quad \forall x,y\in X\]
-that is a Complete metric space (aka Cauchy space).
+that is a complete metric space (aka Cauchy space).
+\subsubsection{Projection (投影)}
+A (vector) projection $\proj_UP$ onto a subset $U$ of a vector space $V$ is a linear operator $P\colon V\to U$ such that $P^2=P$, called idempotency (冪等性). For a normed space, the norm of a project is called a scalar projection and denoted as $\comp_UP$.
 \subsubsection{Unit vector (單位向量) or normalized vector}
 A unit vector or a normalized vector in a normed vector space is a vector of norm 1, denoted by a lowercase letter with a circumflex or hat, as in $\hat{\mathbf{v}}$ (pronounced "v-hat"). The unit vector or normalized vector $\hat{\mathbf{u}}$ of a nonzero vector $\mathbf{u}$ in a normed vector space equipped with a norm $\|\cdot\|$ is defined as:
 \[\hat{\mathbf{u}}=\frac{\mathbf{u}}{\|\mathbf{u}\|}.\]
@@ -483,18 +483,18 @@ We will assume this norm.
 The inner product space over $\bbC$ is also called unitary space.
 \subsubsection{Orthogonal (正交) vectors}
 Two vectors are orthogonal iff their inner product is zero.
-\sssc{Norm of sum}
+\sssc{Squared norm of sum}
 \[\norm{u+v}^2=\norm{u}^2+\norm{v}^2+2\Re(\langle u,v\rangle)\]
 \bpr
 \[\ba
 \norm{u+v}^2
 &=\langle u+v,u+v\rangle\\
-&=\langle u,u+v\rangle+\langle v,u+v\rangle\\
+&=\Re(\langle u,u+v\rangle)+\Re(\langle v,u+v\rangle)\\
 &=\Re(\langle u+v,u\rangle)+\Re(\langle u+v,v\rangle)\\
 &=\langle u,u\rangle+\langle v,v\rangle+2\Re(\langle u,v\rangle)
 \ea\]
 \epr
-\sssc{Norm of difference}
+\sssc{Squared norm of difference}
 \[\norm{u-v}^2=\norm{u}^2+\norm{v}^2-2\Re(\langle u,v\rangle)\]
 \bpr
 \[\ba
@@ -514,18 +514,114 @@ if $u$ and $v$ are orthogonal.
 For a real inner product space $V$ with induced norm $\|\cdot\|$,
 \[\norm{u+v}^2=\norm{u}^2+\norm{v}^2\]
 iff $u$ and $v$ are orthogonal.
-\subsubsection{Orthogonal basis}
-A basis such that every two distinct vectors in it are orthogonal.
+\sssc{Orthogonal set}
+A set of vectors where every pair of two distinct elements is orthogonal.
+\sssc{Orthonormal set}
+An orthonormal set where each element has a norm of 1.
+\sssc{Normalization}
+An orthogonal set can be normalized to a unique orthonormal set by dividing every element by its norm.
+\subsubsection{Orthogonal basis or complete orthogonal set}
+A basis that is an orthogonal set.
 \subsubsection{Orthonormal basis}
-An orthogonal basis such that every vector in it has a norm of one.
-\subsubsection{Orthogonal complement (正交補)}
+A basis that is an orthonormal set.
+\subsubsection{Orthogonal complement}
 An orthogonal complement of a subspace $W$ of an inner product space $V$ is the set $W^{\perp}$ of all vectors in $V$ that are orthogonal to every vector in $W$.
-\subsubsection{Orthographic projection (正射影)}
-An orthographic on a subset $U$ of a vector space $V$ is a projection $P\colon V\to U$  such that 
-\[\forall v\in V\colon v-P(v)\in U^*\]
-where $U^*$ is the orthogonal complement of \( U \).
-\sssc{}
-
+\subsubsection{Orthographic or orthogonal projection (正射影) on subspace}
+An orthographic or orthogonal projection $\proj_U$ on a subspace $U$ of a vector space $V$ is a projection $\proj_U\colon V\to U$ such that for all $v\in V$,
+\[v-\proj_U(v)\in U^{\perp}\]
+where $U^{\perp}$ is the orthogonal complement of $U$.
+\subsubsection{Orthographic or orthogonal projection on vector}
+An orthographic or orthogonal projection $\proj_u$ on a vector $u$ in a vector space $V$ over field $F$ is the orthographic projection $\proj_U$ on the subspace $U$ defined as:
+\[U=\{au\colon a\in F\}\]
+\sssc{Closed form of orthogonal projection on a vector}
+For any nonzero vector $u$,
+\[\proj_u(v)=\frac{\langle v,u\rangle}{\norm{u}^2}u\]
+\bpr
+Let
+\[\proj_u(v)=au\]
+By definition
+\[v-au\in U^{\perp}\]
+that is,
+\[\langle v-au,u\rangle=0=\langle v,u\rangle-a\norm{u}^2\]
+\[a=\frac{\langle v,u\rangle}{\norm{u}^2}\]
+\epr
+\sssc{Cauchy–Schwarz Inequality or Cauchy Inequality}
+\[\abs{\langle u,v\rangle}\le\norm{u}\norm{v}\]
+Moreover,
+\[\abs{\langle u,v\rangle}=\norm{u}\norm{v}\]
+iff $u,v$ are linearly dependent.
+\bpr
+Assume $v\ne 0$.
+\[a=\frac{\langle u,v\rangle}{\norm{v}^2}\]
+that is
+\[av=\proj_v(u)\]
+\[\norm{u-av}^2\ge0\]
+\[\ba
+\norm{u-av}^2
+&=\Re(\langle u,u-av\rangle)-\Re(\langle av,u-av\rangle)\\
+&=\Re(\langle u-av,u\rangle)-\Re(\langle u-av,av\rangle)\\
+&=\norm{u}^2-\Re(\langle av,u\rangle)-\Re(\langle u,av\rangle)+\langle av,av\rangle\\
+&=\norm{u}^2-\langle av,u\rangle-\langle u,av\rangle+a\langle v,av\rangle\\
+&=\norm{u}^2-a\langle v,u\rangle-\ol{\langle av,u\rangle}+a\ol{\langle av,v\rangle}\\
+&=\norm{u}^2-a\langle v,u\rangle-\ol{a}\ol{\langle v,u\rangle}+a\ol{a}\langle v,v\rangle\\
+&=\norm{u}^2-a\ol{\langle u,v\rangle}-\ol{a}\langle u,v\rangle+\abs{a}^2\norm{v}^2\\
+&=\norm{u}^2-\frac{\langle u,v\rangle^2}{\norm{v}^2}\\
+&\ge0
+\ea\]
+\[\norm{u}^2\ge\frac{\langle u,v\rangle^2}{\norm{v}^2}\]
+\[\abs{\langle u,v\rangle}\le\norm{u}\norm{v}\]
+Equality holds iff
+\[u=av\]
+\epr
+\sssc{Triangular inequality}
+\[\norm{u+v}\le\norm{u}+\norm{v}\]
+Moreover,
+\[\norm{u+v}=\norm{u}+\norm{v}\]
+iff $u=cv$ for some nonnegative real number $c$ or one of them is zero.
+\[\norm{u-v}\le\norm{u}+\norm{v}\]
+Moreover,
+\[\norm{u-v}=\norm{u}+\norm{v}\]
+iff $u=cv$ for some nonpositive real number $c$ or one of them is zero.
+\bpr
+Use Cauchy–Schwarz Inequality.
+\[\ba
+\norm{u+v}^2
+&=\norm{u}^2+\norm{v}^2+2\Re(\langle u,v\rangle)\\
+&\le\norm{u}^2+\norm{v}^2+2\abs{\langle u,v\rangle}\\
+&\le\norm{u}^2+\norm{v}^2+2\norm{u}\norm{v}\\
+&=(\norm{u}+\norm{v})^2
+\ea\]
+Equality:
+\[u=cv\]
+\[\ba
+\norm{u}
+&=\sqrt{\langle cv,cv\rangle}\\
+&=\sqrt{c\langle v,cv\rangle}\\
+&=\sqrt{c\ol{\langle cv,v\rangle}}\\
+&=\sqrt{c^2\ol{\langle v,v\rangle}}\\
+&=\abs{c}\norm{v}
+\ea\]
+\[\ba
+\norm{u+v}
+&=\sqrt{\langle (c+1)v,(c+1)v\rangle}\\
+&=\sqrt{(c+1)\langle v,(c+1)v\rangle}\\
+&=\sqrt{(c+1)\ol{\langle (c+1)v,v\rangle}}\\
+&=\sqrt{(c+1)^2\ol{\langle v,v\rangle}}\\
+&=\abs{c+1}\norm{v}
+\ea\]
+\[\abs{c}+1=\abs{c+1}\]
+iff $c\in\bbR_{\ge0}$.
+\[\ba
+\norm{u-v}
+&=\sqrt{\langle (1-c)v,(1-c)v\rangle}\\
+&=\sqrt{(1-c)\langle v,(1-c)v\rangle}\\
+&=\sqrt{(1-c)\ol{\langle (1-c)v,v\rangle}}\\
+&=\sqrt{(1-c)^2\ol{\langle v,v\rangle}}\\
+&=\abs{1-c}\norm{v}
+\ea\]
+\[\abs{c}+1=\abs{1-c}\]
+iff $c\in\bbR_{\le0}$.
+\epr
 \subsubsection{Hilbert space (希爾伯特空間)}
 A Hilbert space is a real or complex inner product space that is also a complete metric space with respect to the distance function induced by the inner product.
 \subsubsection{Gram matrix, Gramian matrix, or Gramian}
