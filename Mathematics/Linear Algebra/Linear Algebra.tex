@@ -30,12 +30,9 @@ where $(c_1,\ldots,c_n)$ is a series of scalars in $F$ called coefficients.
 \subsubsection{Division}
 For nonzero vector $a$ and vector $b$ in a vector space such that for some scalar $s$, $sa=b$, $\frac{b}{a}\coloneq s$.
 \subsubsection{Linear subspace, vector subspace, or subspace}
-A linear subspace of a vector space $V$ over field $F$ is a nonempty subset $W\subseteq V$ that is
-\bit
-\item closed under vector addition: $u,v\in W\implies u+v\in W$ and
-\item closed under scalar multiplication: $c\in F,u\in W\implies cu\in W$.
-\eit
-Nonempty and closed under scalar multiplication implies contains the zero vector, and thus $W$ is a vector space.
+A linear subspace of a vector space $V$ over field $F$ is a nonempty subset $W\subseteq V$ that is closed under linear combination:
+\[\forall u,v\in W,a,b\in F\colon au+bv\in W\]
+Since it's nonempty, taking $a=b=0$ shows that it contains the zero vector, and thus $W$ is a vector space.
 
 A subspace that contains only zero vector is called zero subspace, and a subspace that is not a zero subspace is called a nonzero subspace.
 \subsubsection{Linear span, linear hull, or span}
@@ -592,13 +589,42 @@ A basis that is an orthogonal set.
 \subsubsection{Orthonormal basis}
 A basis that is an orthonormal set.
 \subsubsection{Orthogonal complement}
-An orthogonal complement of a subspace $W$ of an inner product space $V$ is the set $W^{\perp}$ of all vectors in $V$ that are orthogonal to every vector in $W$.
-\subsubsection{Orthographic or orthogonal projection (正射影) on subspace}
-An orthographic or orthogonal projection $\proj_U$ on a subspace $U$ of a vector space $V$ is a projection $\proj_U\colon V\to U$ such that for all $v\in V$,
+An orthogonal complement of a subset $W$ of an inner product space $V$ is the set $W^{\perp}$ of all vectors in $V$ that are orthogonal to every vector in $W$, that is,
+\[W^{\perp}=\Bqty{v\in V\colon\forall w\in W\colon\aqty{v,w}=0}\]
+\sssc{Orthogonal complement is a subspace}
+An orthogonal complement of a subset is a subspace.
+\bpr
+It is nonempty and contains zero vector since for each $w\in W$,
+\[\aqty{0,w}=0\]
+For any $u,v\in W^{\perp}$ and $a,b\in F$, by definition, for each $w\in W$,
+\[\aqty{u,w}=\aqty{v,w}=0\]
+\[\aqty{au+bv,w}=a\aqty{u,w}+b\aqty{v,w}=a0+b0=0\]
+Thus,
+\[au+bv\in W^{\perp}\]
+\epr
+\sssc{Orthogonal complement of a set equals that of its span}
+For a subset $S$,
+\[S^{\perp}=\span(S)^{\perp}\]
+\bpr
+Prove that $S^{\perp}\supseteq\span(S)^{\perp}$.
+
+Since $S\subseteq\span(S)$, any vector orthogonal to every element in $\span(S)$ must also be orthogonal to every element of $S$.
+
+Prove that $S^{\perp}\subseteq\span(S)^{\perp}$.
+
+Suppose $v\in S^{\perp}$. Then, for every $s\in S$,
+\[\aqty{v,s}=0\]
+Every element $w\in \span(S)$ is a finite linear combination
+\[w=\sum_{i\in I}a_is_i\]
+By conjugate linearity in the second argument,
+\[\aqty{v,w}=\sum_{i\in I}\ol{a_i}\aqty{v,s_i}=0\]
+\epr
+\subsubsection{Orthogonal projection (正射影) on subspace}
+An orthogonal projection $\proj_U$ on a subspace $U$ of a vector space $V$ is a projection $\proj_U\colon V\to U$ such that for all $v\in V$,
 \[v-\proj_U(v)\in U^{\perp}\]
 where $U^{\perp}$ is the orthogonal complement of $U$.
-\subsubsection{Orthographic or orthogonal projection on vector}
-An orthographic or orthogonal projection $\proj_u$ on a vector $u$ in a vector space $V$ over field $F$ is the orthographic projection $\proj_U$ on the subspace $U$ defined as:
+\subsubsection{Orthogonal projection on vector}
+An orthogonal projection $\proj_u$ on a vector $u$ in a vector space $V$ over field $F$ is the orthogonal projection $\proj_U$ on the subspace $U$ defined as:
 \[U=\{au\colon a\in F\}\]
 \sssc{Closed form of orthogonal projection on a vector}
 For any nonzero vector $u$,
