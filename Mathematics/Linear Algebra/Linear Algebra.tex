@@ -706,16 +706,55 @@ For any $v_j$, we have
 \epr
 For infinite basis, this does not guarantee convergence of any kind.
 \sssc{Gram–Schmidt process}
-The Gram–Schmidt process is an algorithm that converts a linearly independent set of vectors into an orthogonal (or orthonormal) set that spans the same subspace. Suppose we have linearly independent vectors
-\[S=\{v_1,\ldots,v_n\}\]
-We want to construct an orthogonal set
-\[T=\{u_1,\ldots,u_n\}\]
-such that
-\[\span(S)=\span(T)\]
-The algorithm:
-\ben
-\item 
+The Gram–Schmidt process is an algorithm that converts a linearly independent set of vectors into an orthogonal (or orthonormal, with an additional normalization) set that spans the same subspace.
 
+Suppose we have linearly independent vectors
+\[T=\{v_1,\ldots,v_n\}\]
+Define
+\[u_k=v_k-\sum_{j=1}^{k-1}\frac{\langle v_k,u_j\rangle}{\norm{u_j}^2}u_j,\quad k=1,\ldots,n\]
+The set
+\[S=\{u_1,\ldots,u_n\}\]
+is orthogonal, all elements of it are nonzero, and
+\[\span(T)=\span(S)\]
+\bpr
+Define
+\[T_i=\{v_1,\ldots,v_i\}\]
+\[S_i=\{u_1,\ldots,u_i\}\]
+We prove that $S$ is orthogonal.
+
+Use mathematical induction. $S_1$ is trivially orthogonal.
+
+Suppose $S_{k-1}$ is orthogonal, that is,
+\[\langle u_i,u_j\rangle=0,\quad\forall i\ne j,1\le i,j\le k\]
+We want to show that $S_k$ is orthogonal, that is,
+\[\langle u_k,u_i\rangle=0,\quad\forall i<k\]
+\[\ba
+\aqty{u_k,u_i}
+&=\aqty{v_k,u_i}-\aqty{\sum_{j=1}^{k-1}\frac{\langle v_k,u_j\rangle}{\norm{u_j}^2}u_j}\\
+&=\aqty{v_k,u_i}-\sum_{j=1}^{k-1}\frac{\langle v_k,u_j\rangle}{\norm{u_j}^2}\aqty{u_j,u_i}\\
+&=\aqty{v_k,u_i}-\frac{\langle v_k,u_i\rangle}{\norm{u_i}^2}\aqty{u_i,u_i}\\
+&=\aqty{v_k,u_i}-\langle v_k,u_i\rangle\\
+&=0
+\ea\]
+We prove that all elements of $S$ are nonzero, and $\span(T)=\span(S)$.
+
+It holds trivially for $S_1$ and $T_1$.
+
+Suppose it holds for $S_{k-1}$ and $T_{k-1}$.
+\[u_k=v_k-\sum_{j=1}^{k-1}\frac{\langle v_k,u_j\rangle}{\norm{u_j}^2}u_j\]
+Thus,
+\[u_k\in\span(T_k)\]
+And
+\[v_k=u_k+\sum_{j=1}^{k-1}\frac{\langle v_k,u_j\rangle}{\norm{u_j}^2}u_j\]
+Thus,
+\[v_k\in\span(S_k)\]
+Now suppose for contradiction that $u_k=0$. Then
+\[v_k=\sum_{j=1}^{k-1}\frac{\langle v_k,u_j\rangle}{\norm{u_j}^2}u_j\]
+Consequently,
+\[v_k\in\span(T_k)=\span(S_k)=\span(S_{k-1})=\span(T_{k-1})\]
+This contradicts the linear independence of $T_k$. Hence,
+\[u_k\ne0\]
+\epr
 \subsubsection{Hilbert space (希爾伯特空間)}
 A Hilbert space is a real or complex inner product space that is also a complete metric space with respect to the distance function induced by the inner product.
 \subsubsection{Gram matrix, Gramian matrix, or Gramian}
