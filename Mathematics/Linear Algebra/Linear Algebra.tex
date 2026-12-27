@@ -649,7 +649,7 @@ where $U^{\perp}$ is the orthogonal complement of $U$.
 
 The standard matrix (if there is) of $\proj_U$ is denoted $P_U$.
 \sssc{Composition with itself of an orthogonal projection is itself}
-\[\proj_U\circ\proj_U=\proj_U\]
+\[\proj_U\proj_U=\proj_U\]
 \sssc{Closest vector property or best approximation property}
 Let $V$ be an inner product space, $W$ a finite-dimensional subspace of $V$, and $v\in V$. Let $\proj_W$ denote the orthogonal projection onto $W$. Then $\proj_W(v)$ is the unique $\argmin_{w\in W}\norm{v-w}$.
 \bpr
@@ -868,13 +868,19 @@ Given two vectors $u,v$ in an inner product space, the angle $\theta$ between th
 \[\theta=\arccos(|\langle u,w\rangle|).\]
 \subsubsection{Principal angles (主夾角) between two subspaces}
 Given two subspaces $U,W$ of an inner product space with $\dim(U)=k\leq\dim(W)=m$, there exists then a sequence of $k$ angles $0\leq\theta_1\leq\theta_2\leq\ldots\leq\theta_k\leq\frac{\pi}{2}$ called the principal angles between $U$ and $W$, the first one defined as
-\[\theta_1\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\right\}=\angle(u_1\in U,w_1\in W),\]
+\[\ba
+\theta_1&\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\right\}\\
+        &=\angle(u_1\in U,w_1\in W)
+\ea\]
 The vectors $u_1$ and $w_1$ are the corresponding principal vectors.
 
 The other principal angles and vectors are then defined recursively via
-\[\theta_i\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\land \forall j\in\mathbb{N}\land j<i\colon\langle u_i,u_j\rangle=\langle w_i,w_j\rangle=0\right\}=\angle(u_i\in U,w_i\in W).\]
+\[\ba
+\theta_i&\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\land \forall j\in\mathbb{N}\land j<i\colon\langle u_i,u_j\rangle=\langle w_i,w_j\rangle=0\right\}\\
+        &=\angle(u_i\in U,w_i\in W)
+\ea\]
 \subsubsection{Euclidean vector space}
-A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$, equipped with dot product as inner product, that is, in matrix notaion,
+A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$, equipped with dot product as inner product, that is,
 \[\aqty{u,v}=u\cdot v=u^{\top}v\]
 \subsubsection{Euclidean affine space (歐幾里德仿射空間) or Euclidean space (歐幾里得空間)}
 A Euclidean space, also known as Euclidean affine space, is an affine space over $\mathbb{R}$ such that the associated vector space is a Euclidean vector space, and is equipped with the same norm and metric as the associated Euclidean vector space.
@@ -1331,9 +1337,9 @@ for all $v\in V$.
 Moreover, $f^{-1}$, which is a linear map, can be constructed, for any
 \[A=\begin{bmatrix}a_{11}&\cdots&a_{1m}\\\vdots&\ddots&\vdots\\a_{n1}&\cdots&a_{mn}\end{bmatrix}\in F^{n\times m},\]
 as
-\[(f^{-1}(A))(\sum_{j=1}^mx_j[v_j]_B)=\sum_{j=1}^mx_j\sum_{i=1}^na_{ij}[w_i]_C\]
+\[\qty(f^{-1}(A))\qty(\sum_{j=1}^mx_j[v_j]_B)=\sum_{j=1}^mx_j\sum_{i=1}^na_{ij}[w_i]_C\]
 and is such that
-\[A[v]_B=[(f^{-1}(A))(v)]_C\]
+\[A[v]_B=[\qty(f^{-1}(A))(v)]_C\]
 for all $v\in V$.
 
 Consequently, $L(V,W)$ is a vector space of dimension $mn$.
@@ -1360,7 +1366,7 @@ For all $v\in V$,
 For two linear maps $S\colon U\to V,T\colon V\to W$, let
 \[A=[S]^{\calA}_{\calB},B=[T]^{\calB}_{\calC}\]
 for any bases $\calA,\calB,\calC$, then
-\[BA=[T\circ S]^{\calA}_{\calC}\]
+\[BA=[TS]^{\calA}_{\calC}\]
 \subsubsection{Inverse as linear map is inverse as matrix}
 A linear map $T$ between two finite-dimensional vector spaces is bijective iff its $\calB\to\calC$-matrix $A$ is injective for any bases $\calB,\calC$, in which case the $\calC,\calB$-matrix of $T^{-1}$ is $A^{-1}$.
 \subsubsection{Transpose as linear map is transpose as matrix}
@@ -1482,14 +1488,8 @@ Given the reduced row echelon form of the augmented matrix of a linear system, i
 The four fundamental subspaces of a matrix are the row space, column space, null space, and left null space.
 \subsubsection{Column space}
 The column space of $A\in F^{m\times n}$, denoted as \(\operatorname{Col}(A)\) or $\mathrm{\mathbf{C}}(A)$, is defined as the span of the set of column vectors of $A$, which is a subspace of $F^m$.
-
-If $A$ is the $\calB\to\calC$-matrix of a linear map $T\colon V\to W$ for any bases $\calB,\calC$, then $[T(V)]_{\calC}$ is $\Col(A)$.
-
-Suppose $A\in F^{m\times n}$ and $x\in F^n$. Then $Ax\in\Col(A)$.
 \subsubsection{Row space}
 The row space of $A\in F^{m\times n}$, denoted as \(\operatorname{Row}(A)\), is defined as the span of the set of the row vectors of $A$, that is, $\operatorname{Col}(A^{\top})$, which is a subspace of $F^n$.
-
-Suppose $A\in F^{m\times n}$ and $x\in F^m$. Then $(x^{\top}A)^{\top}\in\Row(A)$.
 \subsubsection{Null space (零空間), kernel (核), or kernel space (核空間)}
 The null space, kernel, or kernel space of a linear map $L\colon V\to W$, denoted as $\ker(L)$ or $\Null(L)$, is defined as:
 \[\ker(L)=\{v\in V\colon L(v)=0\}.\]
@@ -1503,8 +1503,6 @@ The left null space of a linear map $L\colon V\to W$ is defined as $\ker(L^{-1})
 \subsubsection{Image space (像空間) or range (值域)}
 The image space of a linear map $T\colon V\to W$, denoted as $\operatorname{im}(T)$, is defined as,
 \[\operatorname{im}(T)=\{T(v)\colon v\in V\}.\]
-\sssc{Image space of linear map is column space of matrix representation}
-The image space of a linear map $T$ in coordinate vector relative to basis $C$ is the column space of $[T]^{B}_{C}$.
 \subsubsection{Cokernel (餘核)}
 The cokernel of a linear map $T\colon V\to W$, denoted as $\operatorname{coker}(T)$, is defined as,
 \[\operatorname{coker}(T)=W\setminus\operatorname{im}(T).\]
@@ -1522,6 +1520,13 @@ The rank deficiency of a $m\times n$ matrix $\mb{A}$ is defined as
 \[\min(m, n)-\text{rank}(\mathbf{A}) \]
 If $\rank(\mb{A})=m$, $\mb{A}$ is called full row rank; if $\rank(\mb{A})=n$, $\mb{A}$ is called full column rank.
 \ssc{Theorems}
+\sssc{Image space of linear map is column space of matrix representation}
+For any bases $B,C$ of $V,W$ and linear map $T\colon V\to W$,
+\[[\operatorname{im}(T)]_C=[T(v)]_C=\Col([T]^B_C)\]
+\sssc{Right multiplying vector is in column space}
+Suppose $A\in F^{m\times n}$ and $x\in F^n$. Then $Ax\in\Col(A)$.
+\sssc{Left multiplying vector is in row space}
+Suppose $A\in F^{m\times n}$ and $x\in F^m$. Then $\qty(x^{\top}A)^{\top}\in\Row(A)$.
 \subsubsection{Constant rank theorem (常秩定理)}
 For any matrix $\mathbf{A}$:
 \[\dim(\Col(\mb{A}))=\dim(\Row(\mb{A}))\]
@@ -1881,7 +1886,7 @@ For a matrix $A\in\bbR^{m\times n}$,
 The matrix representation of an orthogonal projection is idempotent.
 \bpr
 Since
-\[\proj_U\circ\proj_U=\proj_U\]
+\[\proj_U\proj_U=\proj_U\]
 \epr
 \sssc{Orthogonal projection on column space for matrix with full column rank}
 Let $C\in\bbR^{n\times k}$ with rank $k$. Then the matrix representation of the orthogonal projection on $\Col(C)$ is
