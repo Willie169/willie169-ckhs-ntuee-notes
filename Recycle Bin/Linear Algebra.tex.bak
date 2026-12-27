@@ -14,6 +14,139 @@ TODO
 
 
 
+
+
+\subsection{Transformation matrices in two-dimensional space}
+\subsubsection{Degenerate matrices}
+Degenerate to 1 dimension ($(a\lor b)\land (d\lor e)\neq 0$):
+\[\begin{bmatrix}a & b\\ca & cb\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}ax+by \\ c(ax+by)\end{bmatrix}\]
+\[\begin{bmatrix}0 & 0\\d & e\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}0 \\ dx+ey\end{bmatrix}\]
+Degenerate to 0 dimension:
+\[\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}0 \\ 0\end{bmatrix}\]
+\subsubsection{Stretching (伸縮/縮放/拉伸)}
+A stretch is a linear transformation which scales all distances in a particular direction by a constant factor $k$ but does not affect distances in the perpendicular direction. If $k > 1$, it is really a "stretch"; if $k < 1$, it is a "compression"; if $k = 1$, it has no effect.
+
+The matrix associated with a stretch by a factor $h$ along the $x$-axis and a factor $k$ along the $y$-axis is given by:
+\[\begin{bmatrix}
+h & 0 \\
+0 & k
+\end{bmatrix}\]
+\subsubsection{Shearing (推移)}
+A shearing in the $x$-direction dependent on the $y$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & k \\
+0 & 1
+\end{bmatrix}\]
+A shearing in the $y$-direction dependent on the $x$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 \\
+k & 1
+\end{bmatrix}\]
+\subsubsection{Rotation (旋轉)}
+A rotation by an angle $\theta$ counterclockwise about the origin is given by:
+\[\begin{bmatrix}
+\cos(\theta) & -\sin(\theta) \\
+\sin(\theta) & \cos(\theta)
+\end{bmatrix}\]
+\subsubsection{Reflection (鏡射/反射)}
+A reflection about a line that passes the original and with $(a,b)=\sqrt{a^2+b^2}(\cos\theta,\sin\theta)$ being a vector in the direction of it is given by:
+\[\begin{bmatrix}
+\cos(2\theta) & \sin(2\theta) \\
+\sin(2\theta) & -\cos(2\theta)
+\end{bmatrix}=
+\frac{1}{a^2+b^2}\begin{bmatrix}
+a^2-b^2 & 2ab \\
+2ab & b^2-a^2
+\end{bmatrix}\]
+\subsubsection{Orthogonal projection (正射影)}
+An orthogonal projection about a line that passes the original and with $(a,b)=\sqrt{a^2+b^2}(\cos\theta,\sin\theta)$ being a vector in the direction of it is given by:
+\[\begin{bmatrix}
+\cos^2(\theta) & \cos(\theta)\sin(\theta) \\
+\cos(\theta)\sin(\theta) & \sin^2(\theta)
+\end{bmatrix}=
+\frac{1}{a^2+b^2}\begin{bmatrix}
+a^2 & ab \\
+ab & b^2
+\end{bmatrix}\]
+\subsection{Transformation matrices in three-dimensional space}
+\subsubsection{Stretching (伸縮/縮放/拉伸)}
+The matrix associated with a stretch by a factor $h$ along the $x$-axis, a factor $k$ along the $y$-axis, and a factor $w$ along the $z$-axis is given by:
+\[\begin{bmatrix}
+h & 0 & 0 \\
+0 & k & 0 \\
+0 & 0 & w
+\end{bmatrix}\]
+\subsubsection{Shearing (推移)}
+A shearing in the $x$-direction dependent on the $y$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & k & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $x$-direction dependent on the $z$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & k \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $y$-direction dependent on the $x$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+k & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $y$-direction dependent on the $z$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & k \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $z$-direction dependent on the $x$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+k & 0 & 1
+\end{bmatrix}\]
+A shearing in the $z$-direction dependent on the $y$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & k & 1
+\end{bmatrix}\]
+\subsubsection{Rotation (旋轉)}
+A rotation by an angle $\theta$ counterclockwise about a line that passes the original and with $(a,b,c)$ being a vector in the direction of it is given by:
+\[\frac{1}{a^2+b^2+c^2}\begin{bmatrix}
+a^2(1-\cos\theta)+\cos\theta & ab(1-\cos\theta)-c\sin\theta & ac(1-\cos\theta )+b\sin\theta\\
+bc(1-\cos\theta )+c\sin\theta & b^2(1-\cos\theta )+\cos\theta & bc(1-\cos\theta )-a\sin\theta\\
+ac(1-\cos\theta )-b\sin\theta & bc(1-\cos\theta )+a\sin\theta & c^2(1-\cos\theta )+\cos\theta \end{bmatrix}\]
+\subsubsection{Rodrigues' rotation formula}
+If $\mb{v},\mb{k}\in\bbR^3$ and $\mb{k}$ is a unit vector describing an axis of rotation about which $\mb{v}$ rotates by an angle $\theta$ according to the right hand rule, the Rodrigues formula for the rotated vector $\mb{v}_r$ is 
+\[\mb{v}_r=\mb{v}\cos\theta+(\mb{k}\times\mb{v})\sin\theta+\mb{k}(\mb{k}\cdot\mb{v})(1-\cos\theta).\]
+The skew-symmetric matrix $\mb{K}$ in Lie algebra $\operatorname{\mathfrak{so}}(3)$ that generates the one-parameter subgroup of $\operatorname{SO}(3)$:
+\[\mb{R}(\theta)=\exp(\theta\mb{K}),\]
+such that
+\[\mb{v}_r=\mb{R}(\theta)\mb{v},\]
+is given by
+\[\mb{K}\mb{v}=\mb{k}\times\mb{v},\quad \forall \mb{v}\in\bbR^3,\]
+and
+\[\mb{R}(\theta)=\mb{I}+\sin\theta\mb{K}+(1-\cos\theta)\mb{K}^2,\]
+where $\mb{I}$ is the $3\times 3$ identity matrix.
+\subsubsection{Reflection (鏡射/反射)}
+A reflection about a plane $ax+by+cz=0$ is given by:
+\[\mathbf{I}-\frac{1}{a^2+b^2+c^2}\begin{bmatrix}
+2a^2 & 2ab & 2ac \\
+2ab & 2b^2 & 2bc \\
+2ac & 2bc & 2c^2
+\end{bmatrix},\]
+where $\mathbf{I}$ is the $3\times 3$ identity matrix.
+\subsubsection{Orthogona projection (正射影)}
+An orthogonal projection about a plane $ax+by+cz=0$ is given by:
+\[\mathbf{I}-\frac{1}{a^2 + b^2 + c^2}\begin{bmatrix}
+a^2 & ab & ac \\
+ab & b^2 & bc \\
+ac & bc & c^2
+\end{bmatrix}\]
+where $\mathbf{I}$ is the $3\times 3$ identity matrix.
 \subsubsection{Exmaple 1}
 \textbf{Question:} The cricle $\mathrm{C}: x^2+y^2=1$ is transformed by $\mathbf{A}=\begin{bmatrix}2&0\\0&3\end{bmatrix}$ to obtain a new curve $\mathrm{C}'$. Find the equation of $\mathrm{C}'$ and its area.
 
