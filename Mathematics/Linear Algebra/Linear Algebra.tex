@@ -1491,21 +1491,18 @@ The column space of $A\in F^{m\times n}$, denoted as \(\operatorname{Col}(A)\) o
 \subsubsection{Row space}
 The row space of $A\in F^{m\times n}$, denoted as \(\operatorname{Row}(A)\), is defined as the span of the set of the row vectors of $A$, that is, $\operatorname{Col}(A^{\top})$, which is a subspace of $F^n$.
 \subsubsection{Null space (零空間), kernel (核), or kernel space (核空間)}
-The null space, kernel, or kernel space of a linear map $L\colon V\to W$, denoted as $\ker(L)$ or $\Null(L)$, is defined as:
-\[\ker(L)=\{v\in V\colon L(v)=0\}.\]
+The null space, kernel, or kernel space of a linear map $L\colon V\to W$, denoted as $\Null(L)$ or $\ker(L)$, is defined as:
+\[\Null(L)=\{v\in V\colon L(v)=0\}.\]
 The dimension of it is called nullity (零化度).
 
 If $A$ is the $\calB\to\calC$-matrix of $L$, then the solution set of
 \[[A\mb{x}]_{\calC}=\mb{0}\]
-is $[\ker(L)]_{\calB}$, and $[\ker(L)]_{\calB}$ is also denoted as $\ker(A)$ or $\Null(A)$.
-\subsubsection{Left null space (左零空間), left kernel (左核), or left kernel space (左核空間)}
-The left null space of a linear map $L\colon V\to W$ is defined as $\ker(L^{-1})$. The dimension of it is called left nullity.
+is $[\Null(L)]_{\calB}$, and $[\Null(L)]_{\calB}$ is also denoted as $\Null(A)$ or $\Null(A)$.
+\subsubsection{Left null space (左零空間), left kernel (左核), cokernel, left kernel space (左核空間), or cokernel space}
+The left null space of a linear map $L\colon V\to W$ is defined as $\Null(L^\top)$. The dimension of it is called left nullity.
 \subsubsection{Image space (像空間) or range (值域)}
 The image space of a linear map $T\colon V\to W$, denoted as $\operatorname{im}(T)$, is defined as,
 \[\operatorname{im}(T)=\{T(v)\colon v\in V\}.\]
-\subsubsection{Cokernel (餘核)}
-The cokernel of a linear map $T\colon V\to W$, denoted as $\operatorname{coker}(T)$, is defined as,
-\[\operatorname{coker}(T)=W\setminus\operatorname{im}(T).\]
 \subsubsection{Rank (秩)}
 The rank of a matrix \(\mathbf{A}\), denoted as \( \operatorname{rank}(\mathbf{A}) \) or $\operatorname{rk}(\mathbf{A})$, is defined as the dimension of its column space
 \[\text{rank}(\mathbf{A})=\dim(\Col(\mb{A}))\]
@@ -1527,6 +1524,9 @@ For any bases $B,C$ of $V,W$ and linear map $T\colon V\to W$,
 Suppose $A\in F^{m\times n}$ and $x\in F^n$. Then $Ax\in\Col(A)$.
 \sssc{Left multiplying vector is in row space}
 Suppose $A\in F^{m\times n}$ and $x\in F^m$. Then $\qty(x^{\top}A)^{\top}\in\Row(A)$.
+\sssc{Left null space as solution set}
+The left null space of $A\bbF^{m\times n}$ is the set of solutions $x\in\bbF^m$ of
+\[x^\top A=0\]
 \subsubsection{Constant rank theorem (常秩定理)}
 For any matrix $\mathbf{A}$:
 \[\dim(\Col(\mb{A}))=\dim(\Row(\mb{A}))\]
@@ -1543,7 +1543,7 @@ Therefore,
 \end{proof}
 \subsubsection{Rank-nullity theorem (秩—零化度定理)}
 For any $m\times n$ matrix $\mathbf{A}$:
-\[\rank(\mathbf{A})+\dim(\ker(\mathbf{A}))=n\]
+\[\rank(\mathbf{A})+\dim(\Null(\mathbf{A}))=n\]
 \begin{proof}
 Let \(\mathbf{A}\) be an \(m\times n\) matrix with rank \(r\). We will show that there exists a set of \(n-r\) linearly independent solutions to the homogeneous system \(\mathbf{Ax}=\mathbf{0}_m\) where $\mb{x}$ is an $n$-dimensional column vector.
 
@@ -1584,17 +1584,17 @@ Since the columns of \(\mathbf{A}_1\) are linearly independent, \(\mathbf{A}_1\m
 
 This proves that any vector \(\mathbf{u}\) that is a solution of \(\mathbf{Ax} = \mathbf{0}\) must be a linear combination of the \(n-r\) special solutions given by the columns of \(\mathbf{X}\). And we have already seen that the columns of \(\mathbf{X}\) are linearly independent. 
 
-Hence, the column space of \(\mathbf{X}\) is the null space of \(\mathbf{A}\). Therefore, the nullity of \(\mathbf{A}\) is \(n - r\). Since \(r\) is the rank of \(\mathbf{A}\), it follows that \(\text{rank}(\mathbf{A}) + \ker(\mathbf{A}) = n\).
+Hence, the column space of \(\mathbf{X}\) is the null space of \(\mathbf{A}\). Therefore, the nullity of \(\mathbf{A}\) is \(n - r\). Since \(r\) is the rank of \(\mathbf{A}\), it follows that \(\text{rank}(\mathbf{A}) + \Null(\mathbf{A}) = n\).
 \end{proof}
 \subsubsection{Kernel extension theorem}
 For a linear map $T\colon U\to V$,
-\[\dim(\im(T))+\dim(\ker(T))=\dim(U)\]
+\[\dim(\im(T))+\dim(\Null(T))=\dim(U)\]
 \bpr
 By isomorphism of linear map and matrix, this is equivalent to rank-nullity theorem.
 \epr
 \subsubsection{Rank-left nullity theorem}
 For any $m\times n$ matrix $\mathbf{A}$:
-\[\rank(\mathbf{A})+\dim(\ker(\mathbf{A}^{\top}))=m\]
+\[\rank(\mathbf{A})+\dim(\Null(\mathbf{A}^{\top}))=m\]
 \bpr
 Apply rank-nullity theorem on $A^{\top}$.
 \epr
@@ -1613,9 +1613,6 @@ Thus
 \subsubsection{Zero rank}
 A matrix is a zero matrix iff its rank is zero.
 \subsubsection{Rank preservation}
-For real matrix,
-\[\rank(A)=\rank(A^{\top})=\rank(AA^{\top})=\rank(A^{\top}A)\]
-For complex matrix,
 \[\rank(A)=\rank(A^{\top})=\rank(\bar{A})=\rank(A^*)=\rank(AA^*)=\rank(A^*A)\]
 \sssc{Left inverse iff right inverse}
 Let $A,B\in F^{n\times n}$. Then
@@ -1658,7 +1655,7 @@ Suppose $E$ is an $m\times m$ elementary matrix and $A$ is an $m\times n$ matrix
 \bpr
 Since $B=EA$, each row of $B$ is a linear combination of rows of $A$, thus $\Row(B)\subseteq\Row(A)$. Since $A=E^{-1}B$, each row of $A$ is a linear combination of rows of $B$, thus $\Row(A)\subseteq\Row(B)$. Thus $\Row(A)=\Row(B)$.
 
-$Bx=0\iff EAx=0\iff Ax=E^{-1}0=0\iff EAx=Bx=E0=0$, thus $\ker(A)=\ker(B)$.
+$Bx=0\iff EAx=0\iff Ax=E^{-1}0=0\iff EAx=Bx=E0=0$, thus $\Null(A)=\Null(B)$.
 \epr
 The statement does not hold for column space and left kernel.
 \bpr
@@ -1670,7 +1667,7 @@ $B$ is obtained by row swapping $A$, but $\Col(A)=\Span\qty{\begin{bmatrix}1\\0\
 Counterexample for left kernel:
 \[A=\begin{bmatrix}1&0\\0&0\end{bmatrix}\]
 \[B=\begin{bmatrix}1&0\\1&0\end{bmatrix}\]
-$B$ is obtained by adding row 1 of $A$ to row 2, but $\ker(A^\top)=\Span\qty{\begin{bmatrix}0\\1\end{bmatrix}}$ and $\ker(B^\top)=\Span\qty{\begin{bmatrix}1\\-1\end{bmatrix}}$ are different.
+$B$ is obtained by adding row 1 of $A$ to row 2, but $\Null(A^\top)=\Span\qty{\begin{bmatrix}0\\1\end{bmatrix}}$ and $\Null(B^\top)=\Span\qty{\begin{bmatrix}1\\-1\end{bmatrix}}$ are different.
 \epr
 \subsubsection{Nonzero row of reduced row echelon form is basis of row space}
 The nonzero rows of the reduced row echelon form $R$ of a matrix $A$ constitute a basis for the row space of $A$.
@@ -1731,11 +1728,11 @@ Zero vector is in all linear subspaces.
 For a linear system $Ax=b$ with invertible coefficient matrix $A$ and constant term vector $b$, then $x=A^{-1}b$ is the unique solution to it.
 \subsubsection{Solution space is an affine space with kernel as associated vector space}
 Suppose $y$ is a solution to a linear system $Ax=b$ with coefficient matrix $A$ and constant term vector $b$, then the set of all solutions of it
-\[\{y+k\colon k\in\ker(A)\}\]
+\[\{y+k\colon k\in\Null(A)\}\]
 \bpr
-Suppose $z-y\in\ker(A)$.
+Suppose $z-y\in\Null(A)$.
 \[Az=Ay+A(z-y)=Ay=b\]
-Suppose $z-y\notin\ker(A)$.
+Suppose $z-y\notin\Null(A)$.
 \[Az=Ay+A(z-y)=b+A(z-y)\ne b\]
 \epr
 Thus, the solution space is an affine space with the kernel of its coefficient matrix as the associated vector space. For homogeneous linear system, the solution space is the kernel of its coefficient matrix, whicj a vector space.
@@ -1745,7 +1742,7 @@ For a matrix $A\in\bbR^{m\times n}$, the followings are equivalent:
 \item $A$ has zero nullity, i.e., $\rank(A)=\dim(\Col(A))=\dim(\Row(A))=n$.
 \item The linear system $Ax=b$ has at most one solution.
 \bpr
-If consistent, since the associated vector space $\ker(A)$ of solution space is $\{\mb{0}\}$, the solution space has only one element.
+If consistent, since the associated vector space $\Null(A)$ of solution space is $\{\mb{0}\}$, the solution space has only one element.
 \epr
 \item The only solution to the homogeneous linear system whose coefficient matrix is $A$ is $\mb{0}$.
 \item The columns of the reduced row echelon form of $A$ are the $n$ distinct standard basis vectors of $F^n$.
@@ -1878,7 +1875,7 @@ x\in\Row(A)^{\perp}
 &\iff x\in\Null(A)
 \ea\]
 \epr
-\sssc{Orthogonal complement of column space is null space of transpose}
+\sssc{Orthogonal complement of column space is left null space}
 For a matrix $A\in\bbR^{m\times n}$,
 \[\Col(A)^{\perp}=\Null(A^\top)\]
 \[\bbR^n=\Col(A)\oplus\Null(A^\top)\]
