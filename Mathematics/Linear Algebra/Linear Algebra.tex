@@ -539,6 +539,8 @@ Two vectors are orthogonal iff their inner product is zero.
 &=\langle u,u\rangle+\langle v,v\rangle+2\Re(\langle u,v\rangle)
 \ea\]
 \epr
+For real inner product space, we have the polarization identity:
+\[\aqty{u,v}=\frac{1}{2}\qty(\norm{u+v}^2-\norm{u}^2-\norm{v}^2)\]
 \sssc{Squared norm of difference}
 \[\norm{u-v}^2=\norm{u}^2+\norm{v}^2-2\Re(\langle u,v\rangle)\le(\norm{u}+\norm{v})^2\]
 \bpr
@@ -549,6 +551,8 @@ Two vectors are orthogonal iff their inner product is zero.
 &=\norm{u}^2+\norm{v}^2-2\Re(\langle u,v\rangle)
 \ea\]
 \epr
+For real inner product space, we have the polarization identity:
+\[\aqty{u,v}=\frac{1}{2}\qty(\norm{u}^2+\norm{v}^2-\norm{u-v}^2)\]
 \sssc{Inner-product-induced norm is a norm}
 For an inner product space $X$, $\sqrt{\langle x,x\rangle}$ for all $x\in X$ is a norm.
 \bpr
@@ -856,10 +860,6 @@ Thus, $f\colon V\to W\oplus W^{\perp}$ that maps each $v\in V$ to the two unique
 
 And
 \[\dim(W)+\dim(W^{\perp})=\dim(V)\]
-\subsubsection{Gram matrix, Gramian matrix, or Gramian}
-For $n$ vectors $v_1,v_2,\ldots,v_n$ in an inner product space, the Gram matrix, Gramian matrix, or Gramian $G$ is defined as an $n\times n$ matrix where
-\[G_{ij}=\langle v_i,v_j\rangle.\]
-The Gram determinant or Gramian is the determinant of the Gram matrix.
 \subsubsection{Angle (夾角) between two vectors}
 Given two vectors $u,v$ in an inner product space, the angle $\theta$ between than is defined as
 \[\theta=\arccos(|\langle u,w\rangle|).\]
@@ -871,7 +871,8 @@ The vectors $u_1$ and $w_1$ are the corresponding principal vectors.
 The other principal angles and vectors are then defined recursively via
 \[\theta_i\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\land \forall j\in\mathbb{N}\land j<i\colon\langle u_i,u_j\rangle=\langle w_i,w_j\rangle=0\right\}=\angle(u_i\in U,w_i\in W).\]
 \subsubsection{Euclidean vector space}
-A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$, equipped with dot product as inner product.
+A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$, equipped with dot product as inner product, that is, in matrix notaion,
+\[\aqty{u,v}=u\cdot v=u^{\top}v\]
 \subsubsection{Euclidean affine space (歐幾里德仿射空間) or Euclidean space (歐幾里得空間)}
 A Euclidean space, also known as Euclidean affine space, is an affine space over $\mathbb{R}$ such that the associated vector space is a Euclidean vector space, and is equipped with the same norm and metric as the associated Euclidean vector space.
 \subsubsection{Affine hull (仿射包)}
@@ -1166,10 +1167,22 @@ For a square matrix $A$, $A^{\top}A$ and $AA^{\top}$ are both symmetric.
 \sssc{Left or right multiplying Hermitian transpose is Hermitian}
 For a matrix $A\in\bbC^{n\times n}$, $A^{*}A$ and $AA^{*}$ are both Hermitian.
 \subsection{Inverse}
+\subsubsection{One-sided inverse (單邊逆)}
+\begin{itemize}
+\item Right inverse (右逆): For any $n\times m$ matrix $A$ with rank $\mathrm {rank}(A)=n$, there exists an $m\times n$ matrix $A_{\mathrm {R} }^{-1}$, called the right inverse of $\mb{A}$, such that
+\[AA_{\mathrm {R} }^{-1}=I_{n},\]
+where $I_{n}$ is the $n\times n$ identity matrix.
+\item Left inverse (左逆): For any $n\times m$ matrix $A$ with rank $\mathrm {rank}(A)=m$, there exists an $m\times n$ matrix $A_{\mathrm {L} }^{-1}$, called the left inverse of $\mb{A}$, such that
+\[A_{\mathrm {L} }^{-1}A=I_{m},\]
+where $I_{m}$ is the $m\times m$ identity matrix.
+\end{itemize}
+A matrix doesn't necessarily have a right inverse and doesn't necessarily have a left inverse.
 \subsubsection{Inverse (反方陣、逆方陣、反矩陣或逆矩陣), multiplicative inverse (乘法反方陣), or reciprocal}
 The inverse of an $n\times n$ matrix $\mathbf{A}$ is an $n\times n$ matrix $\mathbf{A}^{-1}$ such that:
 \[\mathbf{A}\mathbf{A}^{-1}=\mathbf{A}^{-1}\mathbf{A}=\mathbf{I}\]
 If such $\mb{A}^{-1}$ exists, $\mb{A}$ is called invertible.
+
+We will show that for $A,B\in F^{n\times n}$, $AB=I\iff BA=I$, and then for a square matrix left and right inverses are unique, which is its inverse.
 \subsubsection{Negative integer exponent}
 Given an invertible matrix $\mathbf{A}$ and a negative integer $n$, $\mathbf{A}^n$ is defined as $(\mathbf{A}^{-1})^n$.
 \subsubsection{Invertible matrix (可逆矩陣), orthogonal matrix (正交矩陣), orthonormal matrix (正則矩陣), non-singular matrix (非奇異矩陣), or non-degenerate matrix (非退化矩陣)}
@@ -1461,22 +1474,6 @@ Given the reduced row echelon form of the augmented matrix of a linear system, i
 \item Assign the variables of non-pivot columns as free variables and variables of pivot columns as basic variables.
 \item For each nonzero row, write an equation of the variable of the leading entry as a linear combination of the variables (constant term for the rightmost column and free variables for others) of other nonzero entries.
 \een
-\subsection{Definiteness (正定性)}
-Let $A\in\bbC^{n\times n}$. $A$ is called
-\bit
-\item Positive definite: iff
-\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}>0.\]
-\item Negative definite: iff
-\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}<0.\]
-\item Positive semi-definite: iff
-\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}\geq 0.\]
-\item Negative semi-definite: iff
-\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}\leq 0.\]
-\item Indefinite: otherwise, that is,
-\[\exists\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}>0\]
-and
-\[\exists\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}<0.\]
-\eit
 \subsection{Subspaces of matrices and linear maps}
 \subsubsection{Four fundamental subspaces of a matrix (矩陣的四大子空間)}
 The four fundamental subspaces of a matrix are the row space, column space, null space, and left null space.
@@ -1508,7 +1505,20 @@ The image space of a linear map $T$ in coordinate vector relative to basis $C$ i
 \subsubsection{Cokernel (餘核)}
 The cokernel of a linear map $T\colon V\to W$, denoted as $\operatorname{coker}(T)$, is defined as,
 \[\operatorname{coker}(T)=W\setminus\operatorname{im}(T).\]
-\subsection{Rank and nullity}
+\subsubsection{Rank (秩)}
+The rank of a matrix \(\mathbf{A}\), denoted as \( \operatorname{rank}(\mathbf{A}) \) or $\operatorname{rk}(\mathbf{A})$, is defined as the dimension of its column space
+\[\text{rank}(\mathbf{A})=\dim(\Col(\mb{A}))\]
+\subsubsection{Full rank (滿秩) and rank deficiency (秩虧)}
+For any $m\times n$ matrix $\mb{A}$:
+\[\text{rank}(\mathbf{A}) \leq \min(m, n).\]
+$\mathbf{A}$ is called to have full rank iff
+\[\text{rank}(\mathbf{A}) = \min(m, n)\]
+otherwise it is called to be rank-deficient (欠秩或秩虧的).
+
+The rank deficiency of a $m\times n$ matrix $\mb{A}$ is defined as
+\[\min(m, n)-\text{rank}(\mathbf{A}) \]
+If $\rank(\mb{A})=m$, $\mb{A}$ is called full row rank; if $\rank(\mb{A})=n$, $\mb{A}$ is called full column rank.
+\ssc{Theorems}
 \subsubsection{Constant rank theorem (常秩定理)}
 For any matrix $\mathbf{A}$:
 \[\dim(\Col(\mb{A}))=\dim(\Row(\mb{A}))\]
@@ -1523,9 +1533,6 @@ Similarly, we can obtain that
 Therefore,
 \[\dim(\Col(\mb{A}))=\dim(\Row(\mb{A}))\]
 \end{proof}
-\subsubsection{Rank (秩)}
-The rank of a matrix \(\mathbf{A}\), denoted as \( \operatorname{rank}(\mathbf{A}) \) or $\operatorname{rk}(\mathbf{A})$, is defined as the dimension of its column space
-\[\text{rank}(\mathbf{A})=\dim(\Col(\mb{A}))\]
 \subsubsection{Rank-nullity theorem (秩—零化度定理)}
 For any $m\times n$ matrix $\mathbf{A}$:
 \[\rank(\mathbf{A})+\dim(\ker(\mathbf{A}))=n\]
@@ -1595,16 +1602,6 @@ If:
 Thus
 \[T(u)=T(v)\iff T(u-v)=0_W\iff u-v=0_V\iff u=v\]
 \epr
-\subsubsection{Full rank (滿秩) and rank deficiency (秩虧)}
-For any $m\times n$ matrix $\mb{A}$:
-\[\text{rank}(\mathbf{A}) \leq \min(m, n).\]
-$\mathbf{A}$ is called to have full rank iff
-\[\text{rank}(\mathbf{A}) = \min(m, n)\]
-otherwise it is called to be rank-deficient (欠秩或秩虧的).
-
-The rank deficiency of a $m\times n$ matrix $\mb{A}$ is defined as
-\[\min(m, n)-\text{rank}(\mathbf{A}) \]
-If $\rank(\mb{A})=m$, $\mb{A}$ is called full row rank; if $\rank(\mb{A})=n$, $\mb{A}$ is called full column rank.
 \subsubsection{Zero rank}
 A matrix is a zero matrix iff its rank is zero.
 \subsubsection{Rank preservation}
@@ -1612,8 +1609,29 @@ For real matrix,
 \[\rank(A)=\rank(A^{\top})=\rank(AA^{\top})=\rank(A^{\top}A)\]
 For complex matrix,
 \[\rank(A)=\rank(A^{\top})=\rank(\bar{A})=\rank(A^*)=\rank(AA^*)=\rank(A^*A)\]
-\subsection{Properties}
-All entries are real.
+\sssc{Left inverse iff right inverse}
+Let $A,B\in F^{n\times n}$. Then
+\[AB=I\iff BA=I\]
+\bpr
+We show that $A$ is surjective. For every $y\in F^n$, let $x=By$. Then
+\[Ax=A(By)=y\]
+Since $A$ is surjective, it has rank $n$, and by rank-nullity theorem, nullity 0.
+
+We show that $A$ is injective. If $Ax=Ay$, then $A(x-y)=0$. Since $A$ has nullity 0, $x=y$.
+
+We show that $BA=I$.
+\[A(BA-I)=ABA-A=IA-A=O\]
+\[A(BA-I)=O\]
+Since $A$ is injective and $AO=O$,
+\[BA-I=0\]
+\epr
+\sssc{Uniqueness of left and right inverses of square matrices}
+Let $A,B,C\in F^{n\times n}$. Then
+\[AB=AC=I\iff B=C\]
+\[BA=CA=I\iff B=C\]
+\bpr
+Multiplying $A^{-1}$.
+\epr
 \subsubsection{Column correspondence property}
 Let $A,B$ be row-equivalent matrices. If a column $j$ of $A$ is a linear combination of other columns of $A$, then column $j$ of $B$ is a linear combination of the corresponding columns of $B$ using the same coefficients.
 \bpr
@@ -1768,6 +1786,76 @@ Let $A$ be an $n\times n$ matrix and $B$ be an $n\times p$ matrix. Use elementar
 \item $R=I_n$, in which case $A$ is invertible and $C=A^{-1}$; or
 \item $R\ne I_n$, in which case $A$ is not invertible.
 \eit
+\subsection{Definiteness (正定性) and Gram matrix}
+\subsubsection{Definiteness}
+Let $A\in\bbC^{n\times n}$. $A$ is called
+\bit
+\item Positive definite: iff
+\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}>0.\]
+\item Negative definite: iff
+\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}<0.\]
+\item Positive semi-definite: iff
+\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}\geq 0.\]
+\item Negative semi-definite: iff
+\[\forall\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}\leq 0.\]
+\item Indefinite: otherwise, that is,
+\[\exists\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}>0\]
+and
+\[\exists\mb{x}\in\bbC^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}<0.\]
+\eit
+\sssc{Left multiplying conjugate transpose is nonzero implies invertible}
+Let $A\in\bbR^{n\times n}$. If
+\[\forall\mb{x}\in\bbR^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}\ne0,\]
+then $A$ is invertible.
+\bpr
+Suppose $Ax=0$. Then
+\[x^*Ax=x^*0=0\]
+Since $x^*A\ne 0$, this is only possible if $x=0$. Therefore,
+\[\Null(A)=\{0\}\]
+\epr
+The condition is implied by definiteness.
+\subsubsection{Gram matrix, Gramian matrix, or Gramian}
+For an ordered basis $B=\{v_1,v_2,\ldots,v_n\}$ of an inner product space, the Gram matrix, Gramian matrix, or Gramian $G_B$ is defined as an $n\times n$ matrix whose $(i,j)$-th entry is
+\[\langle v_i,v_j\rangle.\]
+Thus, if $B$ is orthogonal,
+\[G_B=I_n\]
+The Gram determinant or Gramian is the determinant of the Gram matrix.
+\sssc{Gram matrix is Hermitian}
+\[G^*_B=G_B\]
+\bpr
+\[\aqty{v_i,v_j}=\ol{\aqty{v_j,v_i}}\]
+\epr
+\sssc{Inner product as Gram matrix coordinate vectors product}
+For an ordered basis $B=\{v_1,v_2,\ldots,v_n\}$ of a real inner product space $V$, for any $u,v\in V$,
+\[\aqty{u,v}=[u]_B^*G_B[v]_B\]
+Thus, if $B$ is orthonormal,
+\[\aqty{u,v}=[u]_B^*[v]_B\]
+\bpr
+Let
+\[[u]_B=[a_1,\ldots,a_n]^\top\]
+\[[v]_B=[b_1,\ldots,b_n]^\top\]
+\[\ba
+\aqty{u,v}
+&=\aqty{\sum_{i=1}^na_iv_i,\sum_{j=1}b_jv_j}\\
+&=\sum_{i=1}^na_i\sum_{j=1}b_j\aqty{v_i,v_j}\\
+&=[u]_B^*G_B[v]_B
+\ea\]
+\epr
+\sssc{Columns are linearly independent then left multiplying conjugate transpose is positive definite}
+Let $C\in\bbR^{m\times n}$ be a matrix whose columns are linearly independent, Then $C^{*}C$ is positive definite.
+\bpr
+We want to show that, for all $x\in\bbR^n,x\ne0$,
+\[x^{*}C^{*}Cx>0\]
+\[x^{*}C^{*}Cx=(Cx)^{*}(Cx)=\norm{Cx}^2\]
+Since columns of $C$ is linearly independent,
+\[Cx=0\iff x=0\]
+\epr
+\sssc{Positive definite then columns are linearly independent}
+TODO
+\sssc{Gram matrix is positive definite}
+TODO
+\ssc{Real matrix property}
+All entries are real.
 \sssc{Orthogonal complement of row space is null space}
 For a matrix $A\in\bbR^{m\times n}$,
 \[\Row(A)^{\perp}=\Null(A)\]
@@ -1786,26 +1874,6 @@ x\in\Row(A)^{\perp}
 For a matrix $A\in\bbR^{m\times n}$,
 \[\Col(A)^{\perp}=\Null(A^\top)\]
 \[\bbR^n=\Col(A)\oplus\Null(A^\top)\]
-\sssc{Left multiplication is nonzero implies invertible}
-Let $A\in\bbR^{n\times n}$. If
-\[\forall\mb{x}\in\bbR^n,\mb{x}\ne 0\colon\mb{x}^* A\mb{x}\ne0,\]
-then $A$ is invertible.
-\bpr
-Suppose $Ax=0$. Then
-\[x^*Ax=x^*0=0\]
-Since $x^*A\ne 0$, this is only possible if $x=0$. Therefore,
-\[\Null(A)=\{0\}\]
-\epr
-The condition is implied by definiteness.
-\sssc{Columns are linearly independent then left multiplying transpose is invertible}
-Let $C\in\bbR^{m\times n}$ be a matrix whose columns are linearly independent, Then $C^{\top}C$ is positive definite.
-\bpr
-We want to show that, for all $x\in\bbR^n,x\ne0$,
-\[x^{\top}C^{\top}Cx>0\]
-\[x^{\top}C^{\top}Cx=(Cx)^{\top}(Cx)=\norm{Cx}^2\]
-Since columns of $C$ is linearly independent,
-\[Cx=0\iff x=0\]
-\epr
 \sssc{Matrix representation of orthogonal projection is idempotent}
 The matrix representation of an orthogonal projection is idempotent.
 \bpr
@@ -2074,22 +2142,6 @@ For a symmetric matrix $A\in\bbR^{n\times n}$,
 \item $A$ is indefinte otherwise.
 \eit
 \subsection{Generalized Inverse}
-\subsubsection{One-sided inverse (單邊逆)}
-\begin{itemize}
-\item Right inverse (右逆): For any $n\times m$ matrix $A$ with rank $\mathrm {rank}(A)=n$, there exists an $m\times n$ matrix $A_{\mathrm {R} }^{-1}$, called the right inverse of $\mb{A}$, such that
-\[AA_{\mathrm {R} }^{-1}=I_{n},\]
-where $I_{n}$ is the $n\times n$ identity matrix.
-\item Left inverse (左逆): For any $n\times m$ matrix $A$ with rank $\mathrm {rank}(A)=m$, there exists an $m\times n$ matrix $A_{\mathrm {L} }^{-1}$, called the left inverse of $\mb{A}$, such that
-\[A_{\mathrm {L} }^{-1}A=I_{m},\]
-where $I_{m}$ is the $m\times m$ identity matrix.
-\end{itemize}
-
-Properties:
-\bit
-\item A matrix doesn't necessarily have a right inverse and doesn't necessarily have a left inverse.
-\item A square matrix has a right inverse if and only if it has left inverse if and only if it is invertible.
-\item For any invertible matrix, there exists only one right inverse and one left inverse, which are its multiplicative inverse.
-\eit
 \subsubsection{Generalized inverse or g-inverse (廣義逆)}
 A matrix $A^{\mathrm {g} }\in \mathbb {C} ^{n\times m}$ is a generalized inverse of a matrix $A\in \mathbb {C} ^{m\times n}$ if:
 \[AA^{\mathrm {g} }A=A.\]
@@ -2136,9 +2188,38 @@ The following conditions about a matrix $Q\in\bbR^{n\times n}$:
 \item $Q$ preserves Euclidean norm: $\norm{Qv}=\norm{v}$ for any $v\in\bbR^n$.
 \een
 \bpr
-1 to 2:
+1 to 2: The $(i,j)$-th entry of $Q^{\top}Q$ is the dot product of the $i$th row of $Q^\top$, i.e., the $i$th column of $Q$, and the $j$th column of $Q$. Since the columns are orthonormal, the $(i,i)$th entries are 1 and the other entries are 0, that is, $I_n$.
 
+2 to 3: By definition.
+
+3 to 4: For any $u,v\in\bbR^n$,
+\[\aqty{Qu,Qv}=(Qu)^{\top}(Qv)=u^{\top}Q^{\top}Qv=u^{\top}v=\aqty{u,v}\]
+
+4 to 5: Use $u=v$.
+
+5 to 1: For each $j$th column $q_j$ pf $Q$.
+\[\norm{q_j}=\norm{Qe_j}=\norm{e_j}=1\]
+and for each $k\ne j$th column $q_k$ pf $Q$.
+\[\norm{q_j+q_k}^2=\norm{Q(e_j+e_k)}^2=\norm{e_j+e_k}^2=2=\norm{q_j}^2+\norm{q_k}^2\]
+By Pythagorean theorem, the columns of $Q$ are orthogonal, and thus linearly independent. Thus, the column space is $\bbR^n$. Thus, the columns of $Q$ form a orthonormal basis.
 \epr
+\sssc{Orthogonal matrix properties}
+Let $P,Q\in\bbR^{n\times n}$ be orthogonal matrices.
+\bit
+\item $\det(Q)=\det(Q^\top)=\pm1$
+\bpr
+\[Q^{\top}Q=I_n\]
+\[\det(Q)\det(Q^\top)=1\]
+\epr
+\item $PQ$ is an orthogonal matrix.
+\bpr
+\[(PQ)^{\top}(PQ)=Q^{\top}P^{\top}PQ=Q^{\top}Q=I\]
+\epr
+\item $Q^{\top}=Q^{-1}$ is an orthogonal matrix.
+\bpr
+\[(Q^\top)^\topQ^{\top}=QQ^{\top}=I\]
+\epr
+\eit
 \ssc{Orthogonal transformation}
 \sssc{Orthogonal map/transformation}
 An orthogonal map/transformation $T\colon V\to W$ is a linear map between inner product spaces that preserves inner products:
@@ -2146,12 +2227,39 @@ An orthogonal map/transformation $T\colon V\to W$ is a linear map between inner 
 for all $u,v\in V$.
 \sssc{Orthogonal operator}
 An orthogonal operator is a linear operator that is an orthogonal transformation.
+\sssc{Preserve inner product iff preserve norm}
+For a linear map $T\colon V\to W$ between real inner product spaces. It preserves inner products:
+\[\aqty{T(u),T(v)}_W=\aqty{u,v}_V\]
+for all $u,v\in V$, iff it preserves norm:
+\[\norm{T(u)}_W=\norm{u}_V\]
+\bpr
+Only if: Use $u=v$.
+
+If: Use polarization identity:
+\[\aqty{u,v}=\frac{1}{2}\qty(\norm{u+v}^2-\norm{u}^2-\norm{v}^2)\]
+\[\ba
+\aqty{T(u),T(v)}_W
+&=\frac{1}{2}\qty(\norm{T(u)+T(v)}_W^2-\norm{T(u)}_W^2-\norm{T(v)}_W^2)\\
+&=\frac{1}{2}\qty(\norm{T(u+v)}_W^2-\norm{T(u)}_W^2-\norm{T(v)}_W^2)\\
+&=\frac{1}{2}\qty(\norm{u+v}_V^2-\norm{u}_V^2-\norm{v}_V^2)\\
+&=\aqty{u,v}_V
+\ea\]
+\epr
+\sssc{Composition of orthogonal transformations is orthogonal transformation}
+Composition $ST$ of orthogonal transformations $S\colon U\to V,\,T\colon V\to W$ is an orthogonal transformation.
 \sssc{Matrix representation of orthogonal transformation}
-Let $T\colon V\to W$ be a linear transformation, $V$ be $n$-dimensional, $W$ be $m$-dimensional, $B,C$ be chosen ordered orthonormal basis of $V,W$ respectively, and $A=[T]^B_C$. Then $T$ is an orthogonal transformation iff
+Let $V,W$ be $n$ and $m$-dimensional real inner product space, $T\colon V\to W$ a linear transformation, $B,C$ be chosen ordered orthonormal bases of $V,W$ respectively, and $A=[T]^B_C$. Then $T$ is an orthogonal transformation iff
 \[A^{\top}A=I_n\]
 Moreover, if $m=n$, $A$ is an orthogonal matrix.
-TODO
-
+\bpr
+\[\ba
+\aqty{T(u),T(v)}_W
+&=[T(U)]_C^{\top}[T(v)]_C\\
+&=(A[u]_B)^{\top}(A[v]_B)\\
+&=[u]_B^{\top}A^\top A[v]_B
+\ea\]
+\[\aqty{u,v}_V=[u]_B^\top[v]_B\]
+\epr
 \ssc{Groups}
 \subsubsection{General linear group}
 The general linear group of degree $n$ over some field $F$ is the set of $n\times n$ invertible matrices over $F$, together with the operation of matrix multiplication, denoted as $\operatorname{GL}(n,F)$ or $\operatorname{GL}_n(F)$, or simply $\operatorname{GL}(n)$ if the field is understood. It is a topological group and a Lie group under operation $+$.
@@ -2163,6 +2271,10 @@ The orthogonal group or general orthogonal group of degree $n$ over some field $
 The special orthogonal group or rotation group of degree $n$ over some field $F$ is a subgroup of the orthogonal group of degree $n$ over some field $F$ such that for any matrix in it, the determinant is 1, that is, it preserves the orientation, denoted as $\operatorname{SO}(n,F)$ or $\operatorname{SO}_n(F)$, or simply $\operatorname{SO}(n)$ if the field is understood. An element of a special orthogonal group is called an rotational matrix. It is a topological group and a Lie group under operation $+$.
 
 The Lie algebra of a special orthogonal group is denoted as the symbol of the special orthogonal group with $\operatorname{SO}$ replaced with $\operatorname{\mathfrak{so}}$.
+
+
+
+
 \subsection{Transformation matrices in two-dimensional space}
 \subsubsection{Degenerate matrices}
 Degenerate to 1 dimension ($(a\lor b)\land (d\lor e)\neq 0$):
