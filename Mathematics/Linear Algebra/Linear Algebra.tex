@@ -427,7 +427,7 @@ The $p$-norm of a $n$-dimensional vector $x=((x_i)_{i=1}^n)$ is defined to be
 \[\|x\|_p=\qty(\sum_{i=1}^n|x_i|^p)^{\frac{1}{p}},\quad p\in\mathbb{N}_{\infty},\]
 where the $\infty$-norm is
 \[\|x\|_{\infty}=\max_{i=1}^n|x_i|.\]
-The 1-norm is also called Manhattan norm (曼哈頓範數); the 2-norm is also called Euclidean norm (歐幾里德範數).
+The 1-norm is also called Manhattan norm (曼哈頓範數); the 2-norm is also called Euclidean norm (歐幾里德範數), whose induced metric is called Euclidean distance.
 \subsubsection{Banach space (巴拿赫空間)}
 A Banach space is a normed vector space $(X,\|{\cdot }\|)$ with induced metric $d$
 \[d(x,y)=\|x-y\|,\quad \forall x,y\in X\]
@@ -871,7 +871,7 @@ The vectors $u_1$ and $w_1$ are the corresponding principal vectors.
 The other principal angles and vectors are then defined recursively via
 \[\theta_i\coloneq\min\left\{\arccos\left(\frac{|\langle u,w\rangle|}{\|u\|\|w\|}\right)\middle |u\in U\land w\in W\land \forall j\in\mathbb{N}\land j<i\colon\langle u_i,u_j\rangle=\langle w_i,w_j\rangle=0\right\}=\angle(u_i\in U,w_i\in W).\]
 \subsubsection{Euclidean vector space}
-A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$. The norm-induced metric $d(v,w)=\|v-w\|$ is called the Euclidean distance
+A Euclidean vector space is a finite-dimensional inner product space over the real numbers, denoted as $\bbR^n$ for dimension $n$, equipped with dot product as inner product.
 \subsubsection{Euclidean affine space (歐幾里德仿射空間) or Euclidean space (歐幾里得空間)}
 A Euclidean space, also known as Euclidean affine space, is an affine space over $\mathbb{R}$ such that the associated vector space is a Euclidean vector space, and is equipped with the same norm and metric as the associated Euclidean vector space.
 \subsubsection{Affine hull (仿射包)}
@@ -2121,8 +2121,38 @@ Properties:
 \item For all matrices, there exists only one Moore–Penrose inverse.
 \item For any invertible matrix, there exists only one Moore–Penrose inverse, which is its multiplicative inverse.
 \eit
-\section{Transformation Matrices}
-\subsection{Groups}
+\section{Orthogonal matrix}
+We talk about the reals.
+\ssc{Orthogonal matrix}
+\sssc{Orthogonal matrix}
+An orthogonal matrix or simply orthogonal is a square matrix $A\in\bbR^{n\times n}$ whose columns form an orthonormal basis of $\bbR^n$.
+\sssc{Equivalent conditions of orthogonal matrix}
+The following conditions about a matrix $Q\in\bbR^{n\times n}$:
+\ben
+\item The columns of $Q$ form an orthonormal basis of $\bbR^n$.
+\item $Q^{\top}Q=I_n$
+\item $Q$ is invertible, and $Q^{\top}=Q^{-1}$.
+\item $Q$ preserves Euclidean inner product: $\aqty{Qu,Qv}=\aqty{u,v}$ for any $u,v\in\bbR^n$.
+\item $Q$ preserves Euclidean norm: $\norm{Qv}=\norm{v}$ for any $v\in\bbR^n$.
+\een
+\bpr
+1 to 2:
+
+\epr
+\ssc{Orthogonal transformation}
+\sssc{Orthogonal map/transformation}
+An orthogonal map/transformation $T\colon V\to W$ is a linear map between inner product spaces that preserves inner products:
+\[\aqty{T(u),T(v)}_W=\aqty{u,v}_V\]
+for all $u,v\in V$.
+\sssc{Orthogonal operator}
+An orthogonal operator is a linear operator that is an orthogonal transformation.
+\sssc{Matrix representation of orthogonal transformation}
+Let $T\colon V\to W$ be a linear transformation, $V$ be $n$-dimensional, $W$ be $m$-dimensional, $B,C$ be chosen ordered orthonormal basis of $V,W$ respectively, and $A=[T]^B_C$. Then $T$ is an orthogonal transformation iff
+\[A^{\top}A=I_n\]
+Moreover, if $m=n$, $A$ is an orthogonal matrix.
+TODO
+
+\ssc{Groups}
 \subsubsection{General linear group}
 The general linear group of degree $n$ over some field $F$ is the set of $n\times n$ invertible matrices over $F$, together with the operation of matrix multiplication, denoted as $\operatorname{GL}(n,F)$ or $\operatorname{GL}_n(F)$, or simply $\operatorname{GL}(n)$ if the field is understood. It is a topological group and a Lie group under operation $+$.
 
@@ -2185,45 +2215,6 @@ An orthogonal projection about a line that passes the original and with $(a,b)=\
 a^2 & ab \\
 ab & b^2
 \end{bmatrix}\]
-\subsubsection{Exmaple 1}
-\textbf{Question:} The cricle $\mathrm{C}: x^2+y^2=1$ is transformed by $\mathbf{A}=\begin{bmatrix}2&0\\0&3\end{bmatrix}$ to obtain a new curve $\mathrm{C}'$. Find the equation of $\mathrm{C}'$ and its area.
-
-\textbf{Answer:} 
-\[\begin{bmatrix}x'\\y'\end{bmatrix}=\mathbf{A}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}2x\\3y\end{bmatrix}\]
-\[\begin{cases}x'=2x\\y'=3y\end{cases}\Rightarrow \begin{cases}x=\frac{x'}{2}\\y=\frac{y'}{3}\end{cases}\]
-\[\qty(\frac{x'}{2})^2+\qty(\frac{y'}{3})^2=1\Rightarrow \frac{x'^2}{4}+\frac{y'^2}{9}=1\]
-\[\mathrm{C}'\colon\frac{x'^2}{4}+\frac{y'^2}{9}=1\]
-The area of $\mathrm{C}'$ is $\pi \cdot 2 \cdot 3 = 6\pi$. Since $\det(\mathbf{A}) = 6$, and the area of $\mathrm{C}$ is $\pi$, the area of $\mathrm{C}'$ equals $\det(\mathbf{A})$ multiplied by the area of $\mathrm{C}$.
-\subsubsection{Exmaple 2}
-\textbf{Question:} The line $\mathbf{L}: 4x - 3y = 5$ is transformed in the $x$-direction dependent on the $y$ coordination by twice and then in the $y$-direction dependent on the $x$ coordination by negative theee times to obtain a new line $\mathbf{L}'$. Find the equation of $\mathbf{L}'$.
-
-\textbf{Answer:} 
-\[\mathbf{A}=\begin{bmatrix}1&2\\-3&1\end{bmatrix}\]
-\[\mathbf{A}^{-1}=\frac{1}{7}\begin{bmatrix}1&-2\\3&1\end{bmatrix}\]
-\[\begin{bmatrix}x\\y\end{bmatrix}=\mathbf{A}^{-1}\begin{bmatrix}x'\\y'\end{bmatrix}=\begin{bmatrix}\frac{x'-2y'}{7}\\ \frac{3x'+y'}{7}\end{bmatrix}\]
-\[\mathbf{L}': 4\frac{x-2y}{7}+3\frac{3x+y}{7}=5\]
-\[\mathbf{L}': 5x+11y+35=0\]
-\subsubsection{Example 3}
-\textbf{Question:} Reflect the point $\mathrm{P}(5, 2)$ over the line $\mathbf{M}: x - y + 1 = 0$ to obtain a new point $\mathrm{Q}$. Find $\mathrm{Q}$.
-
-\textbf{Answer:} 
-
-Shift one unit to the right: $\mathbf{M}$ becomes $\mathbf{M}':x - y = 0$ and $\mathrm{C}$ becomes $\mathrm{C}'(6, 2)$.
-
-The reflection matrix is: 
-\[\mathbf{A} = \begin{bmatrix} 0 & 1 \ 1 & 0 \end{bmatrix}\]
-\[\mathrm{D}' = \mathbf{A} \mathrm{C}' = (2, 6)\]
-
-Shift one unit to the left: $\mathrm{D}(1, 6)$
-\subsubsection{Example 4}
-\textbf{Question:} The line $x+y-2=0$ is transformed by $\mathbf{A}=\begin{bmatrix}a&b\\1&2\end{bmatrix}\in\mathbb{R}^{2\times 2}$ to obtain a new line $2x+3y-4=0$. Find $a$ and $b$.
-
-\textbf{Answer:} 
-\[\mathbf{A}\begin{bmatrix}x\\ -x+2\end{bmatrix}=\begin{bmatrix}x'\\ \frac{-2x'+4}{3}\end{bmatrix}\]
-\[x-2x+4=\frac{-2x'+4}{3}\]
-\[x'=\frac{3}{2}x-4\]
-\[ax-bx-2b=x'=\frac{3}{2}x-4\]
-\[(a, b)=(-\frac{1}{2}, -2)\]
 \subsection{Transformation matrices in three-dimensional space}
 \subsubsection{Stretching (伸縮/縮放/拉伸)}
 The matrix associated with a stretch by a factor $h$ along the $x$-axis, a factor $k$ along the $y$-axis, and a factor $w$ along the $z$-axis is given by:
