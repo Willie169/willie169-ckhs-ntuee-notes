@@ -772,6 +772,8 @@ For any $v_j$, we have
 &=c_j\norm{v_j}^2
 \ea\]
 \epr
+If $\calB$ is orthonormal, that is,
+\[v=\sum_{n\in I}\langle v,v_n\rangle v_n\]
 For infinite basis, this does not guarantee convergence of any kind.
 \sssc{Gram–Schmidt process}
 The Gram–Schmidt process is an algorithm that converts a linearly independent set of vectors into an orthogonal (or orthonormal, with an additional normalization) set that spans the same subspace.
@@ -1971,7 +1973,7 @@ Solve row by row from the top. The top row gives $y_1=b_1$. For each following r
 Second, solve $Ux=y$, called backward substitution. Let $x=(x_1,\ldots,x_n)^\top$. If $m<n$, $x_{m+1},\ldots,x_n$ are free variables. Solve row by row from the bottom. The bottom row gives $x_m$ as a function of the free variables. For each following row $i$, substituting results of rows below gives $x_i$ as a function of the free variables.
 \subsubsection{Solving a system of linear equations using an LU decomposition with partial pivot}
 The system $Ax=b$ can be rewritten as $LUx=Pb$. Solve it using the LU decomposition $LU$.
-\section{Matrix Analysis (矩陣分析)}
+\section{Eigenvalue, eigenvector, and diagonalization}
 \subsection{Eigenvector or characteristic vector, eigenvalue, characteristic value, or characteristic root, and characteristic polynomial}
 \subsubsection{Eigenvector or characteristic vector, and eigenvalue, characteristic value, or characteristic root}
 Let $T\colon V\to V$ be a linear operator over an $n$-dimensional vector space $V$ over a field $F$. A nonzero vector $v\in V$ such that
@@ -2143,38 +2145,9 @@ For a symmetric matrix $A\in\bbR^{n\times n}$,
 \item $A$ is neutral semidefinte if all eigenvalues of it are zero.
 \item $A$ is indefinte otherwise.
 \eit
-\subsection{Generalized Inverse}
-\subsubsection{Generalized inverse or g-inverse (廣義逆)}
-A matrix $A^{\mathrm {g} }\in \mathbb {C} ^{n\times m}$ is a generalized inverse of a matrix $A\in \mathbb {C} ^{m\times n}$ if:
-\[AA^{\mathrm {g} }A=A.\]
-
-Properties:
-\bit
-\item For all matrices, there exists at least one generalized inverse, but it's not necessarily unique.
-\item For any invertible matrix, there exists only one generalized inverse, which is its multiplicative inverse.
-\eit
-\subsubsection{Reflexive generalized inverse (自反廣義逆)}
-A reflexive generalized inverse of a matrix $\mathbf{A}$ is defined as a matrix $\mathbf{A}^g$ such that:
-\[\mathbf{A}\mathbf{A}^g\mathbf{A}=\mathbf{A}\]
-\[\mathbf{A}^g\mathbf{A}\mathbf{A}^g=\mathbf{A}^g\]
-
-Properties:
-\bit
-\item For all matrices, there exists at least one reflexive generalized inverse, but it's not necessarily unique.
-\item For any invertible matrix, there exists only one reflexive generalized inverse, which is its multiplicative inverse.
-\eit
-\subsubsection{Moore–Penrose inverse (摩爾—彭若斯廣義逆) or pseudoinverse (偽逆或擬反)}
-A Moore–Penrose inverse of a matrix $\mathbf{A}$ is defined as a matrix $\mathbf{A}^+$ such that:
-\[\mathbf{A}\mathbf{A}^+\mathbf{A}=\mathbf{A}\]
-\[\mathbf{A}^+\mathbf{A}\mathbf{A}^+=\mathbf{A}^+\]
-\[\left(\mathbf{A}\mathbf{A}^{+}\right)^{*}=\mathbf{A}\mathbf{A}^{+}\]
-\[\left(\mathbf{A}^+\mathbf{A}\right)^{*}=\mathbf{A}^+\mathbf{A}\]
-
-Properties:
-\bit
-\item For all matrices, there exists only one Moore–Penrose inverse.
-\item For any invertible matrix, there exists only one Moore–Penrose inverse, which is its multiplicative inverse.
-\eit
+\bpr
+TODO
+\epr
 \sct{Transformation matrix of Euclidean vector space}
 \subsection{Two-dimensional space}
 \subsubsection{Degenerate matrices}
@@ -2483,10 +2456,76 @@ The special orthogonal group or rotation group of degree $n$ over some field $F$
 
 The Lie algebra of a special orthogonal group is denoted as the symbol of the special orthogonal group with $\operatorname{SO}$ replaced with $\operatorname{\mathfrak{so}}$.
 \ssc{Symmetric matrix}
-We talk about real matrices.
+\sssc{Eigenvector corresponding to distinct eigenvalue of symmetric matrix is orthogonal}
+If $u,v$ are eigenvectors of a symmetric matrix $A\in\bbR^{n\times n}$ that corresponds to distinct eigenvalues $\lambda,\mu$, then $u,v$ are orthogonal.
+\bpr
+\[\aqty{Au,v}=\aqty{\lambda u,v}=\lambda\aqty(u,v)\]
+\[\aqty{Au,v}=(Au)^\top v=u^\top A^\top v=u^\top Av=u^\top\mu v=\mu\aqty(u,v)\]
+So
+\[\aqty{u,v}=0\]
+\epr
+\sssc{Spectral decomposition theorem related}
+Let matrix $A\in\bbR^{n\times n}$ be symmetric, and $\{u_1,\ldots,u_n\}$ be an orthonormal basis for $\bbR^n$ consisting of eigenvectors of $A$ with corresponding eigenvalues $\lambda_1,\ldots,\lambda_n$. Then matrices $P_1,\ldots,P_n$ where
+\[P_i=u_iu_i^\top\]
+are symmetric
+\bpr
+\[(u_iu_i^\top)^\top=u_iu_i^\top\]
+\epr
+and such that the followings hold:
+\[\rank(P_i)=1\forall i\]
+\bpr
+Every column is a multiple of $u_i$. And $u_i\ne 0$.
+\epr
+\[P_i^2=P_i\forall i\]
+\bpr
+Use $u_i^\top u_i=\norm{u_i}^2=1$.
+\[P_i^2=u_iu_i^\top u_iu_i^\top=u_iu_i^\top=P_i\]
+\epr
+\[P_iP_j=O\forall i\ne j\]
+\bpr
+Use $u_i^\top u_j=\aqty{u_i,u_j}=0$.
+\[P_iP_j=u_iu_i^\top u_ju_j^\top=u_i0u_j^\top=O\]
+\epr
+\[P_iu_i=u_i\forall i\]
+\bpr
+Use $u_i^\top u_i=\norm{u_i}^2=1$.
+\[P_iu_i=u_iu_i^\top u_i=u_i=u_i\]
+\epr
+\[P_iu_j=0\forall i\ne j\]
+\bpr
+Use $u_i^\top u_j=\aqty{u_i,u_j}=0$.
+\[P_iu_j=u_iu_i^\top u_j=u_i0=0\]
+\epr
+\[A=\sum_{i=1}^n\lambda_iP_i\]
+\bpr
+Take the orthogonal series expansion of every $x\in\bbR^n$
+\[x=\sum_{i=1}^n\aqty{x,u_i}u_i=\sum_{i=1}^n\aqty{u_i,x}u_i=\sum_{i=1}^n(u_i^\top x)u_i\]
+\[\ba
+Ax
+&=\sum_{i=1}^n(u_i^\top x)Au_i\\
+&=\sum_{i=1}^n\lambda_iu_iu_i^\top x\\
+&=\sum_{i=1}^n\lambda_iP_ix
+\ea\]
+Thus
+\[A=\sum_{i=1}^n\lambda_iP_i\]
+\epr
+\sssc{Spectral decomposition theorem}
+Let $A\in\bbR^n$. Then, $A$ is symmetric iff there exists a diagonalization of $A$
+\[A=PDP^{-1}\]
+such that $P$ is orthogonal, called the spectral decomposition of $A$.
 
-
-
-
-
+Moreover, let $\{u_1,\ldots,u_n\}$ be an orthonormal basis for $\bbR^n$ consisting of eigenvectors of $A$ with corresponding eigenvalues $\lambda_1,\ldots,\lambda_n$, we can construct
+\[P=[u_1\ldots u_n]\]
+\[D=\diag(\lambda_1,\ldots,\lambda_n)\]
+\bpr
+If: Suppose
+\[A=PDP^{-1},P^\top=P^{-1}\]
+\[A^\top=(PDP^\top)^\top=PDP^\top=A\]
+Only if:
+\[A=\sum_{i=1}^n\lambda_iu_iu_i^\top\]
+\[P=[u_1\ldots u_n]\]
+\[D=\diag(\lambda_1,\ldots,\lambda_n)\]
+\[A=PDP^\top\]
+The $(i,j)$th entry of $P^\top P$ is $u_i^\top u_j$, which is 1 for $i=j$ and 0 for $i\ne j$. Thus, $P^\top P=I_n$.
+\epr
 \end{document}
