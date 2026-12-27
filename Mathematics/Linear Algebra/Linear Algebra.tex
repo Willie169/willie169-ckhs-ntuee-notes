@@ -460,6 +460,8 @@ Given two affine spaces $A$ and $B$ whose associated vector spaces are $\mathscr
 &b-a\mapsto f(b)-f(a)
 \end{aligned}\]
 is a well-defined linear map.
+\sssc{Affine operator}
+An affine map whose codomain is its domain.
 \subsubsection{Affine combination}
 An affine combination is a linear combination of points of an affine space or vector space where all coefficients sum up to 1.
 \subsubsection{Convex combination}
@@ -2173,6 +2175,126 @@ Properties:
 \item For all matrices, there exists only one Moore–Penrose inverse.
 \item For any invertible matrix, there exists only one Moore–Penrose inverse, which is its multiplicative inverse.
 \eit
+\sct{Transformation matrix of Euclidean vector space}
+\subsection{Two-dimensional space}
+\subsubsection{Degenerate matrices}
+Degenerate to 1 dimension ($(a\lor b)\land (d\lor e)\neq 0$):
+\[\begin{bmatrix}a & b\\ca & cb\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}ax+by \\ c(ax+by)\end{bmatrix}\]
+\[\begin{bmatrix}0 & 0\\d & e\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}0 \\ dx+ey\end{bmatrix}\]
+Degenerate to 0 dimension:
+\[\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}0 \\ 0\end{bmatrix}\]
+\subsubsection{Stretching (伸縮/縮放/拉伸)}
+A stretch is a linear transformation which scales all distances in a particular direction by a constant factor $k$ but does not affect distances in the perpendicular direction. If $k > 1$, it is really a "stretch"; if $k < 1$, it is a "compression"; if $k = 1$, it has no effect.
+
+The matrix associated with a stretch by a factor $h$ along the $x$-axis and a factor $k$ along the $y$-axis is given by:
+\[\begin{bmatrix}
+h & 0 \\
+0 & k
+\end{bmatrix}\]
+\subsubsection{Shearing (推移)}
+A shearing in the $x$-direction dependent on the $y$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & k \\
+0 & 1
+\end{bmatrix}\]
+A shearing in the $y$-direction dependent on the $x$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 \\
+k & 1
+\end{bmatrix}\]
+\subsubsection{Rotation (旋轉)}
+A rotation by an angle $\theta$ counterclockwise about the origin is given by:
+\[\begin{bmatrix}
+\cos(\theta) & -\sin(\theta) \\
+\sin(\theta) & \cos(\theta)
+\end{bmatrix}\]
+\subsubsection{Reflection (鏡射/反射)}
+A reflection about a line that passes the original and with $(a,b)=\sqrt{a^2+b^2}(\cos\theta,\sin\theta)$ being a vector in the direction of it is given by:
+\[\begin{bmatrix}
+\cos(2\theta) & \sin(2\theta) \\
+\sin(2\theta) & -\cos(2\theta)
+\end{bmatrix}=
+\frac{1}{a^2+b^2}\begin{bmatrix}
+a^2-b^2 & 2ab \\
+2ab & b^2-a^2
+\end{bmatrix}\]
+\subsubsection{Orthogonal projection (正射影)}
+An orthogonal projection about a line that passes the original and with $(a,b)=\sqrt{a^2+b^2}(\cos\theta,\sin\theta)$ being a vector in the direction of it is given by:
+\[\begin{bmatrix}
+\cos^2(\theta) & \cos(\theta)\sin(\theta) \\
+\cos(\theta)\sin(\theta) & \sin^2(\theta)
+\end{bmatrix}=
+\frac{1}{a^2+b^2}\begin{bmatrix}
+a^2 & ab \\
+ab & b^2
+\end{bmatrix}\]
+\subsection{Three-dimensional space}
+\subsubsection{Stretching (伸縮/縮放/拉伸)}
+The matrix associated with a stretch by a factor $h$ along the $x$-axis, a factor $k$ along the $y$-axis, and a factor $w$ along the $z$-axis is given by:
+\[\begin{bmatrix}
+h & 0 & 0 \\
+0 & k & 0 \\
+0 & 0 & w
+\end{bmatrix}\]
+\subsubsection{Shearing (推移)}
+A shearing in the $x$-direction dependent on the $y$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & k & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $x$-direction dependent on the $z$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & k \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $y$-direction dependent on the $x$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+k & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $y$-direction dependent on the $z$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & k \\
+0 & 0 & 1
+\end{bmatrix}\]
+A shearing in the $z$-direction dependent on the $x$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+k & 0 & 1
+\end{bmatrix}\]
+A shearing in the $z$-direction dependent on the $y$ coordination by a factor $k$ is given by:
+\[\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & k & 1
+\end{bmatrix}\]
+\subsubsection{Rotation (旋轉)}
+A rotation by an angle $\theta$ counterclockwise about a line that passes the original and with $(a,b,c)$ being a vector in the direction of it is given by:
+\[\frac{1}{a^2+b^2+c^2}\begin{bmatrix}
+a^2(1-\cos\theta)+\cos\theta & ab(1-\cos\theta)-c\sin\theta & ac(1-\cos\theta )+b\sin\theta\\
+bc(1-\cos\theta )+c\sin\theta & b^2(1-\cos\theta )+\cos\theta & bc(1-\cos\theta )-a\sin\theta\\
+ac(1-\cos\theta )-b\sin\theta & bc(1-\cos\theta )+a\sin\theta & c^2(1-\cos\theta )+\cos\theta \end{bmatrix}\]
+\subsubsection{Reflection (鏡射/反射)}
+A reflection about a plane $ax+by+cz=0$ is given by:
+\[\mathbf{I}-\frac{1}{a^2+b^2+c^2}\begin{bmatrix}
+2a^2 & 2ab & 2ac \\
+2ab & 2b^2 & 2bc \\
+2ac & 2bc & 2c^2
+\end{bmatrix},\]
+where $\mathbf{I}$ is the $3\times 3$ identity matrix.
+\subsubsection{Orthogona projection (正射影)}
+An orthogonal projection about a plane $ax+by+cz=0$ is given by:
+\[\mathbf{I}-\frac{1}{a^2 + b^2 + c^2}\begin{bmatrix}
+a^2 & ab & ac \\
+ab & b^2 & bc \\
+ac & bc & c^2
+\end{bmatrix}\]
+where $\mathbf{I}$ is the $3\times 3$ identity matrix.
 \section{Orthogonal matrix}
 We talk about the reals.
 \ssc{Orthogonal matrix}
@@ -2260,6 +2382,95 @@ Moreover, if $m=n$, $A$ is an orthogonal matrix.
 \ea\]
 \[\aqty{u,v}_V=[u]_B^\top[v]_B\]
 \epr
+\ssc{Rigid motion}
+\sssc{Rotation and reflection}
+Let $T$ be an orthogonal operator on Euclidean vector space with standard matrix $Q$.
+\bit
+\item If $\det(Q)=1$, then $T$ is a rotation.
+\item If $\det(Q)=-1$, then $T$ is a reflection.
+\eit
+We show that this is consistent with the form discussed earlier for two dimensions.
+\bpr
+Let
+\[Q=\begin{bmatrix}
+a & c \\
+b & d
+\end{bmatrix}\]
+Since $Q$ is orthogonal, $a^2+b^2=1$ and $c^2+d^2=1$. Thus there exists angles $\theta$ and $\mu$ such that $a=\cos\theta,b=\sin\theta,c=\cos\mu,d=\sin\mu$. Since the two columns are orthogonal, $ac+bd=\cos(\theta-\mu)=0$. Thus, we can take $\mu=\theta\pm\frac{\pi}{2}$.
+
+Case 1 $\mu=\theta+\frac{\pi}{2}$:
+\[\cos\mu=-\sin\theta,\sin\mu=\cos\theta\]
+Therefore,
+\[Q=\begin{bmatrix}
+\cos(\theta) & -\sin(\theta) \\
+\sin(\theta) & \cos(\theta)
+\end{bmatrix}\]
+and
+\[\det(Q)=1\]
+Case 2 $\mu=\theta-\frac{\pi}{2}$:
+\[\cos\mu=\sin\theta,\sin\mu=-\cos\theta\]
+Therefore,
+\[Q=\begin{bmatrix}
+\cos(\theta) & \sin(\theta) \\
+\sin(\theta) & -\cos(\theta)
+\end{bmatrix}\]
+and
+\[\det(Q)=-1\]
+\epr
+\sssc{Composition}
+\bit
+\item If orthogonal operators $T,U$ are both reflections or both rotations, then $TU$ is a rotation.
+\item If orthogonal operators $T,U$ are one reflection and one rotation, then $TU$ is a reflection.
+\eit
+\sssc{Rigid/Euclidean motion/transformation}
+A rigid motion $f$ on an Euclidean vector space $\bbR^n$ is a function $f\colon\bbR^n\to\bbR^n$ that preserves Euclidean distance:
+\[\|f(u)-f(v)\|=\|u-v\|\]
+for all $u,v\in\bbR^n$.
+\sssc{Translation}
+A translation $f$ on an Euclidean vector space $\bbR^n$ is a function $f\colon\bbR^n\to\bbR^n$:
+\[f(v)=v+b\]
+for some constant $b\in\bbR^n$.
+\sssc{Linear rigid motion is orthogonal}
+Let $T\colon\bbR^n\to\bbR^n$ be a function. The following statements are equivalent:
+\ben
+\item $T$ is a linear operator and a rigid motion.
+\item $T$ is a rigid motion and $T(0)=0$.
+\item $T$ is orthogonal.
+\een
+\bpr
+1 to 2: By definition of linear map.
+
+2 to 1,3:
+\[\ba
+2\aqty{T(x),T(y)}
+&=\norm{T(x)}^2+\norm{T(y)}^2-\norm{T(x)-T(y)}^2\\
+&=\norm{x}^2+\norm{y}^2-\norm{x-y}^2\\
+&=2\aqty{x,y}
+\ea\]
+\[\ba
+\aqty{T(ax+by)-aT(x)-bT(y),T(z)}
+&=\aqty{ax+by,z}-a\aqty{x,z}-b\aqty{y,z}\\
+&=0
+\ea\]
+\[T(ax+by)-aT(x)-bT(y)=0\]
+So $T$ is linear and preserves inner product.
+
+3 to 1:
+\[\ba
+\norm{T(x)-T(y)}^2
+&=\norm{T(x-y)}^2\\
+&=\norm{x-y}^2
+\ea\]
+\epr
+\sssc{Decomposition of rigid motion}
+A rigid motion $T\colon\bbR^n\to\bbR^n$ is a composition of an orthogonal operator (i.e. rotation or reflection) and a translation, i.e.,
+\[T(x)=Qx+b\]
+for some orthogonal operator $Q$ and $b\in\bbR^n$.
+
+Moreover, $b=T(0)$.
+\bpr
+Let $b=T(0)$, $S(x)=T(x)-b$. $S$ is a rigid motion and $S(0)=0$, thus $S$ is an orthogonal operator.
+\epr
 \ssc{Groups}
 \subsubsection{General linear group}
 The general linear group of degree $n$ over some field $F$ is the set of $n\times n$ invertible matrices over $F$, together with the operation of matrix multiplication, denoted as $\operatorname{GL}(n,F)$ or $\operatorname{GL}_n(F)$, or simply $\operatorname{GL}(n)$ if the field is understood. It is a topological group and a Lie group under operation $+$.
@@ -2271,140 +2482,11 @@ The orthogonal group or general orthogonal group of degree $n$ over some field $
 The special orthogonal group or rotation group of degree $n$ over some field $F$ is a subgroup of the orthogonal group of degree $n$ over some field $F$ such that for any matrix in it, the determinant is 1, that is, it preserves the orientation, denoted as $\operatorname{SO}(n,F)$ or $\operatorname{SO}_n(F)$, or simply $\operatorname{SO}(n)$ if the field is understood. An element of a special orthogonal group is called an rotational matrix. It is a topological group and a Lie group under operation $+$.
 
 The Lie algebra of a special orthogonal group is denoted as the symbol of the special orthogonal group with $\operatorname{SO}$ replaced with $\operatorname{\mathfrak{so}}$.
+\ssc{Symmetric matrix}
+We talk about real matrices.
 
 
 
 
-\subsection{Transformation matrices in two-dimensional space}
-\subsubsection{Degenerate matrices}
-Degenerate to 1 dimension ($(a\lor b)\land (d\lor e)\neq 0$):
-\[\begin{bmatrix}a & b\\ca & cb\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}ax+by \\ c(ax+by)\end{bmatrix}\]
-\[\begin{bmatrix}0 & 0\\d & e\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}0 \\ dx+ey\end{bmatrix}\]
-Degenerate to 0 dimension:
-\[\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix}=\begin{bmatrix}0 \\ 0\end{bmatrix}\]
-\subsubsection{Stretching (伸縮/縮放/拉伸)}
-A stretch is a linear transformation which scales all distances in a particular direction by a constant factor $k$ but does not affect distances in the perpendicular direction. If $k > 1$, it is really a "stretch"; if $k < 1$, it is a "compression"; if $k = 1$, it has no effect.
 
-The matrix associated with a stretch by a factor $h$ along the $x$-axis and a factor $k$ along the $y$-axis is given by:
-\[\begin{bmatrix}
-h & 0 \\
-0 & k
-\end{bmatrix}\]
-\subsubsection{Shearing (推移)}
-A shearing in the $x$-direction dependent on the $y$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & k \\
-0 & 1
-\end{bmatrix}\]
-A shearing in the $y$-direction dependent on the $x$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & 0 \\
-k & 1
-\end{bmatrix}\]
-\subsubsection{Rotation (旋轉)}
-A rotation by an angle $\theta$ counterclockwise about the origin is given by:
-\[\begin{bmatrix}
-\cos(\theta) & -\sin(\theta) \\
-\sin(\theta) & \cos(\theta)
-\end{bmatrix}\]
-\subsubsection{Reflection (鏡射/反射)}
-A reflection about a line that passes the original and with $(a,b)=\sqrt{a^2+b^2}(\cos\theta,\sin\theta)$ being a vector in the direction of it is given by:
-\[\begin{bmatrix}
-\cos(2\theta) & \sin(2\theta) \\
-\sin(2\theta) & -\cos(2\theta)
-\end{bmatrix}=
-\frac{1}{a^2+b^2}\begin{bmatrix}
-a^2-b^2 & 2ab \\
-2ab & b^2-a^2
-\end{bmatrix}\]
-\subsubsection{Orthogonal projection (正射影)}
-An orthogonal projection about a line that passes the original and with $(a,b)=\sqrt{a^2+b^2}(\cos\theta,\sin\theta)$ being a vector in the direction of it is given by:
-\[\begin{bmatrix}
-\cos^2(\theta) & \cos(\theta)\sin(\theta) \\
-\cos(\theta)\sin(\theta) & \sin^2(\theta)
-\end{bmatrix}=
-\frac{1}{a^2+b^2}\begin{bmatrix}
-a^2 & ab \\
-ab & b^2
-\end{bmatrix}\]
-\subsection{Transformation matrices in three-dimensional space}
-\subsubsection{Stretching (伸縮/縮放/拉伸)}
-The matrix associated with a stretch by a factor $h$ along the $x$-axis, a factor $k$ along the $y$-axis, and a factor $w$ along the $z$-axis is given by:
-\[\begin{bmatrix}
-h & 0 & 0 \\
-0 & k & 0 \\
-0 & 0 & w
-\end{bmatrix}\]
-\subsubsection{Shearing (推移)}
-A shearing in the $x$-direction dependent on the $y$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & k & 0 \\
-0 & 1 & 0 \\
-0 & 0 & 1
-\end{bmatrix}\]
-A shearing in the $x$-direction dependent on the $z$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & 0 & k \\
-0 & 1 & 0 \\
-0 & 0 & 1
-\end{bmatrix}\]
-A shearing in the $y$-direction dependent on the $x$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & 0 & 0 \\
-k & 1 & 0 \\
-0 & 0 & 1
-\end{bmatrix}\]
-A shearing in the $y$-direction dependent on the $z$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & 0 & 0 \\
-0 & 1 & k \\
-0 & 0 & 1
-\end{bmatrix}\]
-A shearing in the $z$-direction dependent on the $x$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & 0 & 0 \\
-0 & 1 & 0 \\
-k & 0 & 1
-\end{bmatrix}\]
-A shearing in the $z$-direction dependent on the $y$ coordination by a factor $k$ is given by:
-\[\begin{bmatrix}
-1 & 0 & 0 \\
-0 & 1 & 0 \\
-0 & k & 1
-\end{bmatrix}\]
-\subsubsection{Rotation (旋轉)}
-A rotation by an angle $\theta$ counterclockwise about a line that passes the original and with $(a,b,c)$ being a vector in the direction of it is given by:
-\[\frac{1}{a^2+b^2+c^2}\begin{bmatrix}
-a^2(1-\cos\theta)+\cos\theta & ab(1-\cos\theta)-c\sin\theta & ac(1-\cos\theta )+b\sin\theta\\
-bc(1-\cos\theta )+c\sin\theta & b^2(1-\cos\theta )+\cos\theta & bc(1-\cos\theta )-a\sin\theta\\
-ac(1-\cos\theta )-b\sin\theta & bc(1-\cos\theta )+a\sin\theta & c^2(1-\cos\theta )+\cos\theta \end{bmatrix}\]
-\subsubsection{Rodrigues' rotation formula}
-If $\mb{v},\mb{k}\in\bbR^3$ and $\mb{k}$ is a unit vector describing an axis of rotation about which $\mb{v}$ rotates by an angle $\theta$ according to the right hand rule, the Rodrigues formula for the rotated vector $\mb{v}_r$ is 
-\[\mb{v}_r=\mb{v}\cos\theta+(\mb{k}\times\mb{v})\sin\theta+\mb{k}(\mb{k}\cdot\mb{v})(1-\cos\theta).\]
-The skew-symmetric matrix $\mb{K}$ in Lie algebra $\operatorname{\mathfrak{so}}(3)$ that generates the one-parameter subgroup of $\operatorname{SO}(3)$:
-\[\mb{R}(\theta)=\exp(\theta\mb{K}),\]
-such that
-\[\mb{v}_r=\mb{R}(\theta)\mb{v},\]
-is given by
-\[\mb{K}\mb{v}=\mb{k}\times\mb{v},\quad \forall \mb{v}\in\bbR^3,\]
-and
-\[\mb{R}(\theta)=\mb{I}+\sin\theta\mb{K}+(1-\cos\theta)\mb{K}^2,\]
-where $\mb{I}$ is the $3\times 3$ identity matrix.
-\subsubsection{Reflection (鏡射/反射)}
-A reflection about a plane $ax+by+cz=0$ is given by:
-\[\mathbf{I}-\frac{1}{a^2+b^2+c^2}\begin{bmatrix}
-2a^2 & 2ab & 2ac \\
-2ab & 2b^2 & 2bc \\
-2ac & 2bc & 2c^2
-\end{bmatrix},\]
-where $\mathbf{I}$ is the $3\times 3$ identity matrix.
-\subsubsection{Orthogona projection (正射影)}
-An orthogonal projection about a plane $ax+by+cz=0$ is given by:
-\[\mathbf{I}-\frac{1}{a^2 + b^2 + c^2}\begin{bmatrix}
-a^2 & ab & ac \\
-ab & b^2 & bc \\
-ac & bc & c^2
-\end{bmatrix}\]
-where $\mathbf{I}$ is the $3\times 3$ identity matrix.
 \end{document}
-
