@@ -646,9 +646,19 @@ The standard matrix (if there is) of $\proj_U$ is denoted $P_U$.
 \sssc{Composition with itself of an orthogonal projection is itself}
 \[\proj_U\circ\proj_U=\proj_U\]
 \sssc{Closest vector property or best approximation property}
-Let $V$ be an inner product space, $W$ a finite-dimensional subspace of $V$, and $v\in V$. Let $\proj_W$ denote the orthogonal projection onto $W$. Then
-\[\proj_W(v)=\argmin_{w\in W}\norm{v-w}\]
-
+Let $V$ be an inner product space, $W$ a finite-dimensional subspace of $V$, and $v\in V$. Let $\proj_W$ denote the orthogonal projection onto $W$. Then $\proj_W(v)$ is the unique $\argmin_{w\in W}\norm{v-w}$.
+\bpr
+Let
+\[p=\proj_W(v)\]
+\[v-p\in W^{\perp}\]
+For any $w\in W$,
+\[v-w=(v-p)+(p-w)\]
+\[p-w\in W\]
+Therefore, these two vectors are orthogonal. By Pythagorean theorem,
+\[\norm{v-w}^2=\norm{v-p}^2+\norm{p-w}^2\ge\norm{v-p}^2\]
+\[\norm{v-w}\ge\norm{v-p}\]
+Equality holds iff $w=p$. Thus, $p$ is the unique closest vector in $W$ to $v$.
+\epr
 \subsubsection{Orthogonal projection on vector}
 An orthogonal projection $\proj_u$ on a vector $u$ in a vector space $V$ over field $F$ is the orthogonal projection $\proj_U$ on the subspace $U$ defined as:
 \[U=\{au\colon a\in F\}\]
@@ -1343,10 +1353,10 @@ For a linear map $T$ between two finite-dimensional vector spaces with $\calB\to
 \subsubsection{System of equations (方程組)}
 A solution to a system of equations is a choice of variables such that all equations are satisfied. Two systems of equations are called equivalent if they have exactly the same set of solutions.
 \begin{itemize}
-\item\tb{Consistent system (相容方程組)}: A system of equations is consistent iff it has at least one solution.
-\item\tb{Inconsistent/contradictory system (相容方程組)}: A system of equations is inconsistent or contradictory iff it has no solution.
-\item\tb{Dependent system (相依方程組)}: A consistent system of equations is dependent iff it has infinitely many solutions.
-\item\tb{Independent system (獨立方程組)}: A system of equations is independent iff it has finitely many solutions.
+\item Consistent system: A system of equations is consistent iff it has at least one solution.
+\item Inconsistent/contradictory system: A system of equations is inconsistent or contradictory iff it has no solution.
+\item Dependent system: A consistent system of equations is dependent iff it has infinitely many solutions.
+\item Independent system: A system of equations is independent iff it has finitely many solutions.
 \end{itemize}`
 \subsubsection{Linear Equation (線性方程)}
 A linear equation is an equation that may be put in the from:
@@ -1470,20 +1480,24 @@ and
 \subsection{Subspaces of matrices and linear maps}
 \subsubsection{Four fundamental subspaces of a matrix (矩陣的四大子空間)}
 The four fundamental subspaces of a matrix are the row space, column space, null space, and left null space.
-\subsubsection{Column space (zh-hant: 行/zh-hans: 列空間)}
-The column space of $\mathbf{A}$, denoted as \(\operatorname{Col}(\mathbf{A})\) or $\mathrm{\mathbf{C}}(\mathbf{A})$, is defined as the span of the set of column vectors of $\mathbf{A}$.
+\subsubsection{Column space}
+The column space of $A\in F^{m\times n}$, denoted as \(\operatorname{Col}(A)\) or $\mathrm{\mathbf{C}}(A)$, is defined as the span of the set of column vectors of $A$, which is a subspace of $F^m$.
 
-If $\mathbf{A}$ is the $\calB\to\calC$-matrix of a linear map $T\colon V\to W$ for any bases $\calB,\calC$, then $[T(V)]_{\calC}$ is $\Col(\mathbf{A})$.
-\subsubsection{Row space (zh-hant: 列/zh-hans: 行空間)}
-The row space of $\mathbf{A}$, denoted as \(\operatorname{Row}(\mathbf{A})\), is defined as the span of the set of the row vectors of $\mathbf{A}$, that is, $\operatorname{Col}(\mathbf{A}^{\top})$.
+If $A$ is the $\calB\to\calC$-matrix of a linear map $T\colon V\to W$ for any bases $\calB,\calC$, then $[T(V)]_{\calC}$ is $\Col(A)$.
+
+Suppose $A\in F^{m\times n}$ and $x\in F^n$. Then $Ax\in\Col(A)$.
+\subsubsection{Row space}
+The row space of $A\in F^{m\times n}$, denoted as \(\operatorname{Row}(A)\), is defined as the span of the set of the row vectors of $A$, that is, $\operatorname{Col}(A^{\top})$, which is a subspace of $F^n$.
+
+Suppose $A\in F^{m\times n}$ and $x\in F^m$. Then $(x^{\top}A)^{\top}\in\Row(A)$.
 \subsubsection{Null space (零空間), kernel (核), or kernel space (核空間)}
-The kernel of a linear map $L\colon V\to W$, denoted as $\ker(L)$ or $\Null(L)$, is defined as:
+The null space, kernel, or kernel space of a linear map $L\colon V\to W$, denoted as $\ker(L)$ or $\Null(L)$, is defined as:
 \[\ker(L)=\{v\in V\colon L(v)=0\}.\]
 The dimension of it is called nullity (零化度).
 
-If $\mb{A}$ is the $\calB\to\calC$-matrix of $L$, then the solution set of
-\[[\mb{A}\mb{x}]_{\calC}=\mb{0}\]
-is $[\ker(L)]_{\calB}$, and $[\ker(L)]_{\calB}$ is also denoted as $\ker(\mb{A})$ or $\Null(\mb{A})$.
+If $A$ is the $\calB\to\calC$-matrix of $L$, then the solution set of
+\[[A\mb{x}]_{\calC}=\mb{0}\]
+is $[\ker(L)]_{\calB}$, and $[\ker(L)]_{\calB}$ is also denoted as $\ker(A)$ or $\Null(A)$.
 \subsubsection{Left null space (左零空間), left kernel (左核), or left kernel space (左核空間)}
 The left null space of a linear map $L\colon V\to W$ is defined as $\ker(L^{-1})$. The dimension of it is called left nullity.
 \subsubsection{Image space (像空間) or range (值域)}
@@ -1816,6 +1830,24 @@ C^{\top}(x-Px)
 &=0
 \ea\]
 \epr
+\ssc{Method of least squares}
+\sssc{Method of least squares}
+The method of least squares is a method for finding a solution of minimum sum of squared error. Consider a linear system
+\[Ax=b\]
+where $A\in\bbR^{m\times n},x\in\bbR^n,b\in\bbR^m$ and $m>n$. Such system may be inconsistent. Instead of seeking an exact solution, we seek the least-square solution
+\[x=\argmin_x\sum_{i=1}^m\qty(\sum_{j=1}^na_{ij}x_j-b_i)^2\]
+\sssc{Normal equation}
+The least-square solution is given by
+\[A^{\top}Ax=A^{\top}b\]
+called normal equation.
+\bpr
+Recall that the columns of $A$ span $\Col(A)\subseteq\bbR^m$, and $Ax\in\Col(A)$. Therefore, finding the least-square solution is equivalent to finding the vector in $\Col(A)$ that is closest to $b$, that is,
+\[Ax=\proj_{\Col(A)}(b)\]
+Thus
+\[b-Ax\in\Col(A)^{\perp}=\Null(A^{\top})\]
+That is,
+\[A^{\top}(b-Ax)=0\]
+\epr
 \subsection{Partitioning}
 \subsubsection{Partitioning}
 We can break up any matrix by drawing horizontal and vertical lines within the matrix, which divides the matrix into a two-dimensional array of submatrices called blocks. The resulting array is called a partition of the matrix, and the process of forming these blocks is called partitioning.
@@ -2031,8 +2063,8 @@ then
 \[A^n=PD^nP^{-1},\quad n\in\bbN_0\]
 Moreover, if $A$ is invertible, then
 \[A^n=PD^nP^{-1},\quad n\in\bbZ\]
-\subsubsection{Eigenvalues Test of Definiteness for Symmetric Hessians of Scalar Fields}
-For a symmetric matrix $A$,
+\subsubsection{Eigenvalues Test of Definiteness for Real Symmetric Matrix}
+For a symmetric matrix $A\in\bbR^{n\times n}$,
 \bit
 \item $A$ is positive definte if all eigenvalues of it are positive.
 \item $A$ is negative definte if all eigenvalues of it are negative.
@@ -2041,7 +2073,7 @@ For a symmetric matrix $A$,
 \item $A$ is neutral semidefinte if all eigenvalues of it are zero.
 \item $A$ is indefinte otherwise.
 \eit
-\subsection{Generalized Definition of Inverse}
+\subsection{Generalized Inverse}
 \subsubsection{One-sided inverse (單邊逆)}
 \begin{itemize}
 \item Right inverse (右逆): For any $n\times m$ matrix $A$ with rank $\mathrm {rank}(A)=n$, there exists an $m\times n$ matrix $A_{\mathrm {R} }^{-1}$, called the right inverse of $\mb{A}$, such that
