@@ -10,6 +10,7 @@ for tree={circle,draw}
 \author{沈威宇}
 \date{\temtoday}
 \titledoc
+% TODO: Red-black tree, AA tree, and binary, binomial, Fibonacci heaps with all priority queue operations implementation
 \ch{Data Structure and Algorithm}
 \sct{Linear Data Structures}
 \ssc{Unordered list}
@@ -819,7 +820,7 @@ Thus, color of nodes and color of edges can be deduced from each other, and only
 As a BST with color and external nodes, we conclude that a red-black tree is a BST that has the following properties:
 \begin{itemize}
 \item Each node is colored red or black. / Every edge is colored red or black.
-\item Root and all external leaves are black. / Edges to external nodes are black.
+\item Root and all external nodes are black. / Edges to external nodes are black.
 \item No-consecutive-red property: No root-to-external-node path has two consecutive red nodes. / No root-to-external-node path has two consecutive red edges.
 \item Constant black-height property: All root-to-external-node paths have the same number of black nodes. / All root-to-external-node paths have the same number of black edges.
 \end{itemize}
@@ -828,7 +829,7 @@ We also define:
 \item Black depth: The black depth of a node or external node $N$ is defined as the number of black nodes in the root-to-$N$ path (including $N$ and not including root), that is, the number of black edges in the root-to-$N$ path.
 \item Black height: The black height of a node $N$ is defined as the number of black nodes (including external node and not including $N$) in any $N$-to-external-node path, that is, the number of black edges in any $N$-to-external-node path. The black height of an external node is defined as 0. The black height of the tree is defined as the black height of the root, that is, the black depth of any leaf.
 \end{itemize}
-We will denote the number of internal nodes $n$ and the black height $b$.
+We will denote the number of nodes (excluding external nodes) $n$ and the black height $b$.
 \sssc{Relation of black height, height, and numbers of nodes}
 \[b\le h\le 2b\]
 \[2^b-1\le n\le 4^b-1\]
@@ -922,6 +923,27 @@ As a BST with level, we conclude that an AA tree is a BST that has the following
 \item The level of every right grandchild is strictly less than that of its grandparent.
 \item Every node of level greater than one has two children.
 \eit
+We will denote the number of nodes $n$ and the level of the tree $l$.
+\sssc{Relation of level and numbers of nodes}
+\[2^l-1\le n\le 3^l-1\]
+\bpr
+Given level $l$, let the minimum and maximum number of nodes be $N_l$ and $M_l$.
+\[N_1=1\]
+\[N_{l+1}=2N_l+1\qc l\in\bbN\]
+\[N_l=A2^l+B\]
+\[N_1=2A+B=1\]
+\[N_2=4A+B=3\]
+\[A=1,B=-1\]
+\[N_l=2^l-1\]
+\[M_l=2\]
+\[M_{l+1}=2+3M_l\qc l\in\bbN\]
+\[M_l=A3^l+B\]
+\[M_1=3A+B=2\]
+\[M_2=9A+B=8\]
+\[A=1,B=-1\]
+\epr
+\[\log_3(n+1)\le l\le\log_2(n+1)\]
+\[l=O(\log n)\]
 \sssc{Skew}
 For a node $a$, $\operatorname{skew}(a)$ removes a left horizontal link from $a$ to node $b$ by doing a right single rotation on $a,b$ and returns $a$. After skew, a right horizontal link exists from $b$ to $a$. Thus, a skew may create consecutive right horizontal links from $b$ to $a$ to the right child of $a$.
 \sssc{Split}
