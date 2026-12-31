@@ -987,13 +987,15 @@ Let the parent of the removed node be $c$. Iteratively do the following steps:
 \item Assign the parent of $c$ to $c$.
 \een
 \sssc{Number of split in consecutive insertions}
-Let the minimum and maximum number of split operations performed while building an AA tree of level $l$ by consecutive constructions be $S_l$ and $T_l$.
+Let the minimum and maximum number of split operations and the minimum and maximum number of skew operations performed while building an AA tree of level $l$ by consecutive insertions of distinct keys be $S_l,T_l,J_l,K_l$.
 \[S_l=2^l-l-1\]
-\[T_l=\frac{3^l-2l-1}{2}\]
+\[T_l=\frac{3^l}{2}-l-\frac{1}{2}\]
+\[J_l=0\]
+\[K_l=\frac{3^{l+1}}{2}-2l-\frac{3}{2}\]
 \bpr
 Each split or insertion adds total levels by 1.
 
-Minimum case: A root of level $l$ with two subtrees of level $l-1$. And the promotion of level of root requires $l-1$ splits.
+Minimum split: A root of level $l$ with two subtrees of level $l-1$. And the promotion of level of root requires $l-1$ splits.
 \[S_1=0\]
 \[S_{l+1}=2S_l+l-1\qc l\in\bbN\]
 \[S_l=A2^l+Bl+C\]
@@ -1003,7 +1005,7 @@ Minimum case: A root of level $l$ with two subtrees of level $l-1$. And the prom
 \[2A+B=1,4A+B=3\]
 \[A=1,B=-1,C=-1\]
 \[S_l=2^l-l-1\]
-Minimum case: A root of level $l$ with left subtrees of level $l-1$ and a right child of level $l$ with two subtrees of level $l-1$. And the promotions of levels of root and its right child requires $2(l-1)$ splits.
+Maximum split: A root of level $l$ with left subtrees of level $l-1$ and a right child of level $l$ with two subtrees of level $l-1$. And the promotions of levels of root and its right child requires $2(l-1)$ splits.
 \[T_l=0\]
 \[T_{l+1}=3T_l+2l-2\qc l\in\bbN\]
 \[T_l=A3^l+Bl+C\]
@@ -1012,6 +1014,15 @@ Minimum case: A root of level $l$ with left subtrees of level $l-1$ and a right 
 \[T_3=27A+3B+C=10\]
 \[6A+B=2,18A+B=8\]
 \[A=\frac{1}{2},B=-1,C=-\frac{1}{2}\]
+Minimum skew: Insertions in increasing give no skew.
+\[J_l=0\]
+Maximum skew: Count the maximum number of left horizontal links that can be created during the construction. A left horizontal link can only be created in two ways: insertion as left child and split operation that promotes a node into becoming a left horizontal child. Thus, an insertion as root and a split that increases the level of the tree cannot cause skew. Therefore,
+\[K_l\le n-1+T_l-(l-1)\le 3^l-1-1+\frac{3^l}{2}-l-\frac{1}{2}-l+1=\frac{3^{l+1}}{2}-2l-\frac{3}{2}\]
+To show that this bound is attainable, we prove that for every intermediate tree of level $l$, an insertion can always be chosen to satisfy it:
+\bit
+\item Case that the tree is not a maximum tree of its level: There exists a node $N$ that corresponds to a 2-node. If $N$ is a leaf, insert a key that becomes its left child. Otherwise, let $X$ be the leftmost path of the subtree rooted at $N$, and repeatedly insert keys that is smaller than $X$ and larger than all keys in the tree that are smaller than $X$ until $N$ becomes a 3-node, in which since all insertions occur on the leftmost path, each split promotes a node as left horizontal child.
+\item Case that the tree is a maximum tree of level $<l$: Insert a key that is smaller than all keys in the tree, in which a left horizontal link is created and each split promotes a node as left horizontal child.
+\eit
 \epr
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
