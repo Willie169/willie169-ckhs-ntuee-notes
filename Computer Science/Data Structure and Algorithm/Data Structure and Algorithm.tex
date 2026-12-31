@@ -500,7 +500,7 @@ Given a BST and a value $x$, splitting the BST at $x$ returns two new BSTs, one 
 \item Splay $y$.
 \item Split its right subtree, which is $R$, from the rest of the tree, which is $L$.
 \end{enumerate}
-\sssc{Insertion}
+\sssc{Bottom-up insertion}
 To insert a value $x$ into a splay tree, there are two ways: either
 \begin{enumerate}
 \item Insert $x$ as with a normal BST.
@@ -511,7 +511,7 @@ or
 \item Split at $x$. However, if $x$ is found in the tree, stop after splaying $x$.
 \item Create a new tree with $x$ as root and the two split trees as its subtrees.
 \end{enumerate}
-\sssc{Deletion}
+\sssc{Bottom-up deletion}
 To delete a node $x$ from a splay tree: either
 \begin{enumerate}
 \item Search for $x$.
@@ -928,6 +928,8 @@ We will denote the number of nodes $n$ and the level of the tree $l$.
 \[2^l-1\le n\le 3^l-1\]
 \bpr
 Given level $l$, let the minimum and maximum number of nodes be $N_l$ and $M_l$.
+
+Minimum case: A root of level $l$ with two subtrees of level $l-1$.
 \[N_1=1\]
 \[N_{l+1}=2N_l+1\qc l\in\bbN\]
 \[N_l=A2^l+B\]
@@ -935,8 +937,9 @@ Given level $l$, let the minimum and maximum number of nodes be $N_l$ and $M_l$.
 \[N_2=4A+B=3\]
 \[A=1,B=-1\]
 \[N_l=2^l-1\]
+Minimum case: A root of level $l$ with left subtrees of level $l-1$ and a right child of level $l$ with two subtrees of level $l-1$.
 \[M_l=2\]
-\[M_{l+1}=2+3M_l\qc l\in\bbN\]
+\[M_{l+1}=3M_l+2\qc l\in\bbN\]
 \[M_l=A3^l+B\]
 \[M_1=3A+B=2\]
 \[M_2=9A+B=8\]
@@ -983,6 +986,33 @@ Let the parent of the removed node be $c$. Iteratively do the following steps:
 \item Rebalance $c$.
 \item Assign the parent of $c$ to $c$.
 \een
+\sssc{Number of split in consecutive insertions}
+Let the minimum and maximum number of split operations performed while building an AA tree of level $l$ by consecutive constructions be $S_l$ and $T_l$.
+\[S_l=2^l-l-1\]
+\[T_l=\frac{3^l-2l-1}{2}\]
+\bpr
+Each split or insertion adds total levels by 1.
+
+Minimum case: A root of level $l$ with two subtrees of level $l-1$. And the promotion of level of root requires $l-1$ splits.
+\[S_1=0\]
+\[S_{l+1}=2S_l+l-1\qc l\in\bbN\]
+\[S_l=A2^l+Bl+C\]
+\[S_1=2A+B+C=0\]
+\[S_2=4A+2B+C=1\]
+\[S_3=8A+3B+C=4\]
+\[2A+B=1,4A+B=3\]
+\[A=1,B=-1,C=-1\]
+\[S_l=2^l-l-1\]
+Minimum case: A root of level $l$ with left subtrees of level $l-1$ and a right child of level $l$ with two subtrees of level $l-1$. And the promotions of levels of root and its right child requires $2(l-1)$ splits.
+\[T_l=0\]
+\[T_{l+1}=3T_l+2l-2\qc l\in\bbN\]
+\[T_l=A3^l+Bl+C\]
+\[T_1=3A+B+C=0\]
+\[T_2=9A+2B+C=2\]
+\[T_3=27A+3B+C=10\]
+\[6A+B=2,18A+B=8\]
+\[A=\frac{1}{2},B=-1,C=-\frac{1}{2}\]
+\epr
 \ssc{An implementation of binary tree, BST, AVL tree, and splay tree in C++}
 \lstinputlisting[language=C++]{binary_tree.h}
 \sct{Heap and priority queue}
@@ -1046,7 +1076,7 @@ Swap the keys of the root and the rightmost leaf, delete the rightmost leaf, and
 \sssc{Marge heaps of same heights where one is perfect}
 Suppose we are given a perfect binary heap $P$ and a binary heap $Q$, both of height $h$. We can take the rightmost element of $Q$ as the new root, $P$ as its left subtree, and $Q$ as its right subtree, and percolate the root down to obtain a binary heap of height $h+1$.
 \sssc{Construction}
-To construct (aka make) a heap from an array of keys of size $n$, since the leaves are already valid binary heaps, we recursively merge them to trees of increasing height until all keys are merged in a tree.
+We want to construct (aka make) a heap a unordered array of $n$ nodes. Since the leaves are already valid binary heaps, we recursively merge them to trees of increasing height until all keys are merged in a tree. In each step of merging into tree of height $h$, we take two trees of height $h-1$ and assign them as children of a remaining node $r$ and percolate $r$ down, except that at $h=2$, the rightmost ones may need no child or only one child.
 
 In array representation, the rightmost leaf has index $n-1$, whose parent, which is the internal node with the largest index, has index $\floor{\frac{n-1-1}{2}}=\floor{\frac{n}{2}}-1$. Thus, we construct by iteratively percolating down nodes of index $\floor{\frac{n}{2}}-1$ down to 0.
 
@@ -1302,7 +1332,7 @@ Consolidation is an operation to make no two roots have same degree in the heap.
 \een
 We'll analyze time complexity later.
 \sssc{Delete minimum (min-heap) / maximum (max-heap)}
-Delete the minimum pointed by the minimum pointer, concatenate the children list of it into the root list, and consolidate.
+Delete the minimum pointed by the minimum pointer, concatenate the children list of it into the root list without updating the minimum pointer, and consolidate.
 
 We'll analyze time complexity later.
 \sssc{Decrease (min-heap) / increase (max-heap) -key}
@@ -1442,6 +1472,24 @@ A min-priority queue can be implemented as a Fibonacci heap. The time complexiti
 \item merge / union: $O(1)$.
 \item delete: worst-case $O(n)$ and amortized $O(\log n)$.
 \eit
+\ssc{Median-heap}
+\sssc{Median-heap}
+A median-heap consists of a max-heap $L$ and a min-heap $R$ with the constraints that
+\bit
+\item the maximum key of $L$, hereafter denoted $\max(L)$, is less than or equal to the minimum key of $R$, hereafter denoted as $\min(L)$, and
+\item the numbers of nodes in $L$ is at least the numbers of nodes in $R$ and at most the numbers of nodes in $R$ plus 1, (or another convention, which is not used here, the numbers of nodes in $R$ is at least the numbers of nodes in $L$ and at most the numbers of nodes in $L$ plus 1),
+\eit
+and the size of both heaps maintained.
+\sssc{Insertion}
+\ben
+\item If $L$ is empty or $x\le\max(L)$, insert $x$ into $L$; otherwise, insert $x$ into $R$.
+\item If the second constraint is violated, move the root of the larger heap into the smaller heap.
+\een
+The time complexity is that of insertion plus that of delete max/min of $L,R$.
+\sssc{Find median}
+If the number of nodes in $L$ is more than that in $R$, the median is the maximum key of $L$; otherwise, the median is the mean of the maximum key of $L$ and the minimum key of $R$.
+
+The time complexity is that of find max/min of $L,R$.
 \sct{Hash Table}
 \ssc{Hash table}
 \sssc{Hash table}
