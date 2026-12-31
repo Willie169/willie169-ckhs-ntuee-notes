@@ -381,7 +381,7 @@ Let $X$ be a connected topological space and $(Y,d)$ be a metric space. A net of
 \[\lim_af_a=f\text{\ uniformly},\]
 iff
 \[\forall\varepsilon\in\mathbb{R}_{>0}\exists N\in A\forall b\in A\forall\langle x_a(x)\rangle_{a\in A}\colon\qty(\forall a\in A\colon x_a(x)\in X_a)\land\qty(\forall x\in X\colon\lim_ax_a(x)=x)\land N\leq b)\implies\sup_{x\in X}d(f_b(x_b),f(x))<\varepsilon).\]
-\subsection{Big O, little o, theta, big Omega, and small omega notation}
+\subsection{Asymptotic complexity}
 For real-valued nets $f$ and $g$,
 \bit
 \item $\exists M>0,T\in\bbR\colon x\ge T\implies\abs{f(x)}\le M\abs{g(x)}$ iff $f(x)\in O(g(x))$ and $\abs{g(x)}$ is an asymptotic upper bound of $\abs{f(x)}$.
@@ -2260,7 +2260,7 @@ Define
 \[\lim_{n\to\infty}n\ln(1+x_n)=\lim_{n\to\infty}a_n=a\]
 \[\lim_{n\to\infty}\qty(1+\frac{a_n}{n})^n=\lim_{n\to\infty}\exp(n\ln(1+x_n))=e^a\]
 \epr
-\subsection{Big O, little o, theta, big Omega, and small omega notation}
+\subsection{Asymptotic complexity}
 \subsubsection{Limit}
 If $\exists k\in\bbR\colon x\ge k\implies g(x)\ne0$,
 \bit
@@ -4493,10 +4493,10 @@ converges iff $m>1$.
 \bpr
 By integral test and generalized p-test for improper integral, the statement holds.
 \epr
-\subsubsection{Generalized Master Theorem}
-For a positive valued net $T\qty(n)$ defined on $n=b^h$ for any $h\in\bbN_0$ as
+\subsubsection{Master Theorem generalized to iterated logarithm}
+For a positive valued net $T\qty(n)$ defined as
 \[T\qty(n)=aT\qty(\frac{n}{b})+f\qty(n)\]
-for some constants $a>0$ and $b>1$, and non-negative-valued function $f\qty(n)$,
+for some constants $a>0$ and $b>1$, and non-negative-valued function $f\qty(n)$, with sufficient base cases provided,
 \ben
 \item If for some $c<\log_ba$,
 \[f\qty(n)=O\qty(n^c),\]
@@ -4587,6 +4587,25 @@ then
 then
 \[T\qty(n)=\Theta\qty(n^{\log_ba}).\]
 \een
+\sssc{Akra–Bazzi Theorem}
+Let
+\[T(x)=\bcs
+f(x)\qc 0<x\le x_0\\
+\sum{i=1}^ka_iT\qty(\frac{x}{b_i}+h_i(x))+g(x)\qc x>x_0
+\ecs\]
+where
+\[a_i>0\]
+\[1<b_i\le x_0\]
+\[0\le f(x),g(x)<\infty\]
+\[\exists c,d\in\bbR\colon\forall x\ge x_0,u\in\qty[\frac{x}{\max_ib_i},x]\colon cg(x)\le g(u)\le dg(x)\]
+\[\abs{h_i(x)}\in O\qty(\frac{x}{(\log x)^2})\]
+and $p$ be the unique value such that
+\[\sum_{i=1}^k\frac{a_i}{b_i^p}=1\]
+Then,
+\[T(x)=\Theta\qty(x^p\qty(1+\int_1^x\frac{g(u)}{u^{p+1}}\dd{u}))\]
+\bpr
+TODO
+\epr
 \subsection{Improper integral theorems}
 \subsubsection{Convergence of improper integral of monotone increasing/decreasing integrand implies non-positive/non-negative integrand}
 If function $f\colon[a,\infty)\to\bbR$ for some $a\in\bbR$ is monotone increasing and such that $\int_a^{\infty}f(x)\dd{x}$ converges, then $f(x)$ is non-positive.
